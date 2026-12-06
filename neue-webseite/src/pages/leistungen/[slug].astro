@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import LeadWizard from '../../components/LeadWizard.astro';
+import { LEISTUNGEN, type Leistung } from '../../lib/data';
+import { SITE, url } from '../../lib/site';
+import { img } from '../../lib/images';
+
+export function getStaticPaths() {
+  return LEISTUNGEN.map((l) => ({ params: { slug: l.slug }, props: { L: l } }));
+}
+const { L } = Astro.props as { L: Leistung };
+const others = L.related.map((r) => ({ ...r, L: LEISTUNGEN.find((x) => `/leistungen/${x.slug}` === r.href) }));
+const ctaHref = (h: string) => (h.startsWith('#') ? h : url(h));
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Service', name: L.name, description: L.description,
+  provider: { '@type': 'LocalBusiness', name: 'TarifWerk', telephone: SITE.phone }, areaServed: 'DE',
+};
+---
+<Base title={L.title} description={L.description} ld={ld}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)] pb-16 lg:pt-[calc(var(--header-h)+4.5rem)] lg:pb-28">
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="glow-blob -left-40 top-10 h-[480px] w-[560px] bg-electric-deep/40" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+      <div>
+        <nav aria-label="Brotkrumen" class="mb-8 text-sm text-steel" data-reveal="fade">
+          <a href={url('/leistungen')} class="hover:text-white">Leistungen</a> <span aria-hidden="true">/</span> <span class="text-silver">{L.name}</span>
+        </nav>
+        <p class="t-eyebrow" data-reveal="fade">{L.eyebrow}</p>
+        <h1 class="t-h1 mt-5" data-split="hero">{L.h1}</h1>
+        <p class="t-lead mt-7 max-w-xl" data-reveal>{L.lead}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal>
+          {L.ctas.map((c, i) => (
+            <a href={ctaHref(c.href)} class:list={['btn', i === 0 ? 'btn-primary !min-h-[58px] !px-7' : 'btn-ghost !min-h-[58px] whitespace-normal text-center']} data-magnetic={i === 0 ? '' : undefined}>{c.label}{i === 0 && <span class="arrow">→</span>}</a>
+          ))}
+        </div>
+        <a href={SITE.googleReviews} target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 text-sm text-silver hover:text-white" data-reveal>
+          <span class="text-champagne" aria-hidden="true">★★★★★</span> {SITE.rating} · {SITE.reviews} Google-Rezensionen<span class="sr-only"> (öffnet in neuem Tab)</span>
+        </a>
+        {L.fachpartner && (
+          <p class="mt-6 max-w-xl rounded-2xl border border-champagne/25 bg-champagne/[.06] p-4 text-sm leading-relaxed text-silver" data-reveal>
+            <span class="font-bold text-champagne">Über zugelassene Fachpartner.</span> Beratung und Vermittlung übernimmt ein Fachpartner mit eigener Erlaubnis. <a href={url('/erstinformation')} class="text-electric-soft underline underline-offset-2">Erstinformation</a>
+          </p>
+        )}
+      </div>
+      {L.image && (
+        <div class="relative" data-reveal="scale">
+          <div class="card relative aspect-[4/3] !rounded-[36px] lg:aspect-[5/6]" data-tilt>
+            <div class="absolute inset-[-8%]" data-parallax="0.08">
+              <Image src={img(L.image.src)} alt={L.image.alt} widths={[600, 900, 1300]} sizes="(min-width: 1024px) 45vw, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 rounded-2xl glass px-5 py-4">
+              <span class="text-sm font-semibold text-white">Kostenlose Einschätzung</span>
+              <span class="text-sm text-silver">meist am nächsten Werktag</span>
+            </div>
+          </div>
+          <div class="glow-blob -bottom-10 -right-10 -z-10 h-64 w-64 bg-electric/40" aria-hidden="true"></div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- DARAUF KOMMT ES AN -->
+  <section class="relative border-t border-white/5 py-20 lg:py-32" aria-labelledby="punkte">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>{L.pointsEyebrow}</p>
+          <h2 id="punkte" class="t-h2 mt-5" data-split>{L.pointsTitle}</h2>
+        </div>
+        {L.pointsIntro && <p class="t-lead" data-reveal>{L.pointsIntro}</p>}
+      </div>
+      <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {L.points.map((p, i) => (
+          <li class="card flex min-h-[220px] flex-col justify-between p-7" data-reveal>
+            <span class="text-5xl font-extrabold tracking-[-0.05em] text-outline">{String(i + 1).padStart(2, '0')}</span>
+            <p class="mt-8 text-xl font-bold leading-snug tracking-[-0.02em] text-white">{p}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-20 grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
+        <p class="t-eyebrow" data-reveal>Für wen das passt</p>
+        <ul class="grid gap-3" role="list">
+          {L.forWhom.map((w) => (
+            <li class="flex items-center gap-5 border-b border-white/10 pb-5 text-[clamp(1.3rem,2.4vw,2rem)] font-bold tracking-[-0.02em] text-white" data-reveal>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-electric/15 text-electric-soft" aria-hidden="true">✓</span>{w}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={L.faq} title={L.faqTitle || 'Häufige Fragen'} id="fragen" />
+
+  <!-- ANFRAGE -->
+  <section class="relative overflow-hidden border-t border-white/5 bg-ink-900/60 py-20 lg:py-32" aria-labelledby="cta-title">
+    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="t-eyebrow" data-reveal>{L.ctaEyebrow || 'Kostenlose Einschätzung'}</p>
+        <h2 id="cta-title" class="t-h2 mt-5" data-split>{L.ctaTitle}</h2>
+        {L.ctaText && <p class="t-lead mt-6" data-reveal>{L.ctaText}</p>}
+        {L.testimonial && (
+          <figure class="card mt-10 p-7" data-reveal>
+            <span class="text-champagne" aria-hidden="true">★★★★★</span>
+            <blockquote class="mt-3 text-lg font-medium leading-snug text-white">{L.testimonial.quote}</blockquote>
+            <figcaption class="mt-4 text-xs leading-relaxed text-steel">{L.testimonial.caption}</figcaption>
+          </figure>
+        )}
+        {L.helpful.items.length > 0 && (
+          <div class="mt-10" data-reveal>
+            <h3 class="text-lg font-bold text-white">{L.helpful.title}</h3>
+            <ul class="mt-4 space-y-2 text-silver">
+              {L.helpful.items.map((h) => <li class="flex gap-3"><span class="text-electric-soft" aria-hidden="true">→</span>{h}</li>)}
+            </ul>
+            {L.helpful.note && <p class="mt-4 text-sm text-steel">{L.helpful.note}</p>}
+          </div>
+        )}
+      </div>
+      <div data-reveal>
+        <LeadWizard id="anfrage" topic={L.name} situations={L.situations} note={L.wizardNote || undefined} />
+      </div>
+    </div>
+  </section>
+
+  <!-- AUCH INTERESSANT -->
+  <section class="py-20 lg:py-28" aria-labelledby="mehr">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Auch interessant</p>
+      <h2 id="mehr" class="sr-only">Auch interessant</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {others.map((o) => (
+          <li data-reveal>
+            <a href={url(o.href)} class="card group relative flex h-[260px] flex-col justify-end overflow-hidden p-6">
+              {o.L?.image && <Image src={img(o.L.image.src)} alt="" widths={[400, 700]} sizes="(min-width: 1024px) 25vw, 100vw" class="absolute inset-0 h-full w-full object-cover opacity-45 transition-all duration-1000 group-hover:scale-105 group-hover:opacity-70" />}
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent"></div>
+              <span class="relative text-xl font-extrabold tracking-[-0.02em] text-white">{o.label}</span>
+              <span class="relative mt-2 text-sm font-semibold text-electric-soft">{o.L ? 'Thema ansehen →' : 'Ratgeber lesen →'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

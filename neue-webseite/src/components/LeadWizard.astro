@@ -1,0 +1,289 @@
+---
+// Anfrage in 3 Schritten. Ohne Server: Die fertige Anfrage wird per WhatsApp oder E-Mail
+// direkt aus dem Gerät der Person an TarifWerk geschickt. Auf der Seite wird nichts gespeichert.
+import { THEMEN, SITUATIONEN, ZEITEN } from '../lib/data';
+import { SITE, url } from '../lib/site';
+
+interface Props {
+  id?: string;
+  topic?: string;
+  situations?: string[];
+  note?: string;
+  advisor?: { name: string; whatsapp?: string };
+  region?: string;
+  title?: string;
+  compact?: boolean;
+}
+const {
+  id = 'anfrage',
+  topic = '',
+  situations = [],
+  note = 'Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.',
+  advisor,
+  region = '',
+  title = 'Dein Thema',
+} = Astro.props;
+const waNumber = advisor?.whatsapp?.match(/wa\.me\/(\d+)/)?.[1] || SITE.whatsapp;
+const uid = id.replace(/[^a-z0-9]/gi, '');
+const kanaele = ['WhatsApp', 'Telefon', 'E-Mail', 'Video-Call', 'Vor Ort'];
+---
+<div id={id} class="lead-wizard card relative !rounded-[32px] p-5 sm:p-8 lg:p-10" data-wizard data-wa={waNumber} data-email={SITE.email} data-advisor={advisor?.name || ''} data-topic={topic} data-region={region}>
+  <div class="mb-8 flex items-center justify-between gap-4">
+    <p class="text-sm font-semibold text-silver" aria-live="polite"><span data-step-label>Schritt 1 von 3</span>: <span class="text-white" data-step-name>{title}</span></p>
+    <p class="hidden text-xs font-bold uppercase tracking-[.16em] text-steel sm:block">Kostenlos · unverbindlich</p>
+  </div>
+  <div class="mb-8 h-1 overflow-hidden rounded-full bg-white/5" aria-hidden="true"><div class="h-full w-1/3 rounded-full bg-gradient-to-r from-electric-deep to-electric-soft transition-[width] duration-700 ease-[var(--ease-out-expo)]" data-progress></div></div>
+
+  <form novalidate>
+    <!-- Schritt 1 -->
+    <div data-step="1" class="space-y-8">
+      <fieldset>
+        <legend class="mb-4 text-xl font-extrabold tracking-[-0.02em] text-white">Worum geht es?</legend>
+        <div class="flex flex-wrap gap-2" data-topics>
+          {THEMEN.map((t) => (
+            <label class="chip"><input type="radio" name={`thema-${uid}`} value={t} checked={t === topic} class="sr-only" /><span>{t}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="mb-4 text-xl font-extrabold tracking-[-0.02em] text-white">Wo stehst du gerade?</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          {SITUATIONEN.map((s) => (
+            <label class="chip chip-wide"><input type="radio" name={`lage-${uid}`} value={s} class="sr-only" /><span>{s}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      {situations.length > 0 && (
+        <fieldset>
+          <legend class="mb-4 text-lg font-bold text-white">Was trifft am ehesten zu? <span class="font-medium text-steel">(optional)</span></legend>
+          <div class="flex flex-wrap gap-2">
+            {situations.map((s) => (
+              <label class="chip"><input type="checkbox" name={`detail-${uid}`} value={s} class="sr-only" /><span>{s}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <p class="hidden text-sm font-semibold text-[#ff8b8b]" role="alert" data-error="1">Bitte wähle ein Thema und wo du gerade stehst.</p>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-steel">Kostenlos · unverbindlich · kein Datenverkauf</p>
+        <button type="button" class="btn btn-primary" data-next>Weiter zum Kontakt <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <!-- Schritt 2 -->
+    <div data-step="2" class="hidden space-y-7">
+      <fieldset>
+        <legend class="mb-4 text-xl font-extrabold tracking-[-0.02em] text-white">Wie sollen wir dich erreichen?</legend>
+        <div class="flex flex-wrap gap-2">
+          {kanaele.map((k, i) => (
+            <label class="chip"><input type="radio" name={`kanal-${uid}`} value={k} checked={i === 0} class="sr-only" /><span>{k}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="field sm:col-span-2"><span>Name *</span><input name="name" autocomplete="name" required /></label>
+        <label class="field" data-f="phone"><span>Telefon <em data-req-phone>*</em></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
+        <label class="field" data-f="email"><span>E-Mail <em data-req-email class="hidden">*</em><em data-opt-email class="not-italic text-steel">(optional)</em></span><input name="email" type="email" autocomplete="email" /></label>
+        <label class="field"><span>Wann passt es dir?</span>
+          <select name="zeit"><option value="">Bitte wählen</option>{ZEITEN.map((z) => <option>{z}</option>)}</select>
+        </label>
+        <label class="field"><span>Region <em data-req-region class="hidden">*</em><em data-opt-region class="not-italic text-steel">(optional)</em></span><input name="region" autocomplete="address-level2" value={region} /></label>
+        <label class="field sm:col-span-2"><span>Was sollten wir vorab über deine Situation wissen? <em class="not-italic text-steel">(optional)</em></span><textarea name="nachricht" rows="3"></textarea></label>
+      </div>
+      <label class="flex items-start gap-3 text-sm text-silver">
+        <input type="checkbox" name="consent" required class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-electric)]" />
+        <span>Ich bin einverstanden, dass TarifWerk meine Angaben zur Bearbeitung meiner Anfrage verarbeitet. <a href={url('/datenschutz')} class="text-electric-soft underline underline-offset-2">Datenschutz</a></span>
+      </label>
+      <p class="hidden text-sm font-semibold text-[#ff8b8b]" role="alert" data-error="2"></p>
+      <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <button type="button" class="btn btn-ghost" data-back>← Zurück</button>
+        <button type="submit" class="btn btn-primary" data-magnetic>Kostenlose Einschätzung anfragen <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <!-- Schritt 3 -->
+    <div data-step="3" class="hidden space-y-6">
+      <div>
+        <p class="text-2xl font-extrabold tracking-[-0.03em] text-white sm:text-3xl">Fast geschafft. Schick uns deine Anfrage mit einem Tipp.</p>
+        <p class="mt-3 text-silver">Die Nachricht ist fertig geschrieben. Sie geht direkt aus deinem WhatsApp oder E-Mail-Programm an {advisor ? advisor.name : 'TarifWerk'}. Auf dieser Seite wird nichts gespeichert.</p>
+      </div>
+      <pre class="max-h-56 overflow-auto whitespace-pre-wrap rounded-2xl border border-white/5 bg-ink/70 p-5 font-sans text-sm leading-relaxed text-silver" data-preview></pre>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <a href="#" class="btn btn-wa w-full" data-send-wa target="_blank" rel="noopener">Per WhatsApp senden</a>
+        <a href="#" class="btn btn-ghost w-full" data-send-mail>Per E-Mail senden</a>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" class="text-sm font-semibold text-silver underline underline-offset-4 hover:text-white" data-back>← Angaben ändern</button>
+        <button type="button" class="text-sm font-semibold text-silver underline underline-offset-4 hover:text-white" data-copy>Text kopieren</button>
+      </div>
+    </div>
+
+    <!-- Danke -->
+    <div data-step="4" class="hidden py-6 text-center" tabindex="-1">
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-electric/15 text-electric-soft">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5 10 17l9-10" /></svg>
+      </div>
+      <p class="mt-6 text-3xl font-extrabold tracking-[-0.03em] text-white">Danke<span data-thanks-name></span>!</p>
+      <p class="mx-auto mt-3 max-w-md text-silver">Ein Berater sieht sich deine Angaben persönlich an. Du bekommst eine Rückmeldung, meist am nächsten Werktag. Du entscheidest, ob und wie es weitergeht.</p>
+      <button type="button" class="btn btn-ghost mt-8" data-restart>Neue Anfrage</button>
+    </div>
+  </form>
+
+  <p class="mt-8 border-t border-white/5 pt-6 text-xs leading-relaxed text-steel">{note}</p>
+  <p class="mt-2 text-xs text-steel">Lieber direkt schreiben? <a class="text-electric-soft underline underline-offset-2" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+</div>
+
+<style>
+  .lead-wizard :global(.chip) { position: relative; cursor: pointer; }
+  .lead-wizard :global(.chip span) {
+    display: inline-flex; align-items: center; min-height: 46px; padding: .55rem 1.1rem; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: rgb(255 255 255 / .03); color: #dfe7f3; font-weight: 600; font-size: .95rem;
+    transition: background-color .3s, border-color .3s, color .3s, transform .4s var(--ease-out-expo), box-shadow .3s;
+  }
+  .lead-wizard :global(.chip-wide span) { display: flex; width: 100%; border-radius: 18px; min-height: 56px; }
+  .lead-wizard :global(.chip:hover span) { border-color: rgb(139 184 255 / .45); background: rgb(255 255 255 / .06); }
+  .lead-wizard :global(.chip input:checked + span) { background: var(--color-electric); border-color: var(--color-electric); color: #fff; box-shadow: 0 8px 30px -8px rgb(79 141 255 / .9); }
+  .lead-wizard :global(.chip input:focus-visible + span) { outline: 2px solid var(--color-electric-soft); outline-offset: 3px; }
+  .lead-wizard :global(.field) { display: grid; gap: .45rem; font-size: .9rem; font-weight: 600; color: var(--color-silver); }
+  .lead-wizard :global(.field em) { font-style: normal; color: var(--color-electric-soft); }
+  .lead-wizard :global(.field input), .lead-wizard :global(.field select), .lead-wizard :global(.field textarea) {
+    width: 100%; min-height: 52px; border-radius: 16px; border: 1px solid var(--line-strong); background: rgb(6 11 22 / .6);
+    padding: .8rem 1rem; color: #fff; font-size: 1rem; font-weight: 500; transition: border-color .3s, box-shadow .3s;
+  }
+  .lead-wizard :global(.field select) { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8bb8ff 50%), linear-gradient(135deg, #8bb8ff 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .lead-wizard :global(.field :focus) { outline: none; border-color: var(--color-electric); box-shadow: 0 0 0 4px rgb(79 141 255 / .2); }
+  .lead-wizard :global(.field [aria-invalid="true"]) { border-color: #ff6b6b; }
+</style>
+
+<script>
+  type Sel = HTMLElement;
+  const SIT_MAP: Record<string, string> = { vergleich: 'Ich habe ein Angebot und möchte eine zweite Meinung', bestand: 'Ich möchte bestehende Verträge prüfen lassen', vorhaben: 'Ich habe ein konkretes Vorhaben', orientierung: 'Ich möchte mich erst einmal orientieren' };
+
+  document.querySelectorAll<Sel>('[data-wizard]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const steps = [...root.querySelectorAll<Sel>('[data-step]')];
+    const progress = root.querySelector<Sel>('[data-progress]')!;
+    const stepLabel = root.querySelector<Sel>('[data-step-label]')!;
+    const stepName = root.querySelector<Sel>('[data-step-name]')!;
+    const names = ['Dein Thema', 'Dein Kontakt', 'Absenden', 'Fertig'];
+    const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name^="${n}"]:checked`)?.value || '');
+    const field = (n: string) => form.querySelector<HTMLInputElement>(`[name="${n}"]`)!;
+    let current = 1;
+
+    // Vorbelegung aus der URL (z. B. /anfrage/?thema=Strom&situation=vergleich&region=Mainz)
+    const qs = new URLSearchParams(location.search);
+    const thema = qs.get('thema');
+    if (thema && !root.dataset.topic) {
+      const t = thema.toLowerCase();
+      const inp = [...form.querySelectorAll<HTMLInputElement>('[name^="thema"]')].find((i) => t.startsWith(i.value.toLowerCase().slice(0, 8)) || i.value.toLowerCase().startsWith(t.slice(0, 8)));
+      if (inp) inp.checked = true;
+    }
+    const sit = qs.get('situation');
+    if (sit && SIT_MAP[sit]) { const inp = form.querySelector<HTMLInputElement>(`[name^="lage"][value="${SIT_MAP[sit]}"]`); if (inp) inp.checked = true; }
+    if (qs.get('region') && !field('region').value) field('region').value = qs.get('region')!;
+    const vorab = qs.get('nachricht');
+    if (vorab) form.querySelector<HTMLTextAreaElement>('[name="nachricht"]')!.value = vorab.slice(0, 1500);
+
+    const show = (n: number, focus = true) => {
+      current = n;
+      steps.forEach((s) => s.classList.toggle('hidden', s.dataset.step !== String(n)));
+      progress.style.width = `${Math.min(n, 3) / 3 * 100}%`;
+      stepLabel.textContent = n > 3 ? 'Erledigt' : `Schritt ${n} von 3`;
+      stepName.textContent = names[n - 1];
+      if (focus) {
+        const target = steps[n - 1].querySelector<HTMLElement>('legend, p, [tabindex]');
+        const top = root.getBoundingClientRect().top + window.scrollY - 100;
+        if (root.getBoundingClientRect().top < 0) ((window as any).__lenis?.scrollTo(top) ?? window.scrollTo({ top, behavior: 'smooth' }));
+        if (target) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      }
+    };
+
+    const updateRequired = () => {
+      const k = val('kanal');
+      const needPhone = ['WhatsApp', 'Telefon', 'Video-Call', 'Vor Ort'].includes(k);
+      const needEmail = k === 'E-Mail';
+      const needRegion = k === 'Vor Ort';
+      field('phone').required = needPhone; field('email').required = needEmail; field('region').required = needRegion;
+      root.querySelector('[data-req-phone]')!.classList.toggle('hidden', !needPhone);
+      root.querySelector('[data-req-email]')!.classList.toggle('hidden', !needEmail);
+      root.querySelector('[data-opt-email]')!.classList.toggle('hidden', needEmail);
+      root.querySelector('[data-req-region]')!.classList.toggle('hidden', !needRegion);
+      root.querySelector('[data-opt-region]')!.classList.toggle('hidden', needRegion);
+    };
+    form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name?.startsWith('kanal')) updateRequired(); });
+    updateRequired();
+
+    const message = () => {
+      const details = [...form.querySelectorAll<HTMLInputElement>('[name^="detail"]:checked')].map((i) => i.value);
+      const lines = [
+        `Hallo ${root.dataset.advisor ? root.dataset.advisor.split(' ')[0] : 'TarifWerk'}, ich möchte eine kostenlose Einschätzung.`,
+        '',
+        `Thema: ${val('thema')}`,
+        `Situation: ${val('lage')}`,
+        details.length ? `Details: ${details.join(', ')}` : '',
+        '',
+        `Name: ${field('name').value.trim()}`,
+        `Kontakt bitte per: ${val('kanal')}`,
+        field('phone').value.trim() ? `Telefon: ${field('phone').value.trim()}` : '',
+        field('email').value.trim() ? `E-Mail: ${field('email').value.trim()}` : '',
+        (form.querySelector<HTMLSelectElement>('[name="zeit"]')!.value) ? `Wann passt es: ${form.querySelector<HTMLSelectElement>('[name="zeit"]')!.value}` : '',
+        field('region').value.trim() ? `Region: ${field('region').value.trim()}` : '',
+        form.querySelector<HTMLTextAreaElement>('[name="nachricht"]')!.value.trim() ? `\nVorab: ${form.querySelector<HTMLTextAreaElement>('[name="nachricht"]')!.value.trim()}` : '',
+      ];
+      return lines.filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i > 0)).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    };
+
+    root.querySelector('[data-next]')!.addEventListener('click', () => {
+      const ok = val('thema') && val('lage');
+      root.querySelector('[data-error="1"]')!.classList.toggle('hidden', !!ok);
+      if (ok) { show(2); try { sessionStorage.setItem('tw-wiz', '2'); } catch {} }
+    });
+    root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
+    root.querySelector('[data-restart]')!.addEventListener('click', () => { form.reset(); updateRequired(); show(1); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const err = root.querySelector<Sel>('[data-error="2"]')!;
+      const inputs = ['name', 'phone', 'email', 'region'].map(field);
+      let firstBad: HTMLInputElement | null = null;
+      inputs.forEach((i) => {
+        const bad = (i.required && !i.value.trim()) || (i.type === 'email' && i.value && !i.checkValidity());
+        i.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad && !firstBad) firstBad = i;
+      });
+      const consent = field('consent') as HTMLInputElement;
+      if (firstBad || !consent.checked) {
+        err.textContent = firstBad ? 'Bitte fülle die markierten Pflichtfelder aus.' : 'Bitte bestätige noch die Einwilligung zur Bearbeitung deiner Anfrage.';
+        err.classList.remove('hidden');
+        (firstBad || consent).focus();
+        return;
+      }
+      err.classList.add('hidden');
+      const text = message();
+      root.querySelector<Sel>('[data-preview]')!.textContent = text;
+      const waA = root.querySelector<HTMLAnchorElement>('[data-send-wa]')!;
+      const mailA = root.querySelector<HTMLAnchorElement>('[data-send-mail]')!;
+      waA.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(text)}`;
+      mailA.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent(`Anfrage: ${val('thema')} – ${field('name').value.trim()}`)}&body=${encodeURIComponent(text)}`;
+      const preferMail = val('kanal') === 'E-Mail';
+      waA.className = `btn w-full ${preferMail ? 'btn-ghost' : 'btn-wa'}`;
+      mailA.className = `btn w-full ${preferMail ? 'btn-primary' : 'btn-ghost'}`;
+      if (preferMail) mailA.parentElement!.prepend(mailA); else waA.parentElement!.prepend(waA);
+      show(3);
+    });
+
+    const done = () => {
+      const n = field('name').value.trim().split(' ')[0];
+      root.querySelector<Sel>('[data-thanks-name]')!.textContent = n ? `, ${n}` : '';
+      setTimeout(() => show(4), 400);
+      try { sessionStorage.removeItem('tw-wiz'); } catch {}
+    };
+    root.querySelector('[data-send-wa]')!.addEventListener('click', done);
+    root.querySelector('[data-send-mail]')!.addEventListener('click', done);
+    root.querySelector('[data-copy]')!.addEventListener('click', async (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      try { await navigator.clipboard.writeText(message()); b.textContent = 'Kopiert ✓'; } catch { b.textContent = 'Kopieren nicht möglich'; }
+      setTimeout(() => (b.textContent = 'Text kopieren'), 2000);
+    });
+  });
+</script>

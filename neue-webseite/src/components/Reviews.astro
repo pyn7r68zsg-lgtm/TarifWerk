@@ -1,0 +1,40 @@
+---
+import { REVIEWS, REVIEWS_META } from '../lib/data';
+import { SITE } from '../lib/site';
+interface Props { title?: string }
+const { title = 'Was Kunden auf Google schreiben.' } = Astro.props;
+const row = [...REVIEWS, ...REVIEWS];
+const Star = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+---
+<section id="bewertungen" class="relative overflow-hidden py-24 lg:py-36" aria-labelledby="rev-title">
+  <div class="mx-auto grid max-w-[1440px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div>
+      <p class="t-eyebrow" data-reveal>Google-Rezensionen</p>
+      <h2 id="rev-title" class="t-h2 mt-5 max-w-[14ch]" data-split>{title}</h2>
+    </div>
+    <div class="flex items-center gap-6" data-reveal>
+      <div>
+        <p class="text-[5.5rem] font-extrabold leading-none tracking-[-0.05em] text-white"><span data-count={SITE.rating}>{SITE.rating}</span></p>
+        <div class="mt-2 flex gap-1 text-champagne" set:html={Star.repeat(5)} />
+      </div>
+      <div class="max-w-[220px] text-sm leading-relaxed text-silver">
+        {SITE.reviews} Rezensionen auf Google · Stand {REVIEWS_META.stand}
+        <a href={SITE.googleReviews} target="_blank" rel="noopener" class="mt-2 block font-semibold text-electric-soft hover:text-white">Alle Rezensionen auf Google<span class="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap mask-x mt-16 overflow-hidden" style="--marquee-speed:70s">
+    <ul class="marquee gap-5 pr-5" role="list">
+      {row.map((r, i) => (
+        <li class="card w-[340px] shrink-0 p-7 sm:w-[420px]" aria-hidden={i >= REVIEWS.length ? 'true' : undefined}>
+          <div class="flex gap-1 text-champagne" set:html={Star.repeat(5)} />
+          <blockquote class="mt-5 text-lg font-medium leading-snug text-white">„{r.q}“</blockquote>
+          <p class="mt-6 text-sm text-silver"><span class="font-bold text-white">{r.n}</span>{r.t && <> · {r.t}</>}</p>
+          <p class="mt-1 text-xs uppercase tracking-[.14em] text-steel">Google-Rezension</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="mx-auto mt-8 max-w-[1440px] px-4 text-xs leading-relaxed text-steel sm:px-8">{REVIEWS_META.note}</p>
+</section>

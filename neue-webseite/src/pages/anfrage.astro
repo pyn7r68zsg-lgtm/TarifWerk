@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import LeadWizard from '../components/LeadWizard.astro';
+import { BERATER } from '../lib/data';
+import { SITE } from '../lib/site';
+import { img } from '../lib/images';
+const team = BERATER.filter((b) => ['amin', 'anna', 'denis-resner'].includes(b.slug));
+---
+<Base title="Vertrag prüfen lassen: Beratung anfragen | TarifWerk" description="Thema wählen, Situation kurz schildern und eine persönliche Einschätzung erhalten. Kostenlos und unverbindlich bei TarifWerk anfragen." bodyClass="no-sticky">
+  <section class="relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)] pb-20 lg:pt-[calc(var(--header-h)+4.5rem)] lg:pb-32">
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="glow-blob -left-40 top-0 h-[520px] w-[620px] bg-electric-deep/45" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.3fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="t-eyebrow" data-reveal="fade">Anfrage</p>
+        <h1 class="t-h1 mt-5" data-split="hero">Zwei Minuten für die Anfrage. Dann meldet sich dein Berater.</h1>
+        <p class="t-lead mt-7" data-reveal>Sag uns kurz, worum es geht. Wir schauen uns deine Situation an und melden uns persönlich, mit einer ehrlichen Einschätzung statt eines Angebotskatalogs.</p>
+
+        <h2 class="mt-12 text-lg font-bold text-white" data-reveal>Was danach passiert</h2>
+        <ol class="mt-5 space-y-4" role="list">
+          {['Ein Berater sieht sich deine Angaben persönlich an.', 'Du bekommst eine Rückmeldung, meist am nächsten Werktag.', 'Terminwünsche bestätigen wir dir ausdrücklich.', 'Du entscheidest, ob und wie es weitergeht.'].map((t, i) => (
+            <li class="flex gap-4 text-silver" data-reveal><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-electric/15 text-sm font-bold text-electric-soft">{i + 1}</span>{t}</li>
+          ))}
+        </ol>
+
+        <figure class="card mt-10 p-6" data-reveal>
+          <span class="text-champagne" aria-hidden="true">★★★★★</span>
+          <blockquote class="mt-3 font-medium leading-snug text-white">„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“</blockquote>
+          <figcaption class="mt-3 text-xs leading-relaxed text-steel">Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat.</figcaption>
+        </figure>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4" data-reveal>
+          <div class="flex -space-x-3">
+            {team.map((b) => <Image src={img(`advisor:${b.advisorId}`)} alt={b.alt} width={48} height={48} densities={[1, 2]} class="h-12 w-12 rounded-full border-2 border-ink object-cover" />)}
+          </div>
+          <div class="text-sm leading-tight text-silver"><span class="font-bold text-white">Das TarifWerk-Team</span><br />Termine täglich 8 bis 22 Uhr</div>
+          <a href={SITE.googleReviews} target="_blank" rel="noopener" class="text-sm font-semibold text-electric-soft hover:text-white">{SITE.rating} · {SITE.reviews} Rezensionen auf Google<span class="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-white/10 p-6" data-reveal>
+          <p class="font-bold text-white">Deine Daten bleiben bei deiner Anfrage.</p>
+          <p class="mt-2 text-sm leading-relaxed text-silver">Deine Angaben nutzen wir ausschließlich für deine Anfrage. Nichts landet ungefragt in Newslettern.</p>
+        </div>
+      </div>
+      <div data-reveal><LeadWizard id="anfrage-form" /></div>
+    </div>
+  </section>
+</Base>

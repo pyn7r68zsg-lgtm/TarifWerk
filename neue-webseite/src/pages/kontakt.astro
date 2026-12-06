@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadWizard from '../components/LeadWizard.astro';
+import { SITE, url, wa } from '../lib/site';
+const wege = [
+  { h: 'Verträge prüfen lassen', p: 'Thema und Ausgangslage kurz schildern.', cta: 'Anfrage starten', href: url('/anfrage'), primary: true },
+  { h: 'WhatsApp', p: 'Du landest direkt im Chat, die erste Nachricht steht schon da.', cta: 'WhatsApp öffnen', href: wa('Hallo TarifWerk, ich möchte kurz meine Situation besprechen.') },
+  { h: 'Telefon', p: `${SITE.phone} · Täglich 8 bis 22 Uhr`, cta: 'Jetzt anrufen', href: SITE.phoneHref },
+  { h: 'E-Mail für Anfragen', p: SITE.email, cta: 'E-Mail schreiben', href: `mailto:${SITE.email}` },
+  { h: 'Hilfe bei Problemen', p: 'service@tarifwerk.eu', cta: 'Problem melden', href: 'mailto:service@tarifwerk.eu' },
+];
+---
+<Base title="Kontakt: Anfrage & E-Mail | TarifWerk" description="TarifWerk erreichen: Anfrage stellen oder an kontakt@tarifwerk.eu schreiben. Antwort meist am nächsten Werktag, Beratung deutschlandweit auch digital.">
+  <PageHero eyebrow="Kontakt" title="So erreichst du uns." size="xl" shader lead="Per WhatsApp, Telefon, Anfrage oder E-Mail. Läuft etwas nicht rund, schreib direkt an den Service." />
+
+  <section class="pb-20 lg:pb-28" aria-label="Kontaktwege">
+    <ul class="mx-auto grid max-w-[1440px] gap-4 px-4 sm:grid-cols-2 sm:px-8 lg:grid-cols-5" role="list">
+      {wege.map((w) => (
+        <li data-reveal>
+          <a href={w.href} class:list={['card group flex h-full min-h-[230px] flex-col justify-between p-7', w.primary && '!border-electric/40 bg-[linear-gradient(160deg,rgb(79_141_255/.22),rgb(10_18_36/.7))]']}>
+            <div><p class="text-xl font-extrabold tracking-[-0.02em] text-white">{w.h}</p><p class="mt-2 break-words text-silver">{w.p}</p></div>
+            <span class="mt-8 font-bold text-electric-soft group-hover:text-white">{w.cta} →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="border-y border-white/5" aria-label="Termine und Erreichbarkeit">
+    <div class="mx-auto grid max-w-[1440px] gap-px bg-white/5 md:grid-cols-3">
+      <div class="bg-ink px-4 py-10 sm:px-8" data-reveal><p class="text-xs font-bold uppercase tracking-[.16em] text-steel">Vor Ort und digital</p><p class="mt-3 text-lg text-white">Termine vor Ort nach Absprache, deutschlandweit auch digital.</p></div>
+      <div class="bg-ink px-4 py-10 sm:px-8" data-reveal><p class="text-xs font-bold uppercase tracking-[.16em] text-steel">Termine und Antwortzeit</p><p class="mt-3 text-lg text-white">Termine täglich 8 bis 22 Uhr, auch abends und am Wochenende.</p><p class="mt-2 text-silver">Auf E-Mails und Anfragen antworten wir meist am nächsten Werktag.</p></div>
+      <div class="bg-ink px-4 py-10 sm:px-8" data-reveal><p class="text-xs font-bold uppercase tracking-[.16em] text-steel">Social Media</p>
+        <ul class="mt-3 space-y-1 text-lg">
+          <li><a href="https://www.instagram.com/tarifwerk.eu/" target="_blank" rel="noopener" class="text-white hover:text-electric-soft">Instagram @tarifwerk.eu<span class="sr-only"> (öffnet in neuem Tab)</span> ↗</a></li>
+          <li><a href="https://www.tiktok.com/@tarifwerk.eu" target="_blank" rel="noopener" class="text-white hover:text-electric-soft">TikTok @tarifwerk.eu<span class="sr-only"> (öffnet in neuem Tab)</span> ↗</a></li>
+        </ul>
+        <p class="mt-3 text-sm text-steel">Anbieterangaben stehen im <a href={url('/impressum')} class="underline underline-offset-2 hover:text-white">Impressum</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-20 lg:py-32" aria-labelledby="k-anfrage">
+    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="t-eyebrow" data-reveal>Kostenlos starten</p>
+        <h2 id="k-anfrage" class="t-h2 mt-5" data-split>Zwei Minuten für die Anfrage. Dann meldet sich dein Berater.</h2>
+      </div>
+      <div data-reveal><LeadWizard id="anfrage" /></div>
+    </div>
+  </section>
+</Base>

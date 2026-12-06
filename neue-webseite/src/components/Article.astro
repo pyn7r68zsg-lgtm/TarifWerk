@@ -1,0 +1,71 @@
+---
+// Ratgeber-Artikel: Lesefluss mit Inhaltsverzeichnis, Infobox und Quellen.
+import type { Block } from '../lib/sections';
+import { url } from '../lib/site';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+const h1i = blocks.findIndex((b) => b.t === 'h1');
+const body = blocks.slice(h1i + 2);
+const meta = body[0]?.t === 'p' && body[0].x?.startsWith('Stand') ? body.shift()!.x : '';
+const tocStart = body.findIndex((b) => b.t === 'summary');
+const toc: string[] = [];
+if (tocStart >= 0) {
+  let j = tocStart + 1;
+  while (body[j]?.t === 'li') toc.push(body[j++].x!);
+  body.splice(tocStart, j - tocStart);
+}
+const slug = (s = '') => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
+type Node = { t: 'h2' | 'p' | 'ul' | 'cta' | 'share'; x?: string; items?: string[]; links?: Block[]; ps?: string[] };
+const nodes: Node[] = [];
+for (let i = 0; i < body.length; i++) {
+  const b = body[i];
+  if (b.t === 'h2') nodes.push({ t: 'h2', x: b.x });
+  else if (b.t === 'li') { const last = nodes[nodes.length - 1]; if (last?.t === 'ul') last.items!.push(b.x!); else nodes.push({ t: 'ul', items: [b.x!] }); }
+  else if (b.t === 'p' && b.x === 'Lieber persönlich einordnen lassen?') {
+    const ps: string[] = []; const links: Block[] = [];
+    while (body[i + 1] && (body[i + 1].t === 'p' || body[i + 1].t === 'a') && body[i + 1].x !== 'Diesen Ratgeber weitergeben') { const n = body[++i]; if (n.t === 'a') links.push(n); else ps.push(n.x!); }
+    nodes.push({ t: 'cta', x: b.x, ps, links });
+  } else if (b.t === 'p' && b.x === 'Diesen Ratgeber weitergeben') {
+    const links: Block[] = []; while (body[i + 1]?.t === 'a') links.push(body[++i]);
+    nodes.push({ t: 'share', x: b.x, links });
+  } else if (b.t === 'p') nodes.push({ t: 'p', x: b.x });
+}
+const clean = (x = '') => x.replace(/\s*\(öffnet in neuem Tab\)/, '');
+---
+<section class="border-t border-white/5 py-14 lg:py-20">
+  <div class="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[280px_minmax(0,760px)] lg:justify-between xl:grid-cols-[320px_minmax(0,780px)_1fr]">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      {meta && <p class="text-sm text-steel">{meta}</p>}
+      {toc.length > 0 && (
+        <nav aria-label="Inhalt" class="mt-6 rounded-3xl border border-white/10 p-6">
+          <p class="text-xs font-bold uppercase tracking-[.16em] text-steel">Inhalt ({toc.length} Abschnitte)</p>
+          <ol class="mt-4 space-y-3">
+            {toc.map((t, i) => <li><a href={`#${slug(t)}`} class="flex gap-3 text-[.95rem] font-semibold text-silver hover:text-white"><span class="text-electric-soft">0{i + 1}</span>{t}</a></li>)}
+          </ol>
+        </nav>
+      )}
+    </aside>
+    <article class="prose-tw">
+      {nodes.map((n) => {
+        if (n.t === 'h2') return <h2 id={slug(n.x)} class="scroll-mt-28" data-reveal>{n.x}</h2>;
+        if (n.t === 'ul') return <ul data-reveal>{n.items!.map((x) => <li>{clean(x)}</li>)}</ul>;
+        if (n.t === 'cta') return (
+          <div class="not-prose card my-12 !border-electric/30 bg-[linear-gradient(160deg,rgb(79_141_255/.16),rgb(10_18_36/.85))] p-8" data-reveal>
+            <p class="text-2xl font-extrabold tracking-[-0.02em] text-white">{n.x}</p>
+            {n.ps!.map((p) => <p class="mt-2 text-silver">{p}</p>)}
+            <div class="mt-6 flex flex-wrap gap-3">
+              {n.links!.map((a, i) => <a href={url(a.href)} class:list={['btn !no-underline', i === 0 ? 'btn-primary !text-white' : 'btn-ghost !text-white']}>{a.x} <span class="arrow">→</span></a>)}
+            </div>
+          </div>
+        );
+        if (n.t === 'share') return (
+          <div class="not-prose my-10 flex flex-wrap items-center gap-3 text-sm text-silver">
+            {n.x}:
+            {n.links!.map((a) => <a href={a.href} target="_blank" rel="noopener" class="btn btn-wa !min-h-[42px] !px-4 text-sm !no-underline">{clean(a.x)}<span class="sr-only"> (öffnet in neuem Tab)</span></a>)}
+          </div>
+        );
+        return <p data-reveal>{n.x}</p>;
+      })}
+    </article>
+  </div>
+</section>

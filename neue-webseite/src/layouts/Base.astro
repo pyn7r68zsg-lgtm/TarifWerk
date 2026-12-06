@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import Chatwoot from '../components/Chatwoot.astro';
+import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { url } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ld?: object | object[];
+  bodyClass?: string;
+}
+const { title, description = '', ld, bodyClass = '' } = Astro.props;
+const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <!-- Neue Version in Arbeit: nicht indexieren, damit www.tarifwerk.eu keine Duplikate bekommt. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#060b16" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" href={url('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={url('/icon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={url('/apple-icon.png')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <link rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {lds.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  </head>
+  <body class={bodyClass}>
+    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-electric-deep via-electric to-electric-soft" aria-hidden="true"></div>
+    <div id="cursor-glow" class="pointer-events-none fixed left-0 top-0 z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-700 [background:radial-gradient(circle,rgb(79_141_255/.10),transparent_65%)]" aria-hidden="true"></div>
+    <Header />
+    <main id="main" class="relative z-[1]">
+      <slot />
+    </main>
+    <Footer />
+    <StickyCta />
+    <Chatwoot />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+    <script is:inline define:vars={{ sw: url('/sw.js'), scope: url('/') }}>
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => navigator.serviceWorker.register(sw, { scope }).catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,621 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import ContactChannels from '../../components/ContactChannels.astro';
+import CalcStyles from '../../components/rechner/CalcStyles.astro';
+import { url, SITE } from '../../lib/site';
+
+const steps = [
+  ['Mindestlaufzeit eintragen.', 'Nicht die Aktionsdauer, sondern die ganze Bindung.'],
+  ['Beide Preise angeben.', 'Aktionspreis und den Preis, der danach gilt.'],
+  ['Einmalkosten und Bonus ergänzen.', 'Den Bonus nur, wenn er sicher ausgezahlt wird.'],
+  ['Angebote vergleichen.', 'Der Durchschnitt pro Monat macht unterschiedliche Modelle vergleichbar.'],
+];
+const checklist = [
+  ['Preis nach der Aktion', 'Der beworbene Preis gilt oft nur einige Monate. Entscheidend ist, was danach bis zum Laufzeitende fällig wird.'],
+  ['Mindestlaufzeit & Frist', 'Wie lange bist du gebunden, und bis wann musst du kündigen, damit der Vertrag nicht zu neuen Konditionen weiterläuft?'],
+  ['Einmalige Kosten', 'Anschluss-, Bereitstellungs- oder Versandkosten fallen nur einmal an, verteilen sich aber über die gesamte Laufzeit.'],
+  ['Bonus-Bedingungen', 'Boni werden häufig erst nach einigen Monaten gutgeschrieben und können an Bedingungen geknüpft sein. Prüfe, wann und ob er sicher kommt.'],
+  ['Preisanpassungen', 'Gilt eine Preisgarantie, und wofür genau? Bei Energie sind oft nur Teile des Preises garantiert.'],
+  ['Zusatzoptionen', 'Hardware-Miete, Optionen oder Pakete, die nach einer Gratisphase kostenpflichtig werden, gehören mit in die Rechnung.'],
+];
+const weitere = [
+  { h: 'Bandbreite', p: 'Wie viel Mbit/s deine gleichzeitigen Nutzungen brauchen.', href: '/rechner/bandbreite' },
+  { h: 'Ladekosten E-Auto', p: 'Was Laden zu Hause und öffentlich im Jahr kostet.', href: '/rechner/ladekosten' },
+  { h: 'Ratgeber: Fristen', p: 'Laufzeit, Verlängerung und Kündigung bei Handy und Internet.', href: '/ratgeber/handyvertrag-internet-kuendigen-fristen' },
+  { h: 'Ratgeber: Grundversorgung', p: 'Erkennen, mit zwei Wochen Frist kündigen, Sonderkündigung.', href: '/ratgeber/grundversorgung-strom-kuendigen' },
+];
+const faq = [
+  { q: 'Wie rechne ich den echten Monatspreis eines Lockangebots aus?', a: 'Addiere alle Monatsbeträge über die volle Mindestlaufzeit (Aktionsmonate zum Aktionspreis, restliche Monate zum regulären Preis), rechne einmalige Kosten hinzu, ziehe sichere Boni ab und teile das Ergebnis durch die Anzahl der Monate. Genau das macht der Rechner oben.' },
+  { q: 'Soll ich einen Bonus immer abziehen?', a: 'Nur wenn er sicher kommt. Wird ein Bonus erst nach einer Mindestbelieferung oder unter Bedingungen gutgeschrieben, rechne zur Sicherheit einmal mit und einmal ohne Bonus.' },
+  { q: 'Was ist mit Preiserhöhungen während der Laufzeit?', a: 'Der Rechner geht von gleichbleibenden Preisen aus. Gibt es keine oder nur eine eingeschränkte Preisgarantie, kann der tatsächliche Betrag höher liegen.' },
+  { q: 'Kann TarifWerk mein Angebot für mich prüfen?', a: 'Ja. Schick uns das Angebot oder deinen aktuellen Vertrag. Wir ordnen Kosten, Laufzeit und Bedingungen ein, kostenlos und ohne Abschlusszwang.' },
+];
+const tabs = [
+  { id: 'internet', label: 'Internet & Mobilfunk' },
+  { id: 'energie', label: 'Strom & Gas' },
+  { id: 'versicherung', label: 'Versicherungen' },
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Lockangebot-Rechner', applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, inLanguage: 'de-DE',
+};
+---
+<Base title="Lockangebot-Rechner: echte Vertragskosten | TarifWerk" description="Aktionspreis, Preis danach, Anschlusskosten und Bonus eintragen: Der kostenlose Rechner zeigt Gesamtkosten und echten Monatspreis über die Laufzeit." ld={ld}>
+  <CalcStyles />
+  <PageHero eyebrow="Kostenrechner" title="Was kostet dein Vertrag wirklich?" lead="Aktionspreis, Preis danach, Anschlusskosten und Bonus eintragen. Der Rechner zeigt die Gesamtkosten über die volle Laufzeit und den echten Durchschnitt pro Monat. Für Internet, Mobilfunk, Strom, Gas und jeden anderen Laufzeitvertrag.">
+    <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+      <a href="#lockrechner" class="btn btn-primary" data-magnetic>Jetzt rechnen <span class="arrow">↓</span></a>
+      <a href="#vertragscheck" class="btn btn-ghost">Bestehenden Vertrag durchgehen</a>
+    </div>
+  </PageHero>
+
+  <!-- ============ LOCKANGEBOT-RECHNER ============ -->
+  <section id="lockrechner" class="relative pb-24 lg:pb-32" aria-labelledby="lock-title">
+    <div class="mx-auto grid max-w-[1440px] gap-5 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr]" data-lock>
+      <form class="card !rounded-[32px] p-5 sm:p-8 lg:p-10" novalidate onsubmit="return false" data-reveal>
+        <p class="t-eyebrow">Schneller Kosten-Check</p>
+        <h2 id="lock-title" class="mt-4 text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-tight tracking-[-0.035em] text-white">Deine Vertragsdaten</h2>
+        <p class="mt-3 text-silver">Lockpreis in den ersten Monaten, danach teurer? Hier siehst du in Sekunden, was unterm Strich bleibt.</p>
+
+        <div class="calc-seg mt-7" role="group" aria-label="Preismodell">
+          <button type="button" aria-pressed="false" data-mode="single">Ein Preis</button>
+          <button type="button" aria-pressed="true" data-mode="promo">Aktionspreis</button>
+        </div>
+
+        <div class="mt-7 grid gap-4 sm:grid-cols-2">
+          <label class="calc-field sm:col-span-2"><span>Vertragslaufzeit in Monaten</span>
+            <div class="unit"><input name="duration" inputmode="numeric" value="24" autocomplete="off" /><span>Mon.</span></div>
+          </label>
+          <label class="calc-field" data-only="promo"><span>Aktionspreis / Monat</span>
+            <div class="unit"><input name="promoMonthly" inputmode="decimal" value="19,99" autocomplete="off" /><span>€</span></div>
+          </label>
+          <label class="calc-field" data-only="promo"><span>Aktionsdauer in Monaten</span>
+            <div class="unit"><input name="promoMonths" inputmode="numeric" value="6" autocomplete="off" /><span>Mon.</span></div>
+          </label>
+          <label class="calc-field sm:col-span-2" data-only="promo"><span>Preis danach / Monat</span>
+            <div class="unit"><input name="regularMonthly" inputmode="decimal" value="44,95" autocomplete="off" /><span>€</span></div>
+          </label>
+          <label class="calc-field sm:col-span-2" data-only="single" hidden><span>Monatliche Kosten in €</span>
+            <div class="unit"><input name="monthly" inputmode="decimal" autocomplete="off" placeholder="z. B. 29,99" /><span>€</span></div>
+          </label>
+          <label class="calc-field"><span>Einmalige Kosten in €</span>
+            <div class="unit"><input name="oneTime" inputmode="decimal" autocomplete="off" placeholder="0" /><span>€</span></div>
+          </label>
+          <label class="calc-field"><span>Bonus / Gutschrift in €</span>
+            <div class="unit"><input name="bonus" inputmode="decimal" autocomplete="off" placeholder="0" /><span>€</span></div>
+          </label>
+        </div>
+      </form>
+
+      <div class="card relative !rounded-[32px] !border-electric/30 bg-[linear-gradient(160deg,rgb(79_141_255/.16),rgb(10_18_36/.75))] p-5 sm:p-8 lg:sticky lg:top-24 lg:self-start lg:p-10" data-reveal>
+        <div class="glow-blob -right-20 -top-20 h-60 w-60 bg-electric/40" aria-hidden="true"></div>
+        <p class="relative text-xs font-bold uppercase tracking-[.16em] text-electric-soft" data-lock-state>Beispielrechnung · trag deine Werte ein</p>
+        <div class="relative mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <p class="text-sm font-semibold text-silver">Gesamtkosten über <span data-lock-months>24</span> Monate</p>
+            <p class="calc-big mt-2 text-[clamp(2.6rem,5.5vw,4.4rem)]" data-lock-total>929,04 €</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-silver">Ø pro Monat</p>
+            <p class="calc-big mt-2 text-[clamp(2.6rem,5.5vw,4.4rem)] text-gradient" data-lock-avg>38,71 €</p>
+          </div>
+        </div>
+
+        <!-- Monatsbalken -->
+        <div class="relative mt-8" aria-hidden="true">
+          <div class="relative flex h-36 items-end gap-[3px] rounded-2xl border border-white/5 bg-ink/50 p-3" data-lock-bars></div>
+          <div class="pointer-events-none absolute inset-x-3 bottom-3 top-3" data-lock-avgline-wrap>
+            <div class="absolute inset-x-0 border-t border-dashed border-champagne/80 transition-[bottom] duration-700" data-lock-avgline style="bottom:50%">
+              <span class="absolute -top-6 right-0 rounded-full bg-champagne/15 px-2 py-0.5 text-[11px] font-bold text-champagne">Ø</span>
+            </div>
+          </div>
+        </div>
+        <ul class="relative mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-silver" data-lock-legend>
+          <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-sm bg-electric-soft"></span><span data-leg-promo>Monat 1 bis 6 · 19,99 €</span></li>
+          <li class="flex items-center gap-2" data-leg-reg-li><span class="h-2.5 w-2.5 rounded-sm bg-electric-deep"></span><span data-leg-reg>ab Monat 7 · 44,95 €</span></li>
+        </ul>
+        <p class="relative mt-2 text-sm text-silver" data-lock-first12 hidden>Kosten in den ersten 12 Monaten: <strong class="text-white" data-lock-first12-v></strong></p>
+
+        <p class="relative mt-6 text-lg font-semibold leading-snug text-white" data-lock-sentence>Beworben werden 19,99 €. Tatsächlich zahlst du im Schnitt 38,71 €. Ab dem 7. Monat zahlst du 24,96 € mehr pro Monat.</p>
+        <p class="relative mt-3 text-sm text-steel">Inklusive der eingetragenen einmaligen Kosten und Boni, ohne Zusatzoptionen und Preisanpassungen.</p>
+        <p class="sr-only" aria-live="polite" data-lock-live></p>
+
+        <div class="relative mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={url('/anfrage?situation=vergleich')} class="btn btn-primary" data-magnetic data-lock-anfrage>Diese Rechnung prüfen lassen <span class="arrow">→</span></a>
+          <a href="#" class="btn btn-ghost" data-lock-wa target="_blank" rel="noopener">Per WhatsApp schicken</a>
+        </div>
+        <p class="relative mt-3 text-sm text-steel">Kostenlos und unverbindlich. Antwort meist am nächsten Werktag.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SO RECHNEST DU RICHTIG ============ -->
+  <section class="relative border-y border-white/5 bg-ink-900/60 py-24 lg:py-32" aria-labelledby="richtig-title">
+    <div class="absolute inset-0 bg-grid opacity-40" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>So rechnest du richtig</p>
+      <h2 id="richtig-title" class="t-h2 mt-5 max-w-[16ch]" data-split>Erst die Laufzeit. Dann der Preis.</h2>
+      <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([h, p], i) => (
+          <li class="card p-7" data-reveal>
+            <span class="text-[4.5rem] font-extrabold leading-none tracking-[-0.06em] text-outline">{String(i + 1).padStart(2, '0')}</span>
+            <p class="mt-8 text-xl font-extrabold tracking-[-0.02em] text-white">{h}</p>
+            <p class="mt-2 text-silver">{p}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-3xl text-sm text-steel" data-reveal>Der Rechner ersetzt keine Prüfung der Vertragsbedingungen. Er zeigt dir, ob sich ein genauer Blick lohnt.</p>
+    </div>
+  </section>
+
+  <!-- ============ VERTRAGSCHECK ============ -->
+  <section id="vertragscheck" class="relative py-24 lg:py-36" aria-labelledby="vc-title">
+    <div class="glow-blob -left-40 top-40 h-[480px] w-[480px] bg-electric-deep/35" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Vertragscheck</p>
+          <h2 id="vc-title" class="t-h2 mt-5" data-split>Deinen bestehenden Vertrag durchgehen.</h2>
+        </div>
+        <div data-reveal>
+          <p class="t-lead">Trag die Daten von Rechnung oder Vertrag ein. Du siehst sofort, was er dich wirklich kostet, wann er endet, bis wann du kündigen musst und was noch fehlt.</p>
+          <p class="mt-4 text-sm text-steel">Das ist eine Rechnung aus deinen Angaben, keine fachliche Prüfung. Die bekommst du kostenlos, wenn du sie anfragst. Bei Versicherungen übernimmt das ein zugelassener Fachpartner.</p>
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-5 lg:grid-cols-[1fr_1fr]" data-vc>
+        <div class="card !rounded-[32px] p-5 sm:p-8 lg:p-10" data-reveal>
+          <p class="mb-4 text-lg font-bold text-white" id="vc-which">Welcher Vertrag?</p>
+          <div class="calc-seg" role="tablist" aria-labelledby="vc-which">
+            {tabs.map((t, i) => (
+              <button type="button" role="tab" id={`vc-tab-${t.id}`} aria-controls={`vc-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>{t.label}</button>
+            ))}
+          </div>
+
+          <!-- Internet & Mobilfunk -->
+          <form id="vc-panel-internet" role="tabpanel" aria-labelledby="vc-tab-internet" class="mt-8 grid gap-4 sm:grid-cols-2" data-panel="internet" novalidate onsubmit="return false">
+            <label class="calc-field"><span>Anbieter (optional)</span><input name="anbieter" autocomplete="organization" /></label>
+            <label class="calc-field"><span>Art</span><select name="art"><option>Internet</option><option>Mobilfunk</option><option>Internet + TV</option><option>Kombi-Paket</option></select></label>
+            <label class="calc-field"><span>Monatlicher Preis (regulär) in € <em>*</em></span><div class="unit"><input name="preis" inputmode="decimal" required /><span>€</span></div></label>
+            <label class="calc-field"><span>Gibt es einen Aktionspreis?</span><select name="aktion"><option value="nein">nein</option><option value="ja">ja</option></select></label>
+            <label class="calc-field" data-if-aktion hidden><span>Aktionspreis pro Monat in €</span><div class="unit"><input name="aktionspreis" inputmode="decimal" /><span>€</span></div></label>
+            <label class="calc-field" data-if-aktion hidden><span>Aktion gilt für … Monate</span><div class="unit"><input name="aktionsmonate" inputmode="numeric" /><span>Mon.</span></div></label>
+            <label class="calc-field"><span>Mindestlaufzeit in Monaten <em>*</em></span><div class="unit"><input name="laufzeit" inputmode="numeric" value="24" required /><span>Mon.</span></div></label>
+            <label class="calc-field"><span>Vertragsbeginn</span><input name="beginn" type="month" /></label>
+            <label class="calc-field"><span>Kündigungsfrist in Monaten</span><div class="unit"><input name="frist" inputmode="numeric" value="1" /><span>Mon.</span></div></label>
+            <label class="calc-field"><span>Geschwindigkeit in Mbit/s (optional)</span><div class="unit"><input name="speed" inputmode="decimal" /><span>Mbit/s</span></div></label>
+            <label class="calc-field"><span>Einmalige Kosten in € (optional)</span><div class="unit"><input name="einmal" inputmode="decimal" /><span>€</span></div></label>
+            <label class="calc-field"><span>Bonus / Gutschrift in € (optional)</span><div class="unit"><input name="bonus" inputmode="decimal" /><span>€</span></div></label>
+          </form>
+
+          <!-- Strom & Gas -->
+          <form id="vc-panel-energie" role="tabpanel" aria-labelledby="vc-tab-energie" class="mt-8 grid gap-4 sm:grid-cols-2" data-panel="energie" hidden novalidate onsubmit="return false">
+            <label class="calc-field"><span>Anbieter (optional)</span><input name="anbieter" autocomplete="organization" /></label>
+            <label class="calc-field"><span>Energie</span><select name="art"><option>Strom</option><option>Gas</option></select></label>
+            <label class="calc-field sm:col-span-2"><span>Jahresverbrauch in kWh <em>*</em></span><div class="unit"><input name="kwh" inputmode="decimal" required aria-describedby="vc-kwh-hint" /><span>kWh</span></div><small id="vc-kwh-hint">Steht auf der letzten Jahresabrechnung.</small></label>
+            <label class="calc-field"><span>Arbeitspreis in ct/kWh <em>*</em></span><div class="unit"><input name="arbeitspreis" inputmode="decimal" required /><span>ct</span></div></label>
+            <label class="calc-field"><span>Grundpreis in € pro Monat <em>*</em></span><div class="unit"><input name="grundpreis" inputmode="decimal" required /><span>€</span></div></label>
+            <label class="calc-field"><span>Monatlicher Abschlag in € (optional)</span><div class="unit"><input name="abschlag" inputmode="decimal" /><span>€</span></div></label>
+            <label class="calc-field"><span>Bonus im ersten Jahr in € (optional)</span><div class="unit"><input name="bonus" inputmode="decimal" /><span>€</span></div></label>
+            <label class="calc-field"><span>Erstlaufzeit in Monaten</span><div class="unit"><input name="laufzeit" inputmode="numeric" value="12" /><span>Mon.</span></div></label>
+            <label class="calc-field"><span>Vertragsbeginn</span><input name="beginn" type="month" /></label>
+            <label class="calc-field sm:col-span-2"><span>Kündigungsfrist in Wochen (optional)</span><div class="unit"><input name="frist" inputmode="numeric" /><span>Wo.</span></div></label>
+          </form>
+
+          <!-- Versicherungen -->
+          <form id="vc-panel-versicherung" role="tabpanel" aria-labelledby="vc-tab-versicherung" class="mt-8 grid gap-4 sm:grid-cols-2" data-panel="versicherung" hidden novalidate onsubmit="return false">
+            <label class="calc-field"><span>Art der Versicherung</span><select name="art"><option>Haftpflicht</option><option>Hausrat</option><option>Wohngebäude</option><option>Kfz</option><option>Rechtsschutz</option><option>Berufsunfähigkeit</option><option>Andere</option></select></label>
+            <label class="calc-field"><span>Gesellschaft (optional)</span><input name="anbieter" autocomplete="organization" /></label>
+            <label class="calc-field"><span>Beitrag pro Zahlung in € <em>*</em></span><div class="unit"><input name="beitrag" inputmode="decimal" required /><span>€</span></div></label>
+            <label class="calc-field"><span>Zahlweise</span><select name="zahlweise"><option value="12">monatlich</option><option value="4">vierteljährlich</option><option value="2">halbjährlich</option><option value="1">jährlich</option></select></label>
+            <label class="calc-field"><span>Selbstbeteiligung in € (optional)</span><div class="unit"><input name="sb" inputmode="decimal" /><span>€</span></div></label>
+            <label class="calc-field"><span>Kündigungsfrist in Monaten</span><div class="unit"><input name="frist" inputmode="numeric" value="3" /><span>Mon.</span></div></label>
+            <label class="calc-field sm:col-span-2"><span>Versicherungsbeginn</span><input name="beginn" type="month" aria-describedby="vc-vb-hint" /><small id="vc-vb-hint">Der Jahrestag gilt hier als Hauptfälligkeit. Bitte im Vertrag prüfen.</small></label>
+          </form>
+        </div>
+
+        <!-- Ergebnis -->
+        <div class="card relative !rounded-[32px] p-5 sm:p-8 lg:sticky lg:top-24 lg:self-start lg:p-10" data-reveal>
+          <h3 class="text-xl font-extrabold tracking-[-0.02em] text-white">Ergebnis aus deinen Angaben</h3>
+          <p class="mt-4 text-silver" data-vc-empty>Trag die Pflichtfelder ein. Das Ergebnis erscheint sofort hier.</p>
+          <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2" data-vc-values hidden>
+            <div>
+              <p class="text-sm font-semibold text-silver" data-vc-l1></p>
+              <p class="calc-big mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)]" data-vc-v1></p>
+              <p class="mt-1 text-sm text-steel" data-vc-s1></p>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-silver" data-vc-l2></p>
+              <p class="calc-big mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)] text-gradient" data-vc-v2></p>
+              <p class="mt-1 text-sm text-steel" data-vc-s2></p>
+            </div>
+          </div>
+          <ul class="mt-6 space-y-2 text-[1.02rem] leading-relaxed text-white" data-vc-lines></ul>
+          <div hidden class="mt-6 rounded-2xl border border-champagne/25 bg-champagne/[.06] p-4" data-vc-open-wrap>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-champagne">Noch offen</p>
+            <p class="mt-1 text-silver" data-vc-open></p>
+          </div>
+          <div class="mt-6 border-t border-white/5 pt-6">
+            <p class="text-sm font-bold text-white">Vor einer Entscheidung prüfen</p>
+            <ul class="mt-3 space-y-2 text-silver" data-vc-check></ul>
+            <p class="mt-4 text-xs leading-relaxed text-steel" data-vc-disclaimer></p>
+          </div>
+          <p class="sr-only" aria-live="polite" data-vc-live></p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#" class="btn btn-primary" data-vc-cta>Vertragsprüfung anfragen <span class="arrow">→</span></a>
+            <button type="button" class="btn btn-ghost" data-vc-copy>Zusammenfassung kopieren</button>
+            <button type="button" class="btn btn-ghost" data-vc-ics hidden>Frist in den Kalender</button>
+          </div>
+          <p class="mt-4 text-xs leading-relaxed text-steel">Deine Angaben bleiben in diesem Browser-Tab und werden nicht automatisch übertragen. Unterlagen brauchst du für die Anfrage noch nicht. Was wir benötigen, sagen wir dir danach persönlich.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLISTE ============ -->
+  <section class="relative py-24 lg:py-32" aria-labelledby="check-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Checkliste</p>
+      <h2 id="check-title" class="t-h2 mt-5 max-w-[20ch]" data-split>Sechs Punkte, die jedes Angebot teurer machen können.</h2>
+      <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {checklist.map(([h, p], i) => (
+          <li class="card p-7 sm:p-8" data-reveal>
+            <span class="grid h-11 w-11 place-items-center rounded-2xl bg-electric/15 text-sm font-extrabold text-electric-soft">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-6 text-xl font-extrabold tracking-[-0.02em] text-white">{h}</h3>
+            <p class="mt-2 leading-relaxed text-silver">{p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WEITERE RECHNER ============ -->
+  <section class="relative pb-8" aria-labelledby="weitere-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Weitere Rechner und Ratgeber</p>
+      <h2 id="weitere-title" class="t-h2 mt-5" data-split>Noch eine Frage offen?</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {weitere.map((w) => (
+          <li data-reveal>
+            <a href={url(w.href)} class="card group flex h-full min-h-[220px] flex-col justify-between p-7">
+              <div>
+                <p class="text-xl font-extrabold tracking-[-0.02em] text-white">{w.h}</p>
+                <p class="mt-2 text-silver">{w.p}</p>
+              </div>
+              <span class="mt-6 inline-flex items-center gap-2 font-bold text-electric-soft group-hover:text-white">Öffnen <span class="transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={faq} eyebrow="Häufige Fragen" title="Kurz erklärt." />
+  <ContactChannels />
+</Base>
+
+<script>
+  import { parseDe, eur, num, tween, parseMonth, addMonths, monthLabel, announcer, downloadIcs, copyText } from '../../components/rechner/calc';
+
+  const WA = '4915782301076';
+  const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+  // ------------------------------------------------------------------ Lockangebot
+  const lock = document.querySelector<HTMLElement>('[data-lock]')!;
+  const lf = (n: string) => lock.querySelector<HTMLInputElement>(`[name="${n}"]`)!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = lock) => r.querySelector<T>(s)!;
+  let mode: 'promo' | 'single' = 'promo';
+  let touched = false;
+  const sayLock = announcer($('[data-lock-live]'));
+  const bars = $('[data-lock-bars]');
+
+  function renderBars(prices: number[], avg: number, promoLen: number) {
+    const max = Math.max(...prices, avg, 0.01);
+    const n = prices.length;
+    bars.style.gap = n > 60 ? '1px' : n > 30 ? '2px' : '3px';
+    if (bars.children.length !== n) {
+      bars.innerHTML = '';
+      for (let i = 0; i < n; i++) {
+        const b = document.createElement('div');
+        b.className = 'min-w-0 flex-1 rounded-t-[3px] transition-[height,background-color] duration-700 ease-[var(--ease-out-expo)]';
+        b.style.height = '0%';
+        bars.append(b);
+      }
+      bars.getBoundingClientRect();
+    }
+    [...bars.children].forEach((b, i) => {
+      const el = b as HTMLElement;
+      el.style.height = `${Math.max(2, (prices[i] / max) * 100)}%`;
+      el.style.backgroundColor = i < promoLen ? 'var(--color-electric-soft)' : 'var(--color-electric-deep)';
+    });
+    $('[data-lock-avgline]').style.bottom = `${Math.min(100, Math.max(0, (avg / max) * 100))}%`;
+  }
+
+  function calcLock() {
+    const duration = Math.round(parseDe(lf('duration').value) ?? 0);
+    const oneTime = parseDe(lf('oneTime').value) ?? 0;
+    const bonus = parseDe(lf('bonus').value) ?? 0;
+    const months = Math.min(Math.max(duration, 0), 120);
+    $('[data-lock-months]').textContent = String(duration > 0 ? duration : '…');
+    const totalEl = $('[data-lock-total]');
+    const avgEl = $('[data-lock-avg]');
+    const sentence = $('[data-lock-sentence]');
+    const first12 = $('[data-lock-first12]');
+    const waA = $<HTMLAnchorElement>('[data-lock-wa]');
+    const legPromo = $('[data-leg-promo]');
+    const legReg = $('[data-leg-reg]');
+    const legRegLi = $('[data-leg-reg-li]');
+
+    let prices: number[] = [];
+    let promoLen = 0;
+    let ok = duration > 0;
+    let promo = 0, regular = 0, pm = 0;
+    if (mode === 'promo') {
+      promo = parseDe(lf('promoMonthly').value) ?? NaN;
+      regular = parseDe(lf('regularMonthly').value) ?? NaN;
+      pm = Math.round(parseDe(lf('promoMonths').value) ?? 0);
+      ok = ok && Number.isFinite(promo) && Number.isFinite(regular);
+      if (ok) {
+        promoLen = Math.min(Math.max(pm, 0), duration);
+        prices = Array.from({ length: months }, (_, i) => (i < promoLen ? promo : regular));
+      }
+    } else {
+      regular = parseDe(lf('monthly').value) ?? NaN;
+      ok = ok && Number.isFinite(regular);
+      if (ok) prices = Array.from({ length: months }, () => regular);
+    }
+
+    if (!ok) {
+      totalEl.textContent = '…'; avgEl.textContent = '…'; totalEl.dataset.v = '0'; avgEl.dataset.v = '0';
+      sentence.textContent = mode === 'single' ? 'Trag die monatlichen Kosten ein.' : 'Trag Laufzeit und beide Preise ein.';
+      bars.innerHTML = ''; first12.hidden = true; waA.hidden = true;
+      return;
+    }
+    const total = mode === 'promo'
+      ? promoLen * promo + (duration - promoLen) * regular + oneTime - bonus
+      : duration * regular + oneTime - bonus;
+    const avg = total / duration;
+    tween(totalEl, total, eur);
+    tween(avgEl, avg, eur);
+    renderBars(prices, avg, mode === 'promo' ? promoLen : 0);
+
+    let text = '';
+    if (mode === 'promo') {
+      legPromo.parentElement!.hidden = false;
+      legPromo.textContent = promoLen > 0 ? `Monat 1 bis ${promoLen} · ${eur(promo)}` : `kein Aktionsmonat`;
+      legRegLi.hidden = promoLen >= duration;
+      legReg.textContent = `ab Monat ${promoLen + 1} · ${eur(regular)}`;
+      first12.hidden = true;
+      text = `Beworben werden ${eur(promo)}. Tatsächlich zahlst du im Schnitt ${eur(avg)}.`;
+      const diff = regular - promo;
+      if (promoLen > 0 && promoLen < duration && diff > 0.004) text += ` Ab dem ${promoLen + 1}. Monat zahlst du ${eur(diff)} mehr pro Monat.`;
+    } else {
+      legPromo.parentElement!.hidden = true;
+      legRegLi.hidden = false;
+      legReg.textContent = `${duration} Monate · ${eur(regular)}`;
+      first12.hidden = false;
+      $('[data-lock-first12-v]').textContent = eur(Math.min(12, duration) * regular);
+      text = `Tatsächlich zahlst du im Schnitt ${eur(avg)} pro Monat.`;
+    }
+    sentence.textContent = text;
+    $('[data-lock-state]').textContent = touched ? 'Deine Rechnung' : 'Beispielrechnung · trag deine Werte ein';
+    const summary = [
+      'Hallo TarifWerk, kannst du diese Rechnung prüfen?', '',
+      `Laufzeit: ${duration} Monate`,
+      mode === 'promo' ? `Aktionspreis: ${eur(promo)} für ${promoLen} Monate, danach ${eur(regular)}` : `Monatliche Kosten: ${eur(regular)}`,
+      oneTime ? `Einmalige Kosten: ${eur(oneTime)}` : '',
+      bonus ? `Bonus / Gutschrift: ${eur(bonus)}` : '',
+      `Gesamtkosten: ${eur(total)} · Ø ${eur(avg)} pro Monat`,
+    ].filter(Boolean).join('\n');
+    waA.href = `https://wa.me/${WA}?text=${encodeURIComponent(summary)}`;
+    waA.hidden = false;
+    // Rechnung in die Anfrage übernehmen (Feld „Was sollten wir vorab wissen?“)
+    const anf = $<HTMLAnchorElement>('[data-lock-anfrage]');
+    const vorab = summary.split('\n').slice(2).join(' · ');
+    const u = new URL(anf.href, location.href); u.searchParams.set('nachricht', `Lockangebot-Rechner: ${vorab}`); anf.href = u.pathname + u.search;
+    sayLock(`Gesamtkosten über ${duration} Monate: ${eur(total)}. Durchschnitt pro Monat: ${eur(avg)}.`);
+  }
+
+  lock.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.mode as typeof mode;
+    lock.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    lock.querySelectorAll<HTMLElement>('[data-only]').forEach((el) => (el.hidden = el.dataset.only !== mode));
+    if (mode === 'single' && !lf('monthly').value) lf('monthly').focus();
+    calcLock();
+  }));
+  lock.addEventListener('input', () => { touched = true; calcLock(); });
+  calcLock();
+
+  // ------------------------------------------------------------------ Vertragscheck
+  const vc = document.querySelector<HTMLElement>('[data-vc]')!;
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => vc.querySelector<T>(s)!;
+  const tabsEl = [...vc.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = [...vc.querySelectorAll<HTMLFormElement>('[data-panel]')];
+  const sayVc = announcer(q('[data-vc-live]'));
+  let active = 'internet';
+  let summaryText = '';
+  let icsInfo: { date: Date; title: string } | null = null;
+
+  const CHECK: Record<string, string[]> = {
+    internet: ['Kommt die gebuchte Geschwindigkeit tatsächlich an?', 'Sind Router, Optionen oder Hardware-Miete im Preis enthalten?', 'Wann endet die Mindestlaufzeit, und gibt es einen Treuerabatt bei Verlängerung?'],
+    energie: ['Gilt eine Preisgarantie, und für welche Preisbestandteile?', 'Ist der Bonus schon gutgeschrieben oder an eine Mindestbelieferung geknüpft?', 'Passt der Abschlag zum tatsächlichen Verbrauch?'],
+    versicherung: ['Passen Versicherungssumme und Leistungen noch zur aktuellen Lebens- oder Geschäftssituation?', 'Gibt es Doppelversicherungen (z. B. über Kreditkarte oder Partner)?', 'Kostet die monatliche Zahlweise einen Ratenzuschlag?'],
+  };
+  const DISCLAIMER: Record<string, string> = {
+    internet: 'Berechnet nur aus deinen Eingaben, ohne Marktvergleich und ohne Prüfung der Vertragsbedingungen. Eine fachliche Prüfung findet erst statt, wenn du sie anfragst.',
+    energie: 'Berechnet nur aus deinen Eingaben, ohne Marktvergleich und ohne Prüfung der Vertragsbedingungen. Eine fachliche Prüfung findet erst statt, wenn du sie anfragst.',
+    versicherung: 'Berechnet nur aus deinen Eingaben, ohne Prüfung der Vertragsbedingungen. TarifWerk berät nicht zu Versicherungen. Den Schutz prüft auf Wunsch ein zugelassener Fachpartner.',
+  };
+  const CTA: Record<string, [string, string]> = {
+    internet: ['Vertragsprüfung anfragen', 'anfrage/?thema=Internet%20%26%20Mobilfunk&situation=bestand'],
+    energie: ['Vertragsprüfung anfragen', 'anfrage/?thema=Strom%20%26%20Gas&situation=bestand'],
+    versicherung: ['Kontakt zum Fachpartner anfragen', 'anfrage/?thema=Versicherungen&situation=bestand'],
+  };
+
+  const now = new Date();
+  const nowIdx = now.getFullYear() * 12 + now.getMonth();
+  const idx = (d: { y: number; m: number }) => d.y * 12 + d.m;
+  const monate = (n: number) => `${num(n, 0, 1)} ${n === 1 ? 'Monat' : 'Monaten'}`;
+
+  function setTab(id: string, focus = false) {
+    active = id;
+    tabsEl.forEach((t) => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    calcVc();
+  }
+  tabsEl.forEach((t, i) => {
+    t.addEventListener('click', () => setTab(t.dataset.tab!));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
+      e.preventDefault();
+      const n = k === 'Home' ? 0 : k === 'End' ? tabsEl.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabsEl.length) % tabsEl.length;
+      setTab(tabsEl[n].dataset.tab!, true);
+    });
+  });
+
+  function calcVc() {
+    const p = panels.find((x) => x.dataset.panel === active)!;
+    const v = (n: string) => p.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${n}"]`)?.value ?? '';
+    const n = (k: string) => parseDe(v(k));
+    const lines: string[] = [];
+    const open: string[] = [];
+    let l1 = '', v1: number | null = null, s1 = '', l2 = '', v2: number | null = null, s2 = '';
+    const sum: string[] = ['Meine Angaben aus dem TarifWerk-Vertragscheck:'];
+    icsInfo = null;
+
+    if (active === 'internet') {
+      const preis = n('preis'); const lz = Math.round(n('laufzeit') ?? 0); const frist = n('frist');
+      const aktion = v('aktion') === 'ja';
+      p.querySelectorAll<HTMLElement>('[data-if-aktion]').forEach((el) => (el.hidden = !aktion));
+      const ap = n('aktionspreis'); const am = Math.round(n('aktionsmonate') ?? 0);
+      const einmal = n('einmal') ?? 0; const bonus = n('bonus') ?? 0;
+      const beginn = parseMonth(v('beginn'));
+      if (preis == null) open.push('regulärer Monatspreis');
+      if (!lz) open.push('Mindestlaufzeit');
+      if (aktion && (ap == null || !am)) open.push('Aktionspreis und Aktionsdauer');
+      if (!beginn) open.push('Vertragsbeginn (für Laufzeitende und Kündigungstermin)');
+      sum.push(`Vertrag: ${v('art')}${v('anbieter') ? ` bei ${v('anbieter')}` : ''}`);
+      if (preis != null && lz > 0) {
+        const pmon = aktion && ap != null && am > 0 ? Math.min(am, lz) : 0;
+        const total = pmon * (ap ?? 0) + (lz - pmon) * preis + einmal - bonus;
+        l1 = `Gesamtkosten über ${lz} Monate`; v1 = total; s1 = einmal || bonus ? 'inkl. Einmalkosten und Bonus' : '';
+        l2 = 'Durchschnitt pro Monat'; v2 = total / lz; s2 = pmon ? `beworben: ${eur(ap!)} für ${pmon} Monate` : '';
+        sum.push(`Preis: ${eur(preis)} pro Monat${pmon ? ` (Aktion: ${eur(ap!)} für ${pmon} Monate)` : ''}`, `Mindestlaufzeit: ${lz} Monate`);
+        if (einmal) sum.push(`Einmalige Kosten: ${eur(einmal)}`);
+        if (bonus) sum.push(`Bonus: ${eur(bonus)}`);
+        if (n('speed')) sum.push(`Geschwindigkeit: ${num(n('speed')!)} Mbit/s`);
+        sum.push(`Gesamtkosten: ${eur(total)} · Ø ${eur(total / lz)} pro Monat`);
+        if (beginn) {
+          const end = addMonths(beginn, lz);
+          sum.push(`Beginn: ${monthLabel(beginn)}`);
+          if (idx(end) <= nowIdx) {
+            lines.push(`Die Mindestlaufzeit ist seit ${monthLabel(end)} vorbei.`);
+          } else {
+            lines.push(`Mindestlaufzeit endet ${monthLabel(end)}.`);
+            sum.push(`Mindestlaufzeit endet: ${monthLabel(end)}`);
+            if (frist != null && frist >= 0) {
+              const dl = addMonths(end, -Math.round(frist));
+              lines.push(`Kündigung spätestens bis ${monthLabel(dl)} (bei ${monate(Math.round(frist))} Frist).`);
+              sum.push(`Kündigung spätestens bis: ${monthLabel(dl)}`);
+              icsInfo = { date: new Date(dl.y, dl.m, 1), title: `Kündigungsfrist ${v('art')}${v('anbieter') ? ` (${v('anbieter')})` : ''}: spätestens bis ${monthLabel(dl)}` };
+            }
+          }
+        }
+      }
+    } else if (active === 'energie') {
+      const kwh = n('kwh'); const ct = n('arbeitspreis'); const gp = n('grundpreis');
+      const abschlag = n('abschlag'); const bonus = n('bonus'); const lz = Math.round(n('laufzeit') ?? 12); const fristW = n('frist');
+      const beginn = parseMonth(v('beginn'));
+      if (kwh == null) open.push('Jahresverbrauch');
+      if (ct == null) open.push('Arbeitspreis');
+      if (gp == null) open.push('Grundpreis');
+      if (abschlag == null) open.push('Abschlag (für den Abgleich mit den Kosten)');
+      if (!beginn) open.push('Vertragsbeginn');
+      sum.push(`Vertrag: ${v('art')}${v('anbieter') ? ` bei ${v('anbieter')}` : ''}`);
+      if (kwh != null && kwh > 0 && ct != null && gp != null) {
+        const year = kwh * ct / 100 + gp * 12;
+        l1 = 'Kosten pro Jahr'; v1 = year; s1 = bonus ? `erstes Jahr mit Bonus: ${eur(year - bonus)}` : '';
+        l2 = 'Durchschnitt pro Monat'; v2 = year / 12; s2 = `effektiv ${num(year / kwh * 100, 1, 1)} ct/kWh inkl. Grundpreis`;
+        sum.push(`Verbrauch: ${num(kwh, 0, 0)} kWh/Jahr`, `Arbeitspreis: ${num(ct, 0, 2)} ct/kWh · Grundpreis: ${eur(gp)} pro Monat`, `Kosten: ${eur(year)} pro Jahr (${eur(year / 12)} pro Monat)`);
+        if (bonus) sum.push(`Bonus im ersten Jahr: ${eur(bonus)}`);
+        if (abschlag != null) {
+          const diff = abschlag * 12 - year;
+          sum.push(`Abschlag: ${eur(abschlag)} pro Monat`);
+          if (Math.abs(diff) < 0.005) lines.push('Die Abschläge decken die Kosten rechnerisch genau.');
+          else if (diff < 0) lines.push(`Die Abschläge liegen rechnerisch ${eur(-diff)} im Jahr unter den Kosten (mögliche Nachzahlung).`);
+          else lines.push(`Die Abschläge liegen rechnerisch ${eur(diff)} im Jahr über den Kosten (mögliches Guthaben).`);
+        }
+        if (beginn && lz > 0) {
+          const end = addMonths(beginn, lz);
+          lines.push(`Erstlaufzeit endet ${monthLabel(end)}${fristW ? `, Kündigungsfrist ${num(fristW, 0, 0)} ${fristW === 1 ? 'Woche' : 'Wochen'}` : ''}.`);
+          sum.push(`Beginn: ${monthLabel(beginn)} · Erstlaufzeit endet: ${monthLabel(end)}`);
+          if (fristW && idx(end) > nowIdx) {
+            const d = new Date(end.y, end.m, 1 - Math.round(fristW * 7));
+            icsInfo = { date: d, title: `Kündigungsfrist ${v('art')}${v('anbieter') ? ` (${v('anbieter')})` : ''}: Erstlaufzeit endet ${monthLabel(end)}` };
+          }
+        }
+        lines.push('Für Verträge ab 01.03.2022 gilt: Nach der Erstlaufzeit verlängert sich der Vertrag nur noch unbefristet mit höchstens einem Monat Kündigungsfrist (§ 309 Nr. 9 BGB).');
+      }
+    } else {
+      const beitrag = n('beitrag'); const zw = Number(v('zahlweise')) || 12; const sb = n('sb'); const frist = Math.round(n('frist') ?? 0);
+      const beginn = parseMonth(v('beginn'));
+      const zwLabel = (p.querySelector<HTMLSelectElement>('[name="zahlweise"]')!.selectedOptions[0]?.text) || 'monatlich';
+      if (beitrag == null) open.push('Beitrag');
+      if (!beginn) open.push('Versicherungsbeginn (für den nächsten Kündigungstermin)');
+      if (sb == null) open.push('Selbstbeteiligung');
+      sum.push(`Versicherung: ${v('art')}${v('anbieter') ? ` bei ${v('anbieter')}` : ''}`);
+      if (beitrag != null) {
+        const year = beitrag * zw;
+        l1 = 'Beitrag pro Jahr'; v1 = year; s1 = '';
+        l2 = 'Entspricht pro Monat'; v2 = year / 12; s2 = zwLabel;
+        sum.push(`Beitrag: ${eur(beitrag)} ${zwLabel} = ${eur(year)}/Jahr`);
+        if (beginn) {
+          sum.push(`Beginn: ${monthLabel(beginn)}`);
+          const k = Math.max(1, Math.ceil((nowIdx + 1 - idx(beginn)) / 12));
+          const ann = addMonths(beginn, 12 * k);
+          lines.push(`Nächster Jahrestag: ${monthLabel(ann)}.`);
+          const dl = addMonths(ann, -frist);
+          lines.push(`Kündigung dann spätestens bis ${monthLabel(dl)} (bei ${monate(frist)} Frist). Hauptfälligkeit im Vertrag prüfen.`);
+          icsInfo = { date: new Date(dl.y, dl.m, 1), title: `Kündigungsfrist ${v('art')}-Versicherung: spätestens bis ${monthLabel(dl)}` };
+        }
+        if (sb != null) sum.push(`Selbstbeteiligung: ${num(sb, 0, 2)} €`);
+      }
+    }
+
+    // Ausgabe
+    const has = v1 != null;
+    q('[data-vc-empty]').hidden = has;
+    q('[data-vc-values]').hidden = !has;
+    if (has) {
+      q('[data-vc-l1]').textContent = l1; tween(q('[data-vc-v1]'), v1!, eur); q('[data-vc-s1]').textContent = s1;
+      q('[data-vc-l2]').textContent = l2; tween(q('[data-vc-v2]'), v2!, eur); q('[data-vc-s2]').textContent = s2;
+    }
+    const ul = q('[data-vc-lines]');
+    ul.innerHTML = '';
+    lines.forEach((t) => { const li = document.createElement('li'); li.textContent = t; if (t.startsWith('Für Verträge ab')) li.className = 'text-sm text-silver'; ul.append(li); });
+    q('[data-vc-open-wrap]').hidden = open.length === 0;
+    q('[data-vc-open]').textContent = open.join(' · ');
+    const chk = q('[data-vc-check]');
+    chk.innerHTML = '';
+    CHECK[active].forEach((t) => { const li = document.createElement('li'); li.className = 'flex gap-3'; li.innerHTML = '<span class="text-electric-soft" aria-hidden="true">●</span>'; li.append(document.createTextNode(t)); chk.append(li); });
+    q('[data-vc-disclaimer]').textContent = DISCLAIMER[active];
+    const cta = q<HTMLAnchorElement>('[data-vc-cta]');
+    cta.firstChild!.textContent = CTA[active][0] + ' ';
+    cta.href = BASE + CTA[active][1];
+    q('[data-vc-ics]').hidden = !icsInfo;
+    summaryText = sum.join('\n');
+    if (has) sayVc(`${l1}: ${eur(v1!)}. ${l2}: ${eur(v2!)}. ${lines.filter((l) => !l.startsWith('Für Verträge')).join(' ')}`);
+  }
+
+  vc.addEventListener('input', calcVc);
+  vc.addEventListener('change', calcVc);
+  q<HTMLButtonElement>('[data-vc-copy]').addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, summaryText, 'Zusammenfassung kopieren'));
+  q<HTMLButtonElement>('[data-vc-ics]').addEventListener('click', () => { if (icsInfo) downloadIcs(icsInfo.date, icsInfo.title, `${summaryText}\n\nErstellt mit dem TarifWerk-Vertragscheck.`); });
+
+  const bereich = new URLSearchParams(location.search).get('bereich');
+  const pre = bereich === 'energie' ? 'energie' : bereich === 'versicherung' || bereich === 'versicherungen' ? 'versicherung' : 'internet';
+  setTab(pre);
+</script>

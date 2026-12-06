@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import ShaderBg from '../components/ShaderBg.astro';
+import { url } from '../lib/site';
+const links = [['/leistungen', 'Alle Themen'], ['/rechner', 'Rechner'], ['/berater', 'Berater'], ['/faq', 'FAQ'], ['/kontakt', 'Kontakt']];
+---
+<Base title="Seite nicht gefunden | TarifWerk" description="Diese Seite gibt es nicht. Hier geht es weiter.">
+  <section class="relative flex min-h-[100svh] items-center overflow-hidden pt-[var(--header-h)]">
+    <ShaderBg />
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-[1440px] px-4 sm:px-8">
+      <p class="text-[clamp(7rem,24vw,20rem)] font-extrabold leading-none tracking-[-0.07em] text-outline" aria-hidden="true">404</p>
+      <h1 class="t-h1 -mt-4 max-w-[16ch]">Diese Seite gibt es nicht. Dein Vertrag schon.</h1>
+      <p class="t-lead mt-6 max-w-xl">Vielleicht hat sich die Adresse geändert. Hier geht es direkt weiter:</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={url('/')} class="btn btn-primary">Zur Startseite <span class="arrow">→</span></a>
+        <a href={url('/anfrage')} class="btn btn-ghost">Vertrag prüfen lassen</a>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-silver">
+        {links.map(([h, l]) => <li><a href={url(h)} class="hover:text-white">{l} →</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import ContactChannels from '../../components/ContactChannels.astro';
+import CalcStyles from '../../components/rechner/CalcStyles.astro';
+import { url } from '../../lib/site';
+
+const felder = [
+  { name: 'kmPerYear', label: 'Kilometer pro Jahr', unit: 'km', req: true, hint: 'Zum Beispiel aus dem Leasingvertrag oder vom Tacho.', mode: 'numeric' },
+  { name: 'kwhPer100', label: 'Verbrauch in kWh je 100 km', unit: 'kWh', req: true, hint: 'Bordcomputer oder Herstellerangabe.', mode: 'decimal' },
+  { name: 'lossPercent', label: 'Ladeverluste in %', unit: '%', req: true, hint: 'Unterschied zwischen Anzeige im Auto und Stromzähler. Ohne Angabe wird nicht gerechnet.', mode: 'decimal' },
+  { name: 'homeCt', label: 'Strompreis zu Hause in ct/kWh', unit: 'ct', req: true, hint: 'Steht auf der Stromrechnung (Arbeitspreis).', mode: 'decimal' },
+  { name: 'publicShare', label: 'Anteil öffentlich geladen in %', unit: '%', req: false, hint: 'Leer oder 0, wenn nur zu Hause geladen wird.', mode: 'decimal' },
+];
+const faq = [
+  { q: 'Warum sind alle Felder leer?', a: 'Für Fahrleistung, Verbrauch, Strompreis und Ladeverluste gibt es keinen Wert, der für jedes Auto stimmt. Ein voreingestellter Wert würde das Ergebnis schöner aussehen lassen, als es ist.' },
+  { q: 'Was sind Ladeverluste?', a: 'Beim Laden geht ein Teil des Stroms als Wärme verloren. Den Wert siehst du als Unterschied zwischen dem, was der Zähler im Haus misst, und dem, was im Auto ankommt.' },
+  { q: 'Was ist mit dem Netzentgelt nach § 14a EnWG?', a: 'Wallboxen über 4,2 kW gelten als steuerbare Verbrauchseinrichtung. Dafür kann der Netzbetreiber ein reduziertes Netzentgelt gewähren. Wie hoch das ist, hängt vom Netzbetreiber ab, deshalb rechnet der Rechner es nicht ein.' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Ladekosten-Rechner', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, inLanguage: 'de-DE' };
+---
+<Base title="E-Auto Ladekosten berechnen | TarifWerk" description="Kilometer, Verbrauch, Ladeverluste und Strompreis eintragen: Was Laden im Jahr, im Monat und je 100 km kostet. Kostenlos, ohne Anmeldung." ld={ld}>
+  <CalcStyles />
+  <PageHero eyebrow="Kostenloser Rechner" title="Was kostet das Laden im Jahr?" lead="Mit deinen eigenen Zahlen: Kilometer, Verbrauch, Ladeverluste und Strompreis. Zu Hause und öffentlich." />
+
+  <section class="relative pb-24 lg:pb-32" aria-label="Ladekosten-Rechner">
+    <div class="mx-auto grid max-w-[1440px] gap-5 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr]" data-lk>
+      <form class="card !rounded-[32px] p-5 sm:p-8 lg:p-10" novalidate onsubmit="return false" data-reveal>
+        <div class="grid gap-5 sm:grid-cols-2">
+          {felder.map((f) => (
+            <label class="calc-field">
+              <span>{f.label} {f.req && <em>*</em>}</span>
+              <div class="unit"><input name={f.name} inputmode={f.mode as any} autocomplete="off" aria-describedby={`lk-${f.name}-hint`} required={f.req} /><span>{f.unit}</span></div>
+              <small id={`lk-${f.name}-hint`}>{f.hint}</small>
+            </label>
+          ))}
+          <label class="calc-field" data-public-ct hidden>
+            <span>Preis beim öffentlichen Laden in ct/kWh <em>*</em></span>
+            <div class="unit"><input name="publicCt" inputmode="decimal" autocomplete="off" /><span>ct</span></div>
+          </label>
+        </div>
+      </form>
+
+      <div class="card relative !rounded-[32px] !border-electric/30 bg-[linear-gradient(160deg,rgb(79_141_255/.16),rgb(10_18_36/.75))] p-5 sm:p-8 lg:sticky lg:top-24 lg:self-start lg:p-10" data-reveal>
+        <div class="glow-blob -right-20 -top-20 h-60 w-60 bg-electric/40" aria-hidden="true"></div>
+        <h2 class="relative text-xl font-extrabold tracking-[-0.02em] text-white">Rechnung aus deinen Angaben</h2>
+        <div class="relative mt-5 rounded-2xl border border-champagne/25 bg-champagne/[.06] p-4" data-lk-open>
+          <p class="text-xs font-bold uppercase tracking-[.16em] text-champagne">Noch offen</p>
+          <p class="mt-1 text-silver" data-lk-open-text>Kilometer pro Jahr · Verbrauch · Ladeverluste · Strompreis zu Hause</p>
+        </div>
+        <div class="relative mt-6" data-lk-result hidden>
+          <p class="text-sm font-semibold text-silver">Ladekosten pro Jahr</p>
+          <p class="calc-big mt-2 text-[clamp(3rem,6.5vw,5.2rem)] text-gradient" data-lk-year>0</p>
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-white/5 bg-ink/40 p-4"><p class="text-sm text-silver">Pro Monat</p><p class="calc-big mt-1 text-[clamp(1.6rem,3vw,2.2rem)]" data-lk-month>0</p></div>
+            <div class="rounded-2xl border border-white/5 bg-ink/40 p-4"><p class="text-sm text-silver">Je 100 km</p><p class="calc-big mt-1 text-[clamp(1.6rem,3vw,2.2rem)]" data-lk-100>0</p></div>
+          </div>
+          <div class="mt-6">
+            <div class="flex h-3 overflow-hidden rounded-full bg-white/5" aria-hidden="true">
+              <div class="h-full bg-gradient-to-r from-electric-deep to-electric-soft transition-[width] duration-700 ease-[var(--ease-out-expo)]" data-lk-bar-home style="width:100%"></div>
+              <div class="h-full bg-champagne/80 transition-[width] duration-700 ease-[var(--ease-out-expo)]" data-lk-bar-pub style="width:0%"></div>
+            </div>
+            <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-silver">
+              <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-sm bg-electric-soft"></span>zu Hause: <strong class="text-white" data-lk-home-eur></strong></li>
+              <li class="flex items-center gap-2" data-lk-pub-li hidden><span class="h-2.5 w-2.5 rounded-sm bg-champagne"></span>öffentlich: <strong class="text-white" data-lk-pub-eur></strong></li>
+            </ul>
+          </div>
+          <p class="mt-6 text-sm font-semibold text-silver">Strom über den Zähler zu Hause</p>
+          <p class="mt-1 text-lg text-white" data-lk-kwh></p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-lk-live></p>
+        <div class="relative mt-8 space-y-3 border-t border-white/5 pt-6 text-sm leading-relaxed text-silver">
+          <p>Gleichbleibende Preise angenommen, ohne Grundpreis, Wallbox und Installation. Ladeverluste zählen nur beim Laden zu Hause.</p>
+          <p>Eine Wallbox über 4,2 kW gilt als steuerbare Verbrauchseinrichtung. Dafür kann ein reduziertes Netzentgelt gelten (§ 14a EnWG). Was das für dich bedeutet, steht bei der <a class="text-electric-soft underline underline-offset-2 hover:text-white" href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html" target="_blank" rel="noopener">Bundesnetzagentur<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
+        </div>
+        <a href={url('/anfrage?thema=Wallbox%20%26%20E-Mobilit%C3%A4t')} class="btn btn-primary relative mt-8" data-magnetic>Wallbox und Stromtarif besprechen <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Kurz erklärt" />
+  <section class="relative -mt-8 pb-8" aria-label="Weiterführend">
+    <p class="mx-auto max-w-[1440px] px-4 text-silver sm:px-8" data-reveal>Wallbox, Hausanschluss und Stromtarif zusammen: <a href={url('/leistungen/wallbox-e-mobilitaet')} class="font-semibold text-electric-soft underline underline-offset-4 hover:text-white">Wallbox &amp; E-Mobilität</a>. Den eigenen Stromvertrag rechnet der <a href={url('/rechner?bereich=energie#vertragscheck')} class="font-semibold text-electric-soft underline underline-offset-4 hover:text-white">Vertragscheck</a> durch.</p>
+  </section>
+  <ContactChannels />
+</Base>
+
+<script>
+  import { parseDe, eur, num, tween, announcer } from '../../components/rechner/calc';
+
+  const root = document.querySelector<HTMLElement>('[data-lk]')!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const f = (n: string) => parseDe($<HTMLInputElement>(`[name="${n}"]`).value);
+  const say = announcer($('[data-lk-live]'));
+
+  function calc() {
+    const km = f('kmPerYear'), kwh = f('kwhPer100'), loss = f('lossPercent'), ct = f('homeCt');
+    const share = Math.min(100, Math.max(0, f('publicShare') ?? 0));
+    const pubField = $('[data-public-ct]');
+    pubField.hidden = !(share > 0);
+    $<HTMLInputElement>('[name="publicCt"]').required = share > 0;
+    const pubCt = f('publicCt');
+    const open: string[] = [];
+    if (km == null || km <= 0) open.push('Kilometer pro Jahr');
+    if (kwh == null || kwh <= 0) open.push('Verbrauch');
+    if (loss == null) open.push('Ladeverluste');
+    if (ct == null) open.push('Strompreis zu Hause');
+    if (share > 0 && pubCt == null) open.push('Preis beim öffentlichen Laden');
+    $('[data-lk-open]').hidden = open.length === 0;
+    $('[data-lk-open-text]').textContent = open.join(' · ');
+    const res = $('[data-lk-result]');
+    if (open.length) { res.hidden = true; return; }
+
+    const carKwh = (km! * kwh!) / 100;
+    const homeMeter = carKwh * (1 - share / 100) * (1 + loss! / 100);
+    const homeEur = (homeMeter * ct!) / 100;
+    const pubKwh = carKwh * (share / 100);
+    const pubEur = share > 0 ? (pubKwh * pubCt!) / 100 : 0;
+    const year = homeEur + pubEur;
+    res.hidden = false;
+    tween($('[data-lk-year]'), year, eur);
+    tween($('[data-lk-month]'), year / 12, eur);
+    tween($('[data-lk-100]'), (year / km!) * 100, eur);
+    const homePct = year > 0 ? (homeEur / year) * 100 : 100;
+    $('[data-lk-bar-home]').style.width = `${homePct}%`;
+    $('[data-lk-bar-pub]').style.width = `${100 - homePct}%`;
+    $('[data-lk-home-eur]').textContent = eur(homeEur);
+    $('[data-lk-pub-li]').hidden = !(share > 0);
+    $('[data-lk-pub-eur]').textContent = eur(pubEur);
+    $('[data-lk-kwh]').textContent = `${num(homeMeter, 0, 0)} kWh im Jahr${share > 0 ? `, dazu ${eur(pubEur)} für öffentliches Laden` : ''}`;
+    say(`Ladekosten pro Jahr: ${eur(year)}. Pro Monat: ${eur(year / 12)}. Je 100 km: ${eur((year / km!) * 100)}.`);
+  }
+  root.addEventListener('input', calc);
+  calc();
+</script>

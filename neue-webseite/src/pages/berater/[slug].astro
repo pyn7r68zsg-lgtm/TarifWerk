@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import LeadWizard from '../../components/LeadWizard.astro';
+import { BERATER } from '../../lib/data';
+import { SITE, url } from '../../lib/site';
+import { img } from '../../lib/images';
+
+export function getStaticPaths() {
+  return BERATER.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props as { b: (typeof BERATER)[number] };
+const first = b.name.split(' ')[0];
+const STEPS = [
+  { n: '01', h: 'Situation schildern', p: 'Kurz klären, worum es geht, was heute besteht und welche Kriterien wichtig sind.' },
+  { n: '02', h: 'Wir sortieren die Fakten', p: 'Bedarf, bestehende Verträge, relevante Kosten, Fristen und Rahmenbedingungen kommen auf den Tisch.' },
+  { n: '03', h: 'Unterschiede verstehen', p: 'Konkrete Optionen werden verständlich eingeordnet, inklusive Grenzen und Bedingungen.' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: b.name, jobTitle: b.role, worksFor: { '@type': 'Organization', name: 'TarifWerk' } };
+---
+<Base title={`${b.name} | Beratung bei TarifWerk`} description={b.description} ld={ld}>
+  <section class="relative overflow-hidden pt-[calc(var(--header-h)+2rem)] pb-16 lg:pt-[calc(var(--header-h)+4rem)] lg:pb-28">
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="glow-blob right-0 top-20 h-[500px] w-[600px] bg-electric-deep/40" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <a href={url('/berater')} class="inline-flex items-center gap-2 text-sm font-semibold text-silver hover:text-white" data-reveal="fade">← Alle Berater</a>
+      <div class="mt-8 grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+        <div class="relative" data-reveal="scale">
+          <div class="card relative aspect-square !rounded-[40px]" data-tilt>
+            <Image src={img(`advisor:${b.advisorId}`)} alt={b.alt} widths={[500, 800, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+            {b.quote && <blockquote class="absolute bottom-5 left-5 right-5 rounded-2xl glass p-5 text-lg font-semibold leading-snug text-white">„{b.quote}“</blockquote>}
+          </div>
+        </div>
+        <div>
+          <p class="t-eyebrow" data-reveal="fade">{b.role}</p>
+          <h1 class="t-h1 mt-5" data-split="hero">{b.name}</h1>
+          <p class="t-lead mt-7" data-reveal>{b.bio}</p>
+          <dl class="mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-3" data-reveal>
+            {(b.facts || []).map((f) => (
+              <div class="bg-ink-900 p-5">
+                <dt class="text-xs font-bold uppercase tracking-[.16em] text-steel">{f.k}</dt>
+                <dd class="mt-2 text-sm font-semibold leading-relaxed text-white">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-10 text-xs font-bold uppercase tracking-[.16em] text-steel" data-reveal>Direkter Draht</p>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal>
+            {b.whatsapp && <a href={b.whatsapp} class="btn btn-wa">WhatsApp schreiben</a>}
+            {b.tel && <a href={b.tel} class="btn btn-ghost">Anrufen {b.telLabel}</a>}
+            <a href="#termin" class="btn btn-primary" data-magnetic>Termin anfragen <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="relative overflow-hidden border-t border-white/5 bg-ink-900/60 py-20 lg:py-32" aria-labelledby="termin-title">
+    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="t-eyebrow" data-reveal>Terminanfrage</p>
+        <h2 id="termin-title" class="t-h2 mt-5" data-split>{b.talkTitle}</h2>
+        <p class="t-lead mt-6" data-reveal>{b.talkText}</p>
+        <ol class="mt-10 space-y-6" role="list">
+          {STEPS.map((s) => (
+            <li class="flex gap-5" data-reveal>
+              <span class="text-3xl font-extrabold tracking-[-0.04em] text-outline">{s.n}</span>
+              <div><p class="text-lg font-bold text-white">{s.h}</p><p class="mt-1 text-silver">{s.p}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div data-reveal>
+        <LeadWizard id="termin-form" advisor={{ name: b.name, whatsapp: b.whatsapp }} title={`Gespräch mit ${first}`} />
+      </div>
+    </div>
+  </section>
+</Base>

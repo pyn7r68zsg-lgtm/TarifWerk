@@ -1,0 +1,237 @@
+{
+ "team": {
+  "h2": "Wir nehmen lieber wenige richtige Berater als viele schnelle.",
+  "p": "Jeder Berater bei TarifWerk arbeitet nach denselben Grundsätzen: verständlich erklären, Angebote mehrerer Anbieter einordnen, erreichbar bleiben. Du möchtest Teil davon werden? Berater werden."
+ },
+ "items": [
+  {
+   "advisorId": "1",
+   "alt": "Porträt von Marvin Noel Egenolf, TarifWerk-Berater",
+   "name": "Marvin Noel Egenolf",
+   "role": "Gründer von TarifWerk",
+   "location": "Wiesbaden · Deutschlandweit",
+   "teaser": "Marvin Egenolf ist 23 Jahre alt und bereits früh in die Welt des Vertriebs eingestiegen. Dabei hat er schnell gelernt, was gute Beratung für ihn ausmacht, und genauso wichtig: was er bewusst anders machen möchte. Für ihn stehen Ehrlichkeit, Vertrauen und eine persönliche Beratung auf Augenhöhe im Mittelpunkt. Statt schnellen Abschlüssen geht es ihm darum, die Situation des Kunden wirklich zu verstehen und gemeinsam eine Lösung zu finden, die langfristig passt. Mit viel Ehrgeiz, klaren Vorstellungen und einem hohen Anspruch an Qualität verfolgt er das Ziel, Beratung moderner, persönlicher und transparenter zu gestalten.",
+   "focus": [
+    "Verträge im Alltag (2 Themen)",
+    "Zuhause & Energie (3 Themen)",
+    "Werte & Immobilien (1 Thema)"
+   ],
+   "slug": "marvin-egenolf",
+   "description": "Marvin Noel Egenolf: persönliche Beratung in Wiesbaden und digital. Jetzt Profil ansehen und Erstgespräch anfragen.",
+   "quote": "Die beste Zeit, einen Baum zu pflanzen, war vor 20 Jahren; die zweitbeste Zeit ist jetzt.",
+   "bio": "Marvin Egenolf ist 23 Jahre alt und bereits früh in die Welt des Vertriebs eingestiegen. Dabei hat er schnell gelernt, was gute Beratung für ihn ausmacht, und genauso wichtig: was er bewusst anders machen möchte. Für ihn stehen Ehrlichkeit, Vertrauen und eine persönliche Beratung auf Augenhöhe im Mittelpunkt. Statt schnellen Abschlüssen geht es ihm darum, die Situation des Kunden wirklich zu verstehen und gemeinsam eine Lösung zu finden, die langfristig passt. Mit viel Ehrgeiz, klaren Vorstellungen und einem hohen Anspruch an Qualität verfolgt er das Ziel, Beratung moderner, persönlicher und transparenter zu gestalten.",
+   "facts": [
+    {
+     "k": "Zuständig für",
+     "v": "Internet & Mobilfunk · Strom & Gas · Sicherheitstechnik · Edelmetalle · Klimaanlagen · Smart Home"
+    },
+    {
+     "k": "Region",
+     "v": "Wiesbaden · Mainz · Frankfurt am Main · Rhein-Main-Gebiet"
+    },
+    {
+     "k": "Erreichbar",
+     "v": "Täglich 8 bis 22 Uhr · digital deutschlandweit"
+    }
+   ],
+   "whatsapp": "https://wa.me/4915782301076?text=Hallo%20Marvin%2C%20ich%20habe%20eine%20Frage.",
+   "tel": "tel:015782301076",
+   "telLabel": "+49 157 82301076",
+   "talkTitle": "Ein Gespräch mit Marvin.",
+   "talkText": "Du nennst Thema und Wunschzeit. Marvin bestätigt dir den Termin persönlich. Telefonisch, per Video oder vor Ort.",
+   "steps": [
+    "01 Situation schildern Kurz klären, worum es geht, was heute besteht und welche Kriterien wichtig sind.",
+    "02 Wir sortieren die Fakten Bedarf, bestehende Verträge, relevante Kosten, Fristen und Rahmenbedingungen kommen auf den Tisch.",
+    "03 Unterschiede verstehen Konkrete Optionen werden verständlich eingeordnet, inklusive Grenzen und Bedingungen."
+   ],
+   "topics": [
+    "Internet & Mobilfunk",
+    "Strom & Gas",
+    "Sicherheitstechnik",
+    "Edelmetalle",
+    "Klimaanlagen",
+    "Smart Home"
+   ]
+  },
+  {
+   "advisorId": "6",
+   "alt": "Porträt von Amin Odris, TarifWerk-Berater",
+   "name": "Amin Odris",
+   "role": "Berater",
+   "location": "Wiesbaden · Deutschlandweit",
+   "teaser": "Amin Odris ist 29 Jahre alt und bringt durch seine bisherige Tätigkeit bei Henkel wertvolle Berufserfahrung mit. Mit seiner ruhigen, angenehmen und offenen Art schafft er schnell eine vertrauensvolle Atmosphäre und schätzt besonders den direkten Austausch mit Menschen. Aktuell berät Amin seine Kunden überwiegend digital und verbindet dabei persönliche Nähe mit moderner Beratung. Er hört aufmerksam zu, nimmt sich Zeit für individuelle Wünsche und möchte seinen Kunden verständlich zeigen, welche Möglichkeiten zu ihrer persönlichen Situation passen. Seine Erfahrung, sein Ehrgeiz und seine authentische Art machen für ihn gute Beratung auf Augenhöhe aus.",
+   "focus": [
+    "Verträge im Alltag (1 Thema)",
+    "Zuhause & Energie (2 Themen)"
+   ],
+   "slug": "amin",
+   "description": "Amin Odris: persönliche Beratung in Wiesbaden und digital. Jetzt Profil ansehen und Erstgespräch anfragen.",
+   "quote": "Leben, und Leben, lassen.",
+   "bio": "Amin Odris ist 29 Jahre alt und bringt durch seine bisherige Tätigkeit bei Henkel wertvolle Berufserfahrung mit. Mit seiner ruhigen, angenehmen und offenen Art schafft er schnell eine vertrauensvolle Atmosphäre und schätzt besonders den direkten Austausch mit Menschen. Aktuell berät Amin seine Kunden überwiegend digital und verbindet dabei persönliche Nähe mit moderner Beratung. Er hört aufmerksam zu, nimmt sich Zeit für individuelle Wünsche und möchte seinen Kunden verständlich zeigen, welche Möglichkeiten zu ihrer persönlichen Situation passen. Seine Erfahrung, sein Ehrgeiz und seine authentische Art machen für ihn gute Beratung auf Augenhöhe aus.",
+   "facts": [
+    {
+     "k": "Zuständig für",
+     "v": "Sicherheitstechnik · Strom & Gas · Smart Home"
+    },
+    {
+     "k": "Region",
+     "v": "Wiesbaden · Deutschlandweit"
+    },
+    {
+     "k": "Erreichbar",
+     "v": "Täglich 8 bis 22 Uhr · digital deutschlandweit"
+    }
+   ],
+   "whatsapp": "https://wa.me/491635480330?text=Hallo%20Amin%2C%20ich%20habe%20eine%20Frage.",
+   "tel": "tel:01635480330",
+   "telLabel": "+49 163 5480330",
+   "talkTitle": "Ein Gespräch mit Amin.",
+   "talkText": "Du nennst Thema und Wunschzeit. Amin bestätigt dir den Termin persönlich. Telefonisch, per Video oder vor Ort.",
+   "steps": [
+    "01 Situation schildern Kurz klären, worum es geht, was heute besteht und welche Kriterien wichtig sind.",
+    "02 Wir sortieren die Fakten Bedarf, bestehende Verträge, relevante Kosten, Fristen und Rahmenbedingungen kommen auf den Tisch.",
+    "03 Unterschiede verstehen Konkrete Optionen werden verständlich eingeordnet, inklusive Grenzen und Bedingungen."
+   ],
+   "topics": [
+    "Sicherheitstechnik",
+    "Strom & Gas",
+    "Smart Home"
+   ]
+  },
+  {
+   "advisorId": "3",
+   "alt": "Porträt von Anna Chudna, TarifWerk-Berater",
+   "name": "Anna Chudna",
+   "role": "Beraterin",
+   "location": "München · Deutschlandweit",
+   "teaser": "Mit 17 Jahren kam sie aus der Ukraine nach Deutschland und hat sich hier mit viel Ehrgeiz ihren eigenen Weg aufgebaut. Nach ihrer Ausbildung zur Hotelfachfrau sammelte sie Erfahrung in leitenden Positionen und als Store Managerin. Dadurch hat sie gelernt, Verantwortung zu übernehmen, offen auf Menschen zuzugehen und auch in unterschiedlichen Situationen den Überblick zu behalten. In der Beratung sind ihr Ehrlichkeit, Vertrauen und eine angenehme Atmosphäre besonders wichtig. Sie nimmt sich die Zeit, die Wünsche ihrer Kunden wirklich zu verstehen und gemeinsam eine Lösung zu finden, die zu ihnen passt. Mit ihrer offenen, sympathischen und authentischen Art sorgt sie dafür, dass Beratung persönlich bleibt und sich nicht wie klassischer Verkauf anfühlt.",
+   "focus": [
+    "Verträge im Alltag (2 Themen)",
+    "Werte & Immobilien (1 Thema)"
+   ],
+   "slug": "anna",
+   "description": "Anna Chudna: persönliche Beratung in München und digital. Jetzt Profil ansehen und Erstgespräch anfragen.",
+   "quote": "Echt sein, hinter dem stehen, was man macht, und jeden Tag ein bisschen besser werden :)",
+   "bio": "Mit 17 Jahren kam sie aus der Ukraine nach Deutschland und hat sich hier mit viel Ehrgeiz ihren eigenen Weg aufgebaut. Nach ihrer Ausbildung zur Hotelfachfrau sammelte sie Erfahrung in leitenden Positionen und als Store Managerin. Dadurch hat sie gelernt, Verantwortung zu übernehmen, offen auf Menschen zuzugehen und auch in unterschiedlichen Situationen den Überblick zu behalten. In der Beratung sind ihr Ehrlichkeit, Vertrauen und eine angenehme Atmosphäre besonders wichtig. Sie nimmt sich die Zeit, die Wünsche ihrer Kunden wirklich zu verstehen und gemeinsam eine Lösung zu finden, die zu ihnen passt. Mit ihrer offenen, sympathischen und authentischen Art sorgt sie dafür, dass Beratung persönlich bleibt und sich nicht wie klassischer Verkauf anfühlt.",
+   "facts": [
+    {
+     "k": "Zuständig für",
+     "v": "Edelmetalle · Strom & Gas"
+    },
+    {
+     "k": "Über zugelassene Fachpartner",
+     "v": "Versicherungen Diese Bereiche vermitteln zugelassene Fachpartner mit eigener Erlaubnis."
+    },
+    {
+     "k": "Region",
+     "v": "Vor Ort in München"
+    },
+    {
+     "k": "Erreichbar",
+     "v": "Täglich 8 bis 22 Uhr · digital deutschlandweit"
+    }
+   ],
+   "talkTitle": "Ein Gespräch mit Anna.",
+   "talkText": "Du nennst Thema und Wunschzeit. Anna bestätigt dir den Termin persönlich. Telefonisch, per Video oder vor Ort.",
+   "steps": [
+    "01 Situation schildern Kurz klären, worum es geht, was heute besteht und welche Kriterien wichtig sind.",
+    "02 Wir sortieren die Fakten Bedarf, bestehende Verträge, relevante Kosten, Fristen und Rahmenbedingungen kommen auf den Tisch.",
+    "03 Unterschiede verstehen Konkrete Optionen werden verständlich eingeordnet, inklusive Grenzen und Bedingungen."
+   ],
+   "topics": [
+    "Edelmetalle",
+    "Strom & Gas"
+   ]
+  },
+  {
+   "advisorId": "7",
+   "alt": "Porträt von Denis Resner, TarifWerk-Berater",
+   "name": "Denis Resner",
+   "role": "Berater",
+   "location": "Wolfsburg · Deutschlandweit",
+   "teaser": "Denis liebt den Umgang mit Menschen und bringt bereits 4 Jahre Erfahrung im Solarbereich mit. Für ihn steht eine ehrliche, persönliche und hochwertige Beratung an erster Stelle. Sein Ziel ist es, dass sich jeder Kunde gut aufgehoben fühlt, Vertrauen aufbaut und sich jederzeit gerne wieder an ihn wendet. Denn für Denis endet guter Service nicht mit der Beratung . er beginnt mit einer langfristigen Kundenbeziehung.",
+   "focus": [
+    "Zuhause & Energie (3 Themen)"
+   ],
+   "slug": "denis-resner",
+   "description": "Denis Resner: persönliche Beratung in Wolfsburg und digital. Jetzt Profil ansehen und Erstgespräch anfragen.",
+   "quote": "GO BIG OR GO HOME.",
+   "bio": "Denis liebt den Umgang mit Menschen und bringt bereits 4 Jahre Erfahrung im Solarbereich mit. Für ihn steht eine ehrliche, persönliche und hochwertige Beratung an erster Stelle. Sein Ziel ist es, dass sich jeder Kunde gut aufgehoben fühlt, Vertrauen aufbaut und sich jederzeit gerne wieder an ihn wendet. Denn für Denis endet guter Service nicht mit der Beratung . er beginnt mit einer langfristigen Kundenbeziehung.",
+   "facts": [
+    {
+     "k": "Zuständig für",
+     "v": "Solar & Photovoltaik · Wärmepumpe · Wallbox & E-Mobilität"
+    },
+    {
+     "k": "Region",
+     "v": "Wolfsburg umkreis + 150km"
+    },
+    {
+     "k": "Erreichbar",
+     "v": "Täglich 8 bis 22 Uhr · digital deutschlandweit"
+    }
+   ],
+   "whatsapp": "https://wa.me/4915730885643?text=Hallo%20Denis%2C%20ich%20habe%20eine%20Frage.",
+   "tel": "tel:015730885643",
+   "telLabel": "+49 157 30885643",
+   "talkTitle": "Ein Gespräch mit Denis.",
+   "talkText": "Du nennst Thema und Wunschzeit. Denis bestätigt dir den Termin persönlich. Telefonisch, per Video oder vor Ort.",
+   "steps": [
+    "01 Situation schildern Kurz klären, worum es geht, was heute besteht und welche Kriterien wichtig sind.",
+    "02 Wir sortieren die Fakten Bedarf, bestehende Verträge, relevante Kosten, Fristen und Rahmenbedingungen kommen auf den Tisch.",
+    "03 Unterschiede verstehen Konkrete Optionen werden verständlich eingeordnet, inklusive Grenzen und Bedingungen."
+   ],
+   "topics": [
+    "Solar & Photovoltaik",
+    "Wärmepumpe",
+    "Wallbox & E-Mobilität"
+   ]
+  },
+  {
+   "advisorId": "5",
+   "alt": "Porträt von Ian Daniel Daake, TarifWerk-Berater",
+   "name": "Ian Daniel Daake",
+   "role": "Berater",
+   "location": "Wiesbaden · Deutschlandweit",
+   "teaser": "Ian Daake ist 22 Jahre alt, kommt aus Wiesbaden und hat eine Ausbildung zum Koch abgeschlossen. Schon früh hat er gemerkt, dass ihm der direkte Kontakt mit Menschen besonders liegt und es ihm Freude macht, andere für neue Möglichkeiten zu begeistern. Genau deshalb hat er sich für den Weg in die Beratung entschieden. Mit seiner offenen und motivierten Art möchte Ian Menschen Produkte verständlich näherbringen, Potenziale aufzeigen und gemeinsam Lösungen finden, die wirklich zu ihnen passen. Dabei stehen für ihn Begeisterung, Ehrlichkeit und eine Beratung auf Augenhöhe im Mittelpunkt.",
+   "focus": [
+    "Verträge im Alltag (1 Thema)",
+    "Zuhause & Energie (1 Thema)",
+    "Werte & Immobilien (1 Thema)"
+   ],
+   "slug": "ian",
+   "description": "Ian Daniel Daake: persönliche Beratung in Wiesbaden und digital. Jetzt Profil ansehen und Erstgespräch anfragen.",
+   "quote": "immer Weiter machen, Niemals Aufgeben.",
+   "bio": "Ian Daake ist 22 Jahre alt, kommt aus Wiesbaden und hat eine Ausbildung zum Koch abgeschlossen. Schon früh hat er gemerkt, dass ihm der direkte Kontakt mit Menschen besonders liegt und es ihm Freude macht, andere für neue Möglichkeiten zu begeistern. Genau deshalb hat er sich für den Weg in die Beratung entschieden. Mit seiner offenen und motivierten Art möchte Ian Menschen Produkte verständlich näherbringen, Potenziale aufzeigen und gemeinsam Lösungen finden, die wirklich zu ihnen passen. Dabei stehen für ihn Begeisterung, Ehrlichkeit und eine Beratung auf Augenhöhe im Mittelpunkt.",
+   "facts": [
+    {
+     "k": "Zuständig für",
+     "v": "Strom & Gas · Klimaanlagen · Edelmetalle"
+    },
+    {
+     "k": "Region",
+     "v": "Vor Ort in Wiesbaden & Rhein-Main-Gebiet"
+    },
+    {
+     "k": "Erreichbar",
+     "v": "Täglich 8 bis 22 Uhr · digital deutschlandweit"
+    }
+   ],
+   "whatsapp": "https://wa.me/4915252033327?text=Hallo%20Ian%2C%20ich%20habe%20eine%20Frage.",
+   "tel": "tel:015252033327",
+   "telLabel": "+49 152 52033327",
+   "talkTitle": "Ein Gespräch mit Ian.",
+   "talkText": "Du nennst Thema und Wunschzeit. Ian bestätigt dir den Termin persönlich. Telefonisch, per Video oder vor Ort.",
+   "steps": [
+    "01 Situation schildern Kurz klären, worum es geht, was heute besteht und welche Kriterien wichtig sind.",
+    "02 Wir sortieren die Fakten Bedarf, bestehende Verträge, relevante Kosten, Fristen und Rahmenbedingungen kommen auf den Tisch.",
+    "03 Unterschiede verstehen Konkrete Optionen werden verständlich eingeordnet, inklusive Grenzen und Bedingungen."
+   ],
+   "topics": [
+    "Strom & Gas",
+    "Klimaanlagen",
+    "Edelmetalle"
+   ]
+  }
+ ]
+}

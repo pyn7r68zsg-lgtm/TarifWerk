@@ -1,0 +1,24 @@
+---
+// Kopfbereich für Unterseiten: Raster, Lichtfeld (optional), große Überschrift.
+import ShaderBg from './ShaderBg.astro';
+interface Props {
+  eyebrow?: string | null;
+  title: string;
+  lead?: string | null;
+  shader?: boolean;
+  size?: 'xl' | 'lg';
+  center?: boolean;
+}
+const { eyebrow, title, lead, shader = false, size = 'lg', center = false } = Astro.props;
+---
+<section class="relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-16 lg:pt-[calc(var(--header-h)+6rem)] lg:pb-24">
+  {shader ? <ShaderBg intensity={0.8} /> : <div class="glow-blob -right-32 -top-32 h-[520px] w-[620px] bg-electric-deep/45" aria-hidden="true"></div>}
+  <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+  <div class:list={['relative mx-auto max-w-[1440px] px-4 sm:px-8', center && 'text-center']}>
+    <slot name="before" />
+    {eyebrow && <p class="t-eyebrow" data-reveal="fade">{eyebrow}</p>}
+    <h1 class:list={[size === 'xl' ? 't-display' : 't-h1', 'mt-5 max-w-[20ch]', center && 'mx-auto']} data-split="hero">{title}</h1>
+    {lead && <p class:list={['t-lead mt-7 max-w-3xl', center && 'mx-auto']} data-reveal>{lead}</p>}
+    <slot />
+  </div>
+</section>

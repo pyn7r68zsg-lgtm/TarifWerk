@@ -1,0 +1,104 @@
+---
+import Logo from './Logo.astro';
+import { SITE, url } from '../lib/site';
+const nav = [
+  { href: '/leistungen', label: 'Leistungen' },
+  { href: '/rechner', label: 'Rechner' },
+  { href: '/berater', label: 'Berater' },
+  { href: '/ratgeber', label: 'Ratgeber' },
+  { href: '/ueber-uns', label: 'Über uns' },
+];
+const path = Astro.url.pathname;
+const isActive = (h: string) => path.startsWith(url(h));
+---
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color,transform] duration-500 border-b border-transparent">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] btn btn-primary">Zum Inhalt springen</a>
+  <div class="mx-auto flex h-[var(--header-h)] max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-8">
+    <Logo />
+    <nav aria-label="Hauptnavigation" class="hidden lg:block">
+      <ul class="flex items-center gap-1 rounded-full glass px-2 py-1.5">
+        {nav.map((n) => (
+          <li>
+            <a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}
+              class="relative block rounded-full px-4 py-2 text-[.95rem] font-semibold text-silver transition-colors hover:text-white aria-[current=page]:bg-white/[.07] aria-[current=page]:text-white">
+              {n.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href={SITE.phoneHref} class="hidden xl:inline-flex items-center gap-2 text-sm font-semibold text-silver hover:text-white transition-colors" aria-label={`Anrufen: ${SITE.phone}`}>
+        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-whatsapp animate-pulse-ring"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-whatsapp"></span></span>
+        {SITE.phone}
+      </a>
+      <a href={url('/anfrage')} class="btn btn-primary !min-h-[44px] !px-5 text-[.95rem] max-sm:hidden" data-magnetic>Vertrag prüfen <span class="arrow" aria-hidden="true">→</span></a>
+      <button id="menu-btn" type="button" class="lg:hidden grid h-11 w-11 place-items-center rounded-full glass" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+        <span class="relative block h-3 w-5">
+          <span class="bar absolute left-0 top-0 h-[2px] w-5 rounded bg-white transition-transform duration-500"></span>
+          <span class="bar absolute bottom-0 left-0 h-[2px] w-5 rounded bg-white transition-transform duration-500"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden fixed inset-0 top-[var(--header-h)] z-40 hidden bg-ink/95 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Menü">
+    <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
+    <nav aria-label="Mobile Navigation" class="relative flex h-full flex-col justify-between overflow-y-auto px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8">
+      <ul class="space-y-1">
+        {[{ href: '/', label: 'Start' }, ...nav, { href: '/faq', label: 'FAQ' }, { href: '/kontakt', label: 'Kontakt' }].map((n, i) => (
+          <li class="mm-item" style={`--i:${i}`}>
+            <a href={url(n.href)} class="flex items-baseline justify-between border-b border-white/5 py-3.5 text-[2rem] font-extrabold tracking-[-0.03em] text-white">
+              {n.label}<span class="text-sm font-semibold text-steel">0{i + 1}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8 grid gap-3">
+        <a href={url('/anfrage')} class="btn btn-primary w-full">Vertrag prüfen lassen <span class="arrow">→</span></a>
+        <div class="grid grid-cols-2 gap-3">
+          <a href={`https://wa.me/${SITE.whatsapp}`} class="btn btn-wa w-full">WhatsApp</a>
+          <a href={SITE.phoneHref} class="btn btn-ghost w-full">Anrufen</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #site-header.scrolled { background: rgb(6 11 22 / .72); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border-color: var(--line); }
+  #site-header.hide { transform: translateY(-100%); }
+  #site-header.open { background: var(--color-ink); }
+  #site-header.open #menu-btn .bar:first-child { transform: translateY(5px) rotate(45deg); }
+  #site-header.open #menu-btn .bar:last-child { transform: translateY(-5px) rotate(-45deg); }
+  .mm-item { opacity: 0; transform: translateY(20px); }
+  #site-header.open .mm-item { animation: mm-in .7s var(--ease-out-expo) forwards; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes mm-in { to { opacity: 1; transform: none; } }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const btn = document.getElementById('menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+  let lastY = 0;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 24);
+    if (!header.classList.contains('open')) header.classList.toggle('hide', y > 400 && y > lastY + 4);
+    if (y < lastY - 4 || y < 400) header.classList.remove('hide');
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('open', open);
+    menu.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    (window as any).__lenis?.[open ? 'stop' : 'start']();
+  };
+  btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false); btn.focus(); } });
+</script>

@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactChannels from '../../components/ContactChannels.astro';
+import { KATEGORIEN, LEISTUNGEN } from '../../lib/data';
+import { url } from '../../lib/site';
+import { img } from '../../lib/images';
+
+const by = Object.fromEntries(LEISTUNGEN.map((l) => [l.slug, l]));
+const haus = [
+  { l: 'Solar & Wärmepumpe', s: 'solar-photovoltaik', x: 46, y: 24 },
+  { l: 'Internet & Mobilfunk', s: 'internet-glasfaser-tv', x: 63, y: 44 },
+  { l: 'Sicherheit', s: 'sicherheitsloesungen', x: 52, y: 70 },
+  { l: 'Klimaanlage', s: 'klimaanlagen', x: 38, y: 47 },
+  { l: 'Strom & Gas', s: 'strom-gas', x: 30, y: 66 },
+  { l: 'Edelmetalle', s: 'edelmetalle', x: 74, y: 62 },
+  { l: 'Versicherungen', s: 'versicherungen', x: 18, y: 36 },
+  { l: 'Immobilien', s: 'immobilien', x: 84, y: 30 },
+];
+const warum = [
+  { h: 'Fristen rechtzeitig sehen', p: 'Strom, Gas, Internet und Handy laufen zu unterschiedlichen Zeiten aus. Wer alles an einer Stelle hat, verpasst keine Kündigungsfrist und rutscht nicht automatisch in den teuren Folgetarif.' },
+  { h: 'Zusammenhänge werden sichtbar', p: 'Eine Solaranlage verändert deinen Stromtarif, eine Wärmepumpe deinen Gasvertrag, ein Umzug fast alles. Einzeln betrachtet fällt das niemandem auf, im Gesamtblick schon.' },
+  { h: 'Einmal erklären reicht', p: 'Du erzählst deine Situation einmal. Danach musst du nicht jedem neuen Anbieter von vorn erklären, wer du bist und was du brauchst.' },
+];
+const tiers = [
+  { k: 'Digital & Energie', v: 'bis 50 €', d: 'Internet · Mobilfunk · TV · Strom · Gas' },
+  { k: 'Wohnkomfort & Sicherheit', v: 'bis 350 €', d: 'Klimaanlagen bis 100 € · Sicherheitstechnik bis 350 €' },
+  { k: 'Solar & Wärmepumpe', v: 'bis 500 €', d: 'Solar & Photovoltaik · Wärmepumpe' },
+  { k: 'Premium-Bereiche', v: 'bis 1.000 €', d: 'Edelmetalle' },
+];
+---
+<Base title="Leistungen: Tarife, Energie, Solar & mehr | TarifWerk" description="Internet, Strom, Gas, Solar, Wärmepumpe, Wallbox, Smart Home und mehr: persönliche Beratung. Versicherungen und Immobilien über Fachpartner.">
+  <PageHero eyebrow="Themen" title="Ein Ansprechpartner. Alle Themen." size="xl" shader
+    lead="Von Mobilfunk und Energie bis Solar und Wärmepumpe, Versicherungen und Immobilien über Fachpartner: Du bekommst einen Gesamtblick statt vieler Hotlines und immer neuer Erklärungen." />
+
+  {KATEGORIEN.map((c, ci) => (
+    <section class="relative border-t border-white/5 py-16 lg:py-24" aria-labelledby={`k${ci}`}>
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div class="flex items-end justify-between gap-6">
+          <h2 id={`k${ci}`} class="t-h2" data-split>{c.name}</h2>
+          <span class="hidden text-sm font-bold tracking-[.16em] text-steel sm:block">0{ci + 1} / 03</span>
+        </div>
+        <ul class:list={['mt-10 grid gap-4', c.items.length > 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3']} role="list">
+          {c.items.map((it) => {
+            const L = by[it.slug];
+            return (
+              <li data-reveal>
+                <a href={url(`/leistungen/${it.slug}`)} class="card group relative flex h-[380px] flex-col justify-end overflow-hidden p-7">
+                  {L?.image && <Image src={img(L.image.src)} alt={L.image.alt} widths={[480, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover opacity-55 transition-[transform,opacity] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-80" />}
+                  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/0"></div>
+                  <div class="relative">
+                    <p class="text-xs font-bold uppercase tracking-[.16em] text-electric-soft">{L?.eyebrow}</p>
+                    <p class="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-white">{it.name}</p>
+                    <p class="mt-2 text-silver">{it.short}</p>
+                  </div>
+                  <span class="absolute right-6 top-6 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-ink/40 text-white backdrop-blur transition-all duration-500 group-hover:rotate-[-45deg] group-hover:bg-electric" aria-hidden="true">→</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <!-- HAUS -->
+  <section class="relative overflow-hidden border-t border-white/5 bg-ink-900/60 py-20 lg:py-32" aria-labelledby="haus-title">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:items-center">
+      <div>
+        <p class="t-eyebrow" data-reveal>Dein Zuhause</p>
+        <h2 id="haus-title" class="t-h2 mt-5" data-split>Ein Haus. Viele Themen. Ein Ansprechpartner.</h2>
+        <p class="t-lead mt-6" data-reveal>Fast jeder Vertrag hängt an deinem Zuhause. Wähle einen Bereich und sieh, was wir dafür für dich prüfen.</p>
+        <ul class="mt-8 flex flex-wrap gap-2 lg:hidden" role="list">
+          {haus.map((h) => <li><a href={url(`/leistungen/${h.s}`)} class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-semibold text-white">{h.l}</a></li>)}
+        </ul>
+      </div>
+      <div class="relative" data-reveal="scale">
+        <div class="glow-blob left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 bg-electric/30" aria-hidden="true"></div>
+        <Image src={img('/assets/haus/haus.webp')} alt="3D-Haus mit Solaranlage, Fenstern und Eingang als Übersicht der Themen" widths={[700, 1100, 1556]} sizes="(min-width: 1024px) 60vw, 100vw" class="relative w-full rounded-[32px]" />
+        <ul class="absolute inset-0 hidden lg:block" role="list">
+          {haus.map((h) => (
+            <li class="absolute" style={`left:${h.x}%;top:${h.y}%`}>
+              <a href={url(`/leistungen/${h.s}`)} class="group relative -translate-x-1/2 -translate-y-1/2 flex items-center">
+                <span class="relative grid h-7 w-7 place-items-center"><span class="absolute inset-0 rounded-full bg-electric/60 animate-pulse-ring"></span><span class="relative h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_20px_#4f8dff]"></span></span>
+                <span class="glass ml-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold text-white opacity-80 transition-all duration-500 group-hover:bg-electric group-hover:opacity-100">{h.l}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE + KI -->
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto grid max-w-[1440px] gap-4 px-4 sm:px-8 lg:grid-cols-2">
+      <a href={url('/optimierungsservice')} class="card group flex flex-col justify-between gap-10 !border-champagne/20 bg-[linear-gradient(150deg,rgb(217_184_119/.10),rgb(10_18_36/.8))] p-8 lg:p-12" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-[.16em] text-champagne">Service-Leistung · laufende Betreuung</p>
+        <div>
+          <h2 class="t-h3 !text-[clamp(1.8rem,3vw,2.8rem)] !font-extrabold text-white">Optimierungsservice laufend statt einmal</h2>
+          <p class="mt-4 text-silver">Für 1,99 € im Monat, monatlich kündbar, oder 19,90 € im Jahr behalten wir deine Verträge, Fristen und Ziele aus deinen TarifWerk-Themen im Blick (Versicherungen, Immobilien und Finanzierungen nur über Fachpartner) und koordinieren die nächsten Schritte. Umgesetzt wird nur, was du ausdrücklich möchtest.</p>
+          <span class="mt-8 inline-flex items-center gap-2 font-bold text-champagne group-hover:text-white">Optimierungsservice ansehen <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></span>
+        </div>
+      </a>
+      <a href={url('/ki-digitalisierung')} class="card group flex flex-col justify-between gap-10 p-8 lg:p-12" data-reveal>
+        <div class="flex items-center gap-3">
+          <span class="rounded-full bg-electric px-3 py-1 text-xs font-bold text-white">Neu</span>
+          <p class="text-xs font-bold uppercase tracking-[.16em] text-electric-soft">Für Unternehmen · KI & Automatisierung</p>
+        </div>
+        <div>
+          <h2 class="t-h3 !text-[clamp(1.8rem,3vw,2.8rem)] !font-extrabold text-white">Wir automatisieren dein Unternehmen mit KI</h2>
+          <p class="mt-4 text-silver">Chatbots, Telefon-KI, KI-Agenten, eigene Sprachmodelle, Webseiten und Workflows. Wir bauen, was dein Betrieb automatisch erledigen kann, datenschutzkonform und persönlich begleitet.</p>
+          <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+            {['KI-Agenten & Automatisierung', 'Private KI & Sprachmodelle', 'Dokumenten-Intelligenz', 'IT, Infrastruktur & Integration'].map((t) => <li class="rounded-full border border-white/15 px-3 py-1.5 text-silver">{t}</li>)}
+          </ul>
+          <span class="mt-8 inline-flex items-center gap-3 font-bold text-electric-soft group-hover:text-white">
+            <Image src={img('berater/cherif-khalifa')} alt="" width={40} height={40} densities={[1, 2]} class="h-10 w-10 rounded-full object-cover" />
+            Beispiele entdecken <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- WARUM -->
+  <section class="border-t border-white/5 py-20 lg:py-32" aria-labelledby="warum-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Warum ein Gesamtblick</p>
+      <h2 id="warum-title" class="t-h2 mt-5 max-w-[22ch]" data-split>Einzeln betrachtet sieht jeder Vertrag okay aus. <span class="text-silver">Zusammen sieht man, was es kostet.</span></h2>
+      <div class="mt-14 grid gap-4 lg:grid-cols-3">
+        {warum.map((w, i) => (
+          <article class="card p-8" data-reveal>
+            <span class="text-sm font-bold text-electric-soft">0{i + 1}</span>
+            <h3 class="t-h3 mt-6 text-white">{w.h}</h3>
+            <p class="mt-4 leading-relaxed text-silver">{w.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FREUNDE WERBEN -->
+  <section class="relative overflow-hidden border-t border-white/5 py-20 lg:py-32" aria-labelledby="fw-title">
+    <div class="glow-blob -right-20 top-0 h-[400px] w-[500px] bg-champagne/15" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Freunde werben</p>
+          <h2 id="fw-title" class="t-h2 mt-5" data-split>Gute Beratung weiterempfehlen. Wunschgutschein je nach Bereich.</h2>
+        </div>
+        <div data-reveal>
+          <p class="t-lead">Du kennst jemanden, dem einer dieser Bereiche hilft? Teile deinen persönlichen Link. Nach erfolgreicher Vermittlung und Prüfung wählst du deinen Gutschein.</p>
+          <a href={url('/freund-werben')} class="btn btn-ghost mt-6">Empfehlungslink erstellen <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {tiers.map((t, i) => (
+          <li class:list={['card p-7', i === 3 && '!border-champagne/30']} data-reveal>
+            <p class="text-sm font-bold text-silver">{t.k}</p>
+            <p class:list={['mt-6 text-[clamp(2.2rem,3.5vw,3rem)] font-extrabold tracking-[-0.04em]', i === 3 ? 'text-champagne' : 'text-white']}>{t.v}</p>
+            <p class="mt-2 text-sm text-silver">{t.d}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-sm text-steel" data-reveal>Höchstbeträge je Bereich; maßgeblich ist das tatsächlich vermittelte und geprüfte Geschäft. Einzelheiten in den <a href={url('/agb')} class="underline underline-offset-2 hover:text-white">AGB (§ 8 Empfehlungsprogramm)</a>.</p>
+    </div>
+  </section>
+
+  <ContactChannels />
+</Base>

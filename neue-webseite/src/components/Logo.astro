@@ -1,0 +1,14 @@
+---
+// Original-Logo (Zeichen + Schriftzug) aus logo-lesbar/ – Design unverändert, nur gut lesbar platziert.
+import { Image } from 'astro:assets';
+import zeichen from '../assets/tarifwerk-zeichen.png';
+import schriftzug from '../assets/tarifwerk-schriftzug.png';
+import { url } from '../lib/site';
+interface Props { size?: 'md' | 'lg'; class?: string }
+const { size = 'md', class: cls = '' } = Astro.props;
+const h = size === 'lg' ? { z: 56, s: 34 } : { z: 40, s: 24 };
+---
+<a href={url('/')} class:list={['group inline-flex items-center gap-2.5 shrink-0', cls]} aria-label="TarifWerk – zur Startseite">
+  <Image src={zeichen} alt="" height={h.z} densities={[1, 2]} loading="eager" class="w-auto transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-rotate-6 group-hover:scale-105" style={`height:${h.z}px`} />
+  <Image src={schriftzug} alt="" height={h.s} densities={[1, 2]} loading="eager" class="w-auto max-sm:!h-[20px]" style={`height:${h.s}px`} />
+</a>

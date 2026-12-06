@@ -1,0 +1,377 @@
+[
+ {
+  "slug": "frankfurt-am-main",
+  "title": "Beratung Frankfurt am Main: Strom & Internet | TarifWerk",
+  "description": "TarifWerk Beratung für Frankfurt am Main zu Telekommunikation, Energie, Solar und weiteren Themen. Versicherungen über zugelassene Fachpartner.",
+  "sections": [
+   {
+    "eyebrow": "Wir kommen zu dir nach Frankfurt am Main",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Beratung beginnt mit deiner Situation, nicht mit einem Produkt."
+     },
+     {
+      "t": "p",
+      "x": "Du erhältst keine endlose Liste von Optionen, sondern eine verständliche Einordnung der verfügbaren Möglichkeiten und ihrer Grenzen. Welche Partner für dein Anliegen verfügbar sind, besprechen wir transparent."
+     }
+    ]
+   },
+   {
+    "eyebrow": "Kostenlos starten",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Was möchtest du prüfen?"
+     },
+     {
+      "t": "li",
+      "x": "Bestehenden Vertrag einordnen"
+     },
+     {
+      "t": "li",
+      "x": "Vorliegendes Angebot als zweite Meinung prüfen"
+     },
+     {
+      "t": "li",
+      "x": "Möglichkeiten und nächste Schritte verstehen"
+     },
+     {
+      "t": "a",
+      "x": "Vertrag prüfen lassen",
+      "href": "/anfrage?region=Frankfurt+am+Main"
+     },
+     {
+      "t": "a",
+      "x": "Zweite Meinung einholen",
+      "href": "/anfrage?region=Frankfurt+am+Main&situation=vergleich"
+     }
+    ]
+   },
+   {
+    "eyebrow": "Gut zu wissen in Frankfurt am Main",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Nie den Stromanbieter gewechselt?"
+     },
+     {
+      "t": "p",
+      "x": "Dann wirst du sehr wahrscheinlich in der Grundversorgung beliefert. Grundversorger in Frankfurt am Main ist derzeit die Mainova AG. Die Grundversorgung kannst du mit zwei Wochen Frist kündigen. Sie ist oft teurer als ein Sondervertrag, aber nicht immer: Das zeigt erst deine Rechnung."
+     },
+     {
+      "t": "p",
+      "x": "Quelle: stromauskunft.de, Stand Oktober 2026. Maßgeblich ist der Grundversorger deines Netzgebiets."
+     },
+     {
+      "t": "a",
+      "x": "Stromrechnung prüfen lassen",
+      "href": "/anfrage?region=Frankfurt+am+Main&situation=vergleich"
+     },
+     {
+      "t": "p",
+      "x": "Letzte Stromrechnung bereithalten. Foto oder PDF genügt."
+     }
+    ]
+   },
+   {
+    "eyebrow": "Drei Themen für den Einstieg",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Drei Themen, mit denen du direkt starten kannst."
+     },
+     {
+      "t": "p",
+      "x": "Verbunden im Alltag"
+     },
+     {
+      "t": "h3",
+      "x": "Internet & Mobilfunk"
+     },
+     {
+      "t": "p",
+      "x": "Anschluss, Netz, Laufzeit und Kosten verständlich vergleichen."
+     },
+     {
+      "t": "p",
+      "x": "Energie im Alltag"
+     },
+     {
+      "t": "h3",
+      "x": "Strom & Gas"
+     },
+     {
+      "t": "p",
+      "x": "Verbrauch, Preise und Fristen prüfen und nur wechseln, wenn es Sinn ergibt."
+     },
+     {
+      "t": "p",
+      "x": "Energie & Zukunft"
+     },
+     {
+      "t": "h3",
+      "x": "Solar & Photovoltaik"
+     },
+     {
+      "t": "p",
+      "x": "Dach, Verbrauch, Speicher und Angebot zusammen betrachten."
+     }
+    ]
+   }
+  ],
+  "eyebrow": "Beratung in Frankfurt am Main",
+  "h1": "Frankfurt am Main: Verträge digital einordnen, vor Ort nach Absprache.",
+  "lead": "In Frankfurt am Main bündeln wir mehrere Beratungsfelder über einen persönlichen Ansprechpartner. Das ist besonders sinnvoll, wenn du nicht nur einen einzelnen Tarif, sondern mehrere laufende Verträge oder ein größeres Vorhaben betrachten möchtest."
+ },
+ {
+  "slug": "mainz",
+  "title": "Beratung Mainz: Strom, Internet & mehr | TarifWerk",
+  "description": "Persönliche TarifWerk Beratung für Mainz: Strom, Gas, Internet, Mobilfunk, Solar und mehr verständlich prüfen. Versicherungen über zugelassene Fachpartne…",
+  "sections": [
+   {
+    "eyebrow": "Wir kommen zu dir nach Mainz",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Beratung beginnt mit deiner Situation, nicht mit einem Produkt."
+     },
+     {
+      "t": "p",
+      "x": "Gerade bei bestehenden Verträgen oder einem bereits vorliegenden Angebot ist eine zweite Einordnung oft der einfachste Start. Dabei geht es nicht um ein pauschales Wechselversprechen, sondern um Kosten, Leistung, Laufzeit und deinen tatsächlichen Bedarf."
+     }
+    ]
+   },
+   {
+    "eyebrow": "Kostenlos starten",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Was möchtest du prüfen?"
+     },
+     {
+      "t": "li",
+      "x": "Bestehenden Vertrag einordnen"
+     },
+     {
+      "t": "li",
+      "x": "Vorliegendes Angebot als zweite Meinung prüfen"
+     },
+     {
+      "t": "li",
+      "x": "Möglichkeiten und nächste Schritte verstehen"
+     },
+     {
+      "t": "a",
+      "x": "Vertrag prüfen lassen",
+      "href": "/anfrage?region=Mainz"
+     },
+     {
+      "t": "a",
+      "x": "Zweite Meinung einholen",
+      "href": "/anfrage?region=Mainz&situation=vergleich"
+     }
+    ]
+   },
+   {
+    "eyebrow": "Gut zu wissen in Mainz",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Nie den Stromanbieter gewechselt?"
+     },
+     {
+      "t": "p",
+      "x": "Dann wirst du sehr wahrscheinlich in der Grundversorgung beliefert. Grundversorger in Mainz ist derzeit die ENTEGA Plus GmbH. Die Grundversorgung kannst du mit zwei Wochen Frist kündigen. Sie ist oft teurer als ein Sondervertrag, aber nicht immer: Das zeigt erst deine Rechnung."
+     },
+     {
+      "t": "p",
+      "x": "Quelle: stromauskunft.de, Stand Oktober 2026. Maßgeblich ist der Grundversorger deines Netzgebiets."
+     },
+     {
+      "t": "a",
+      "x": "Stromrechnung prüfen lassen",
+      "href": "/anfrage?region=Mainz&situation=vergleich"
+     },
+     {
+      "t": "p",
+      "x": "Letzte Stromrechnung bereithalten. Foto oder PDF genügt."
+     }
+    ]
+   },
+   {
+    "eyebrow": "Drei Themen für den Einstieg",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Drei Themen, mit denen du direkt starten kannst."
+     },
+     {
+      "t": "p",
+      "x": "Verbunden im Alltag"
+     },
+     {
+      "t": "h3",
+      "x": "Internet & Mobilfunk"
+     },
+     {
+      "t": "p",
+      "x": "Anschluss, Netz, Laufzeit und Kosten verständlich vergleichen."
+     },
+     {
+      "t": "p",
+      "x": "Energie im Alltag"
+     },
+     {
+      "t": "h3",
+      "x": "Strom & Gas"
+     },
+     {
+      "t": "p",
+      "x": "Verbrauch, Preise und Fristen prüfen und nur wechseln, wenn es Sinn ergibt."
+     },
+     {
+      "t": "p",
+      "x": "Energie & Zukunft"
+     },
+     {
+      "t": "h3",
+      "x": "Solar & Photovoltaik"
+     },
+     {
+      "t": "p",
+      "x": "Dach, Verbrauch, Speicher und Angebot zusammen betrachten."
+     }
+    ]
+   }
+  ],
+  "eyebrow": "Beratung in Mainz",
+  "h1": "Angebot aus Mainz? Preis, Laufzeit und offene Punkte klären.",
+  "lead": "Du bist in Mainz und hast einen Vertrag oder ein Angebot vor dir? Schick es uns. Wir sehen uns Preis, Laufzeit und offene Punkte an und sagen dir ehrlich, ob sich etwas ändern sollte."
+ },
+ {
+  "slug": "wiesbaden",
+  "title": "Beratung Wiesbaden: Strom, Internet & mehr | TarifWerk",
+  "description": "TarifWerk Beratung in Wiesbaden zu Strom, Gas, Internet, Mobilfunk, Solar und weiteren Themen. Versicherungen über zugelassene Fachpartner.",
+  "sections": [
+   {
+    "eyebrow": "Wir kommen zu dir nach Wiesbaden",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Beratung beginnt mit deiner Situation, nicht mit einem Produkt."
+     },
+     {
+      "t": "p",
+      "x": "Ob Strom- und Gasvertrag, Internetanschluss, Mobilfunk, Solar oder ein größeres Vorhaben: Wir starten mit deiner Situation und erklären die verfügbaren nächsten Schritte verständlich."
+     }
+    ]
+   },
+   {
+    "eyebrow": "Kostenlos starten",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Was möchtest du prüfen?"
+     },
+     {
+      "t": "li",
+      "x": "Bestehenden Vertrag einordnen"
+     },
+     {
+      "t": "li",
+      "x": "Vorliegendes Angebot als zweite Meinung prüfen"
+     },
+     {
+      "t": "li",
+      "x": "Möglichkeiten und nächste Schritte verstehen"
+     },
+     {
+      "t": "a",
+      "x": "Vertrag prüfen lassen",
+      "href": "/anfrage?region=Wiesbaden"
+     },
+     {
+      "t": "a",
+      "x": "Zweite Meinung einholen",
+      "href": "/anfrage?region=Wiesbaden&situation=vergleich"
+     }
+    ]
+   },
+   {
+    "eyebrow": "Gut zu wissen in Wiesbaden",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Nie den Stromanbieter gewechselt?"
+     },
+     {
+      "t": "p",
+      "x": "Dann wirst du sehr wahrscheinlich in der Grundversorgung beliefert. Grundversorger in Wiesbaden ist derzeit die ESWE Versorgungs AG. Die Grundversorgung kannst du mit zwei Wochen Frist kündigen. Sie ist oft teurer als ein Sondervertrag, aber nicht immer: Das zeigt erst deine Rechnung."
+     },
+     {
+      "t": "p",
+      "x": "Quelle: stromauskunft.de, Stand Oktober 2026. Maßgeblich ist der Grundversorger deines Netzgebiets."
+     },
+     {
+      "t": "a",
+      "x": "Stromrechnung prüfen lassen",
+      "href": "/anfrage?region=Wiesbaden&situation=vergleich"
+     },
+     {
+      "t": "p",
+      "x": "Letzte Stromrechnung bereithalten. Foto oder PDF genügt."
+     }
+    ]
+   },
+   {
+    "eyebrow": "Drei Themen für den Einstieg",
+    "blocks": [
+     {
+      "t": "h2",
+      "x": "Drei Themen, mit denen du direkt starten kannst."
+     },
+     {
+      "t": "p",
+      "x": "Verbunden im Alltag"
+     },
+     {
+      "t": "h3",
+      "x": "Internet & Mobilfunk"
+     },
+     {
+      "t": "p",
+      "x": "Anschluss, Netz, Laufzeit und Kosten verständlich vergleichen."
+     },
+     {
+      "t": "p",
+      "x": "Energie im Alltag"
+     },
+     {
+      "t": "h3",
+      "x": "Strom & Gas"
+     },
+     {
+      "t": "p",
+      "x": "Verbrauch, Preise und Fristen prüfen und nur wechseln, wenn es Sinn ergibt."
+     },
+     {
+      "t": "p",
+      "x": "Energie & Zukunft"
+     },
+     {
+      "t": "h3",
+      "x": "Solar & Photovoltaik"
+     },
+     {
+      "t": "p",
+      "x": "Dach, Verbrauch, Speicher und Angebot zusammen betrachten."
+     }
+    ]
+   }
+  ],
+  "eyebrow": "Beratung in Wiesbaden",
+  "h1": "Vertrag oder Angebot in Wiesbaden persönlich prüfen lassen.",
+  "lead": "Du wohnst in Wiesbaden und willst einen Vertrag oder ein Angebot einordnen? Wir besprechen mit dir, worauf es ankommt. TarifWerk sitzt in Wiesbaden, du hast einen festen Ansprechpartner statt wechselnder Hotlines."
+ }
+]

@@ -1,0 +1,91 @@
+---
+// Rendert einen Abschnitt aus lib/sections.ts im Motion-Design.
+import { Image } from 'astro:assets';
+import type { Section } from '../lib/sections';
+import { url } from '../lib/site';
+import { hasImg, img } from '../lib/images';
+interface Props { s: Section; i: number }
+const { s, i } = Astro.props;
+const linkHref = (h = '') => (h.startsWith('/') ? url(h) : h);
+const ext = (h = '') => /^https?:/.test(h);
+const clean = (x = '') => x.replace(/\s*\(öffnet in neuem Tab\)/, '');
+const id = `s${i}`;
+const hasCards = s.groups.some((g) => g.kind === 'cards');
+---
+<section class:list={['relative border-t border-white/5 py-16 lg:py-24', i % 2 === 1 && 'bg-ink-900/40']} aria-labelledby={s.title ? id : undefined}>
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+    {(s.eyebrow || s.title) && (
+      <div class:list={['grid gap-6', s.intro.length ? 'lg:grid-cols-[1.2fr_1fr] lg:items-end' : '']}>
+        <div>
+          {s.eyebrow && <p class="t-eyebrow" data-reveal>{s.eyebrow}</p>}
+          {s.title && <h2 id={id} class="t-h2 mt-5 max-w-[22ch]" data-split>{s.title}</h2>}
+        </div>
+        {s.intro.length > 0 && <div class="space-y-3">{s.intro.map((p) => <p class="t-lead" data-reveal>{p}</p>)}</div>}
+      </div>
+    )}
+    <div class:list={['space-y-10', (s.eyebrow || s.title) && 'mt-12']}>
+      {s.groups.map((g) => {
+        if (g.kind === 'cards') return (
+          <ul class:list={['grid gap-4', g.items.length === 2 || g.items.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3']} role="list">
+            {g.items.map((c, ci) => (
+              <li class="card flex flex-col p-7" data-reveal>
+                <span class="text-sm font-bold text-electric-soft">{String(ci + 1).padStart(2, '0')}</span>
+                <h3 class="t-h3 mt-4 text-white">{c.h}</h3>
+                {c.p.map((p) => <p class="mt-3 leading-relaxed text-silver">{p}</p>)}
+                {c.links.length > 0 && <div class="mt-auto flex flex-wrap gap-2 pt-6">{c.links.map((a) => <a href={linkHref(a.href)} class="font-bold text-electric-soft hover:text-white" target={ext(a.href) ? '_blank' : undefined} rel={ext(a.href) ? 'noopener' : undefined}>{clean(a.x)} →</a>)}</div>}
+              </li>
+            ))}
+          </ul>
+        );
+        if (g.kind === 'faq') return (
+          <div class="divide-y divide-white/10 border-y border-white/10">
+            {g.items.map((f) => (
+              <details class="faq" data-reveal>
+                <summary class="flex items-start justify-between gap-6 py-6 text-lg font-bold text-white sm:text-xl">{f.q}<span class="plus mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 text-electric-soft" aria-hidden="true">+</span></summary>
+                {f.a.split('\n').map((p) => <p class="-mt-2 pb-5 pr-12 leading-relaxed text-silver">{p}</p>)}
+              </details>
+            ))}
+          </div>
+        );
+        if (g.kind === 'list') return (
+          <ul class:list={['grid gap-3', g.items.length > 4 && 'md:grid-cols-2']} role="list">
+            {g.items.map((t) => {
+              const m = t.match(/^(Schritt \d+|0\d)\s+(.*)$/);
+              return (
+                <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[.02] p-5 text-[1.02rem] leading-relaxed text-silver" data-reveal>
+                  {m ? <span class="shrink-0 font-extrabold text-electric-soft">{m[1]}</span> : <span class="mt-2 h-2 w-2 shrink-0 rounded-sm bg-electric shadow-[0_0_10px_#4f8dff]" aria-hidden="true"></span>}
+                  <span class="text-white/90">{m ? m[2] : t.replace(/^•\s*/, '')}</span>
+                </li>
+              );
+            })}
+          </ul>
+        );
+        if (g.kind === 'links') return (
+          <div class="flex flex-wrap gap-3" data-reveal>
+            {g.items.map((a, ai) => <a href={linkHref(a.href)} class:list={['btn', ai === 0 && !hasCards ? 'btn-primary' : 'btn-ghost']} target={ext(a.href) ? '_blank' : undefined} rel={ext(a.href) ? 'noopener' : undefined}>{clean(a.x)}{ext(a.href) && <span class="sr-only"> (öffnet in neuem Tab)</span>} <span class="arrow" aria-hidden="true">{ext(a.href) ? '↗' : '→'}</span></a>)}
+          </div>
+        );
+        if (g.kind === 'img') return (
+          <div class="grid gap-4 sm:grid-cols-2">
+            {g.items.filter((b) => b.src && hasImg(b.src)).map((b) => <Image src={img(b.src!)} alt={b.alt || ''} widths={[500, 900]} sizes="(min-width: 640px) 50vw, 100vw" class="card w-full object-cover" data-reveal />)}
+          </div>
+        );
+        if (g.kind === 'quote') return (
+          <figure class="card max-w-3xl p-8" data-reveal>
+            {g.items.map((b) => b.t === 'blockquote' ? <blockquote class="text-[clamp(1.3rem,2.2vw,1.9rem)] font-bold leading-snug tracking-[-0.02em] text-white">{b.x}</blockquote> : <figcaption class="mt-4 text-sm text-steel">{b.x}</figcaption>)}
+          </figure>
+        );
+        if (g.kind === 'dl') return (
+          <dl class="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-3">
+            {g.items.map((d) => <div class="bg-ink-900 p-5"><dt class="text-xs font-bold uppercase tracking-[.16em] text-steel">{d.k}</dt><dd class="mt-2 text-white">{d.v}</dd></div>)}
+          </dl>
+        );
+        return (
+          <div class="max-w-3xl space-y-4">
+            {g.items.map((b) => b.t === 'h5' || b.t === 'h6' ? <h3 class="text-lg font-bold text-white">{b.x}</h3> : <p class:list={['leading-relaxed', (b.x || '').length < 90 ? 'text-lg font-semibold text-white' : 'text-[1.05rem] text-silver']} data-reveal>{b.x}</p>)}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

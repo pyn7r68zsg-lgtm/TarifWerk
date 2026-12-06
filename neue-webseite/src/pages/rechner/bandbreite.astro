@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import ContactChannels from '../../components/ContactChannels.astro';
+import CalcStyles from '../../components/rechner/CalcStyles.astro';
+import { url } from '../../lib/site';
+
+// Werte je Nutzung: Angaben der Dienste (Netflix-Hilfe, Zoom-Hilfe), wie auf www.tarifwerk.eu.
+const dienste = [
+  { id: 'stream-hd', name: 'Streaming in HD (720p)', down: '3', up: null },
+  { id: 'stream-fhd', name: 'Streaming in Full HD (1080p)', down: '5', up: null },
+  { id: 'stream-uhd', name: 'Streaming in 4K', down: '15', up: null },
+  { id: 'call-hd', name: 'Videocall zu zweit (720p)', down: '1,2', up: '1,2' },
+  { id: 'meeting-hd', name: 'Videokonferenz in der Gruppe (720p)', down: '1,8', up: '2,6' },
+  { id: 'meeting-fhd', name: 'Videokonferenz in der Gruppe (1080p)', down: '3', up: '3,8' },
+];
+const faq = [
+  { q: 'Woher kommen die Werte je Nutzung?', a: 'Von den Hilfeseiten der Dienste selbst, mit Datum des Abrufs. Andere Dienste nennen andere Werte. Jeder Wert lässt sich im Rechner ändern.' },
+  { q: 'Warum rechnet der Rechner keinen Puffer dazu?', a: 'Weil es dafür keine verlässliche Quelle gibt. Der Rechner zeigt nur die Summe der Nutzungen, die gleichzeitig laufen. Wie viel Reserve sinnvoll ist, hängt vom Haushalt ab und lässt sich im Gespräch klären.' },
+  { q: 'Was tun, wenn weniger ankommt als im Vertrag steht?', a: 'Mit der Breitbandmessung der Bundesnetzagentur ein Messprotokoll erstellen. Weicht die Leistung erheblich, dauerhaft oder regelmäßig ab, gibt es ein Recht auf Minderung oder Sonderkündigung (§ 57 Abs. 4 TKG).' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Bandbreitenrechner', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, inLanguage: 'de-DE' };
+---
+<Base title="Wie viel Mbit/s brauche ich? Bandbreitenrechner | TarifWerk" description="Streaming, Videocalls und Homeoffice gleichzeitig: Der Rechner addiert die Angaben der Dienste. Mit Hinweis auf Breitbandmessung und § 57 TKG." ld={ld}>
+  <CalcStyles />
+  <PageHero eyebrow="Kostenloser Rechner" title="Wie viel Mbit/s brauchst du?" lead="Trag ein, was bei dir gleichzeitig läuft. Der Rechner addiert die Angaben der Dienste, ohne Zuschlag." />
+
+  <section class="relative pb-24 lg:pb-32" aria-labelledby="bw-title">
+    <div class="mx-auto grid max-w-[1440px] gap-5 px-4 sm:px-8 lg:grid-cols-[1.15fr_1fr]" data-bw>
+      <div class="card !rounded-[32px] p-5 sm:p-8 lg:p-10" data-reveal>
+        <h2 id="bw-title" class="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold tracking-[-0.03em] text-white">Was läuft bei dir gleichzeitig?</h2>
+        <ul class="mt-6 divide-y divide-white/5" role="list">
+          {dienste.map((d) => (
+            <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-5" data-row={d.id} data-up={d.up ?? ''}>
+              <div class="min-w-0">
+                <p class="font-bold text-white" id={`bw-${d.id}`}>{d.name}</p>
+                <p class="mt-0.5 text-sm text-steel">Upload: {d.up ? `${d.up} Mbit/s` : 'keine Angabe des Dienstes'}</p>
+              </div>
+              <div class="flex items-center gap-2" role="group" aria-labelledby={`bw-${d.id}`}>
+                <button type="button" class="calc-step" data-minus aria-label={`${d.name}: eins weniger`}>−</button>
+                <output class="w-8 text-center text-2xl font-extrabold tabular-nums text-white" data-qty aria-live="polite">0</output>
+                <button type="button" class="calc-step" data-plus aria-label={`${d.name}: eins mehr`}>+</button>
+              </div>
+              <label class="calc-field col-span-2 !grid-cols-[auto_minmax(0,9rem)] items-center !gap-3 sm:col-span-1 sm:col-start-1">
+                <span class="text-sm">Mbit/s je Nutzung</span>
+                <div class="unit"><input name={`down-${d.id}`} inputmode="decimal" value={d.down} class="!min-h-[44px] !py-2 !text-base" /><span>Mbit/s</span></div>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <label class="calc-field mt-6 border-t border-white/5 pt-6"><span>Deine gemessene Geschwindigkeit in Mbit/s (optional)</span>
+          <div class="unit"><input name="speed" inputmode="decimal" autocomplete="off" /><span>Mbit/s</span></div>
+        </label>
+      </div>
+
+      <div class="card relative !rounded-[32px] !border-electric/30 bg-[linear-gradient(160deg,rgb(79_141_255/.16),rgb(10_18_36/.75))] p-5 sm:p-8 lg:sticky lg:top-24 lg:self-start lg:p-10" data-reveal>
+        <div class="glow-blob -right-20 -top-20 h-60 w-60 bg-electric/40" aria-hidden="true"></div>
+        <h2 class="relative text-xl font-extrabold tracking-[-0.02em] text-white">Summe deiner gleichzeitigen Nutzungen</h2>
+        <div class="relative mt-6">
+          <p class="calc-big text-[clamp(3.2rem,7vw,5.6rem)]"><span data-down>0</span> <span class="text-[.45em] tracking-[-0.02em] text-electric-soft">Mbit/s</span></p>
+          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-silver">Download</p>
+          <p class="mt-5 text-lg text-white"><strong class="tabular-nums" data-up-sum>0</strong> Mbit/s Upload<span class="text-silver" data-up-note hidden> (ohne Streaming, dafür nennt der Dienst keinen Wert)</span></p>
+        </div>
+
+        <div class="relative mt-8" data-speed-wrap hidden>
+          <div class="h-4 overflow-hidden rounded-full bg-white/5">
+            <div class="h-full rounded-full bg-gradient-to-r from-electric-deep to-electric-soft transition-[width,background] duration-700 ease-[var(--ease-out-expo)]" data-speed-bar style="width:0%"></div>
+          </div>
+          <div class="mt-2 flex justify-between text-xs text-steel"><span>0</span><span>gemessen: <span data-speed-label></span> Mbit/s</span></div>
+          <p class="mt-4 font-semibold text-white" data-speed-text></p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-bw-live></p>
+
+        <div class="relative mt-8 space-y-3 border-t border-white/5 pt-6 text-sm leading-relaxed text-silver">
+          <p>Werte je Nutzung sind Angaben der Dienste, keine eigenen Schätzungen, und lassen sich oben ändern. Andere Dienste nennen andere Werte. Ohne Zuschlag gerechnet.</p>
+          <p class="text-steel">Quellen: <a class="underline underline-offset-2 hover:text-white" href="https://help.netflix.com/en/node/306" target="_blank" rel="noopener">Netflix-Hilfe: empfohlene Internetgeschwindigkeit<span class="sr-only"> (öffnet in neuem Tab)</span></a> (abgerufen 26.11.2026) · <a class="underline underline-offset-2 hover:text-white" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060748" target="_blank" rel="noopener">Zoom-Hilfe: Systemanforderungen, Bandbreite<span class="sr-only"> (öffnet in neuem Tab)</span></a> (abgerufen 26.11.2026)</p>
+          <p>Was wirklich ankommt, zeigt die <a class="text-electric-soft underline underline-offset-2 hover:text-white" href="https://breitbandmessung.de/" target="_blank" rel="noopener">Breitbandmessung der Bundesnetzagentur<span class="sr-only"> (öffnet in neuem Tab)</span></a>. Liegt die Leistung dauerhaft deutlich unter dem Vertrag, gibt es ein Recht auf Minderung oder Sonderkündigung (§ 57 Abs. 4 TKG). Was an der Adresse verfügbar ist, zeigt der <a class="text-electric-soft underline underline-offset-2 hover:text-white" href="https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/start.html" target="_blank" rel="noopener">Breitbandatlas des Bundes<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
+        </div>
+        <a href={url('/anfrage?thema=Internet%20%26%20Mobilfunk&situation=vergleich')} class="btn btn-primary relative mt-8" data-magnetic>Internetvertrag prüfen lassen <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Kurz erklärt" />
+  <section class="relative -mt-8 pb-8" aria-label="Weiterführend">
+    <p class="mx-auto max-w-[1440px] px-4 text-silver sm:px-8" data-reveal>Laufzeit und Kündigungstermin deines Vertrags berechnet der <a href={url('/rechner#vertragscheck')} class="font-semibold text-electric-soft underline underline-offset-4 hover:text-white">Vertragscheck</a>. Fristen erklärt der <a href={url('/ratgeber/handyvertrag-internet-kuendigen-fristen')} class="font-semibold text-electric-soft underline underline-offset-4 hover:text-white">Ratgeber zu Handy und Internet</a>.</p>
+  </section>
+  <ContactChannels />
+</Base>
+
+<script>
+  import { parseDe, num, tween, announcer } from '../../components/rechner/calc';
+
+  const root = document.querySelector<HTMLElement>('[data-bw]')!;
+  const rows = [...root.querySelectorAll<HTMLElement>('[data-row]')];
+  const counts = new Map<string, number>(rows.map((r) => [r.dataset.row!, 0]));
+  const say = announcer(root.querySelector('[data-bw-live]'));
+  const fmt = (v: number) => num(v, 0, 1);
+
+  function calc() {
+    let down = 0, up = 0, streaming = 0;
+    rows.forEach((r) => {
+      const c = counts.get(r.dataset.row!) || 0;
+      const d = parseDe(r.querySelector<HTMLInputElement>('input')!.value) ?? 0;
+      const u = parseDe(r.dataset.up || '');
+      down += c * d;
+      if (u != null) up += c * u; else if (c > 0) streaming += c;
+      r.querySelector<HTMLElement>('[data-qty]')!.textContent = String(c);
+      r.querySelector<HTMLButtonElement>('[data-minus]')!.disabled = c === 0;
+    });
+    down = Math.round(down * 10) / 10; up = Math.round(up * 10) / 10;
+    tween(root.querySelector('[data-down]'), down, fmt);
+    tween(root.querySelector('[data-up-sum]'), up, fmt);
+    root.querySelector<HTMLElement>('[data-up-note]')!.hidden = streaming === 0;
+
+    const speed = parseDe(root.querySelector<HTMLInputElement>('[name="speed"]')!.value);
+    const wrap = root.querySelector<HTMLElement>('[data-speed-wrap]')!;
+    let extra = '';
+    if (speed && speed > 0) {
+      wrap.hidden = false;
+      const pct = Math.round((down / speed) * 100);
+      const bar = root.querySelector<HTMLElement>('[data-speed-bar]')!;
+      bar.style.width = `${Math.min(100, (down / speed) * 100)}%`;
+      bar.style.background = pct > 100 ? 'linear-gradient(90deg,#c0392b,#ff6b6b)' : '';
+      root.querySelector<HTMLElement>('[data-speed-label]')!.textContent = fmt(speed);
+      extra = pct > 100 ? `Deine Summe liegt über der gemessenen Geschwindigkeit (${pct} %).` : `Deine Summe liegt bei ${pct} % der gemessenen Geschwindigkeit.`;
+      root.querySelector<HTMLElement>('[data-speed-text]')!.textContent = extra;
+    } else wrap.hidden = true;
+    say(`Summe: ${fmt(down)} Mbit/s Download, ${fmt(up)} Mbit/s Upload. ${extra}`);
+  }
+
+  rows.forEach((r) => {
+    const id = r.dataset.row!;
+    r.querySelector('[data-plus]')!.addEventListener('click', () => { counts.set(id, Math.min(20, (counts.get(id) || 0) + 1)); calc(); });
+    r.querySelector('[data-minus]')!.addEventListener('click', () => { counts.set(id, Math.max(0, (counts.get(id) || 0) - 1)); calc(); });
+  });
+  root.addEventListener('input', calc);
+  calc();
+</script>

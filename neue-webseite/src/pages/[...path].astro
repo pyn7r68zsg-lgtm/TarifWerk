@@ -1,0 +1,71 @@
+---
+// Inhaltsseiten, deren Text 1:1 von www.tarifwerk.eu stammt (src/data/seiten.json), im neuen Design.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionView from '../components/SectionView.astro';
+import Article from '../components/Article.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import { SEITEN } from '../lib/data';
+import { parse } from '../lib/sections';
+import { url } from '../lib/site';
+
+const RECHTLICH = ['/impressum', '/datenschutz', '/agb', '/widerruf', '/erstinformation'];
+
+export function getStaticPaths() {
+  const GENERISCH = [
+    '/aktuell', '/freund-werben', '/karriere', '/ki-digitalisierung', '/kunden-app', '/optimierungsservice',
+    '/ratgeber/grundversorgung-strom-kuendigen', '/ratgeber/handyvertrag-internet-kuendigen-fristen', '/ratgeber/photovoltaik-angebot-pruefen',
+    '/impressum', '/datenschutz', '/agb', '/widerruf', '/erstinformation',
+  ];
+  return GENERISCH.map((p) => ({ params: { path: p.slice(1) }, props: { p } }));
+}
+const { p } = Astro.props as { p: string };
+const page = SEITEN[p];
+const parsed = parse(page.blocks);
+const legal = RECHTLICH.includes(p);
+const isArticle = p.startsWith('/ratgeber/');
+const hrefOf = (h = '') => (h.startsWith('/') ? url(h) : h);
+const ext = (h = '') => /^https?:/.test(h);
+
+// Rechtstexte als ruhiger Fließtext
+const legalHtml = legal ? page.blocks.slice(page.blocks.findIndex((b) => b.t === 'h1') + 1) : [];
+const lds = (page.ld || []).map((x: string) => { try { return JSON.parse(x); } catch { return null; } }).filter((x: any) => x && ['Article', 'HowTo', 'FAQPage'].includes(x['@type']));
+---
+<Base title={page.title} description={page.description} ld={lds}>
+  <PageHero eyebrow={parsed.eyebrow} title={parsed.title} lead={legal ? null : parsed.lead}>
+    {parsed.heroLinks.length > 0 && !legal && (
+      <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+        {parsed.heroLinks.map((a, i) => <a href={hrefOf(a.href)} class:list={['btn', i === 0 ? 'btn-primary !min-h-[58px] !px-7' : 'btn-ghost !min-h-[58px]']} target={ext(a.href) ? '_blank' : undefined} rel={ext(a.href) ? 'noopener' : undefined} data-magnetic={i === 0 ? '' : undefined}>{a.x}<span class="arrow" aria-hidden="true">{ext(a.href) ? '↗' : '→'}</span></a>)}
+      </div>
+    )}
+  </PageHero>
+
+  {legal ? (
+    <section class="border-t border-white/5 py-16 lg:py-24">
+      <div class="prose-tw mx-auto max-w-3xl px-4 sm:px-8">
+        {legalHtml.map((b) => {
+          if (b.t === 'h2') return <h2>{b.x}</h2>;
+          if (b.t === 'h3') return <h3>{b.x}</h3>;
+          if (b.t === 'h4' || b.t === 'h5') return <h4>{b.x}</h4>;
+          if (b.t === 'li') return <ul><li>{b.x}</li></ul>;
+          if (b.t === 'a') return <p><a href={hrefOf(b.href)}>{b.x}</a></p>;
+          if (b.t === 'dt') return <p><strong>{b.x}</strong></p>;
+          if (b.t === 'blockquote') return <blockquote>{b.x}</blockquote>;
+          if (b.t === 'label' || b.t === 'button' || b.t === 'img') return null;
+          return <p>{b.x}</p>;
+        })}
+        <p class="!mt-12 text-sm text-steel">Inhalt übernommen von <a href={`https://www.tarifwerk.eu${p}`}>www.tarifwerk.eu{p}</a>. Maßgeblich ist die Fassung auf www.tarifwerk.eu.</p>
+      </div>
+    </section>
+  ) : (
+    <>
+      {isArticle ? <Article blocks={page.blocks} /> : parsed.sections.map((s, i) => <SectionView s={s} i={i} />)}
+      {isArticle && (
+        <section class="border-t border-white/5 py-12">
+          <div class="mx-auto max-w-[1440px] px-4 sm:px-8"><a href={url('/ratgeber')} class="btn btn-ghost">← Alle Ratgeber</a></div>
+        </section>
+      )}
+      <ContactChannels />
+    </>
+  )}
+</Base>

@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ShaderBg from '../components/ShaderBg.astro';
+import Reviews from '../components/Reviews.astro';
+import LeadWizard from '../components/LeadWizard.astro';
+import { KATEGORIEN, LEISTUNGEN, BERATER, FAELLE, FAELLE_NOTE } from '../lib/data';
+import { SITE, url } from '../lib/site';
+import { img } from '../lib/images';
+import zeichen from '../assets/tarifwerk-zeichen.png';
+
+const byslug = Object.fromEntries(LEISTUNGEN.map((l) => [l.slug, l]));
+const featured = ['solar-photovoltaik', 'internet-glasfaser-tv', 'waermepumpe', 'strom-gas'];
+const steps = [
+  { n: '01', h: 'Anfrage in wenigen Minuten', p: 'Du nennst Thema, Ausgangslage und wie wir dich am besten erreichen.' },
+  { n: '02', h: 'Persönliche Einschätzung', p: 'Dein Berater geht deine Verträge oder Angebote durch und erklärt dir, worin sie sich wirklich unterscheiden.' },
+  { n: '03', h: 'Entscheidung', p: 'Du bekommst einen klaren nächsten Schritt. Auch „bleiben“ ist eine Antwort.' },
+];
+const facts = [
+  { k: 'Seit März 2025', v: 'gegründet in Wiesbaden' },
+  { k: 'Mehrere Partner', v: 'nicht nur ein Anbieter' },
+  { k: 'Dein Kanal', v: 'WhatsApp, Telefon oder Video' },
+  { k: 'Echte Menschen', v: 'keine Hotline, kein Callcenter' },
+];
+const marquee1 = ['Internet & Mobilfunk', 'Strom & Gas', 'Solar & Photovoltaik', 'Wärmepumpe', 'Wallbox & E-Mobilität', 'Smart Home'];
+const marquee2 = ['Sicherheitstechnik', 'Klimaanlagen', 'Edelmetalle', 'Versicherungen', 'Immobilien', 'Glasfaser'];
+const team = BERATER.slice(0, 5);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'TarifWerk', url: SITE.live,
+  telephone: SITE.phone, email: SITE.email, areaServed: 'DE',
+  address: { '@type': 'PostalAddress', streetAddress: 'Karawankenstraße 1', postalCode: '65187', addressLocality: 'Wiesbaden', addressCountry: 'DE' },
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: SITE.reviews },
+};
+---
+<Base title="TarifWerk | Verträge prüfen lassen: Strom, Internet, Handy" description="TarifWerk prüft deine Verträge: Handy, Internet, Strom, Gas, Solar, Wärmepumpe und mehr. Persönlich, deutschlandweit, Erstgespräch kostenlos." ld={ld}>
+  <!-- ============ HERO ============ -->
+  <section class="relative flex min-h-[100svh] flex-col overflow-hidden bg-noise pt-[var(--header-h)]">
+    <ShaderBg />
+    <div class="absolute inset-0 bg-grid opacity-70" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 top-1/2 hidden -translate-y-1/2 opacity-[.08] lg:block" aria-hidden="true" data-parallax="0.12">
+      <Image src={zeichen} alt="" width={760} class="animate-float" />
+    </div>
+
+    <div class="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-4 pb-16 pt-16 sm:px-8 lg:pb-20 lg:pt-20">
+      <p class="t-eyebrow" data-reveal="fade">Persönliche Vertragsberatung · deutschlandweit</p>
+      <h1 class="t-display mt-6 uppercase" data-split="hero">
+        Ein Haushalt.<br />Ein Berater.<br /><span class="text-gradient">Ein Gesamtblick.</span>
+      </h1>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,620px)_1fr] lg:items-end">
+        <div>
+          <p class="t-lead" data-reveal>Ob laufender Vertrag oder größere Anschaffung: Wir schauen uns an, was du heute hast, und sagen dir ehrlich, ob es sich lohnt, etwas zu ändern. Wenn ja, kümmern wir uns darum.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal>
+            <a href={url('/anfrage')} class="btn btn-primary !min-h-[60px] !px-8 text-lg" data-magnetic>Vertrag prüfen lassen <span class="arrow">→</span></a>
+            <a href={url('/rechner')} class="btn btn-ghost !min-h-[60px] !px-8 text-lg" data-magnetic>Erst selbst rechnen</a>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-silver" data-reveal>
+            {['kostenlos & unverbindlich', 'Antwort meist am nächsten Werktag', 'fester Ansprechpartner'].map((t) => (
+              <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8bb8ff" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17l9-10" /></svg>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:justify-end" data-reveal>
+          <a href="#bewertungen" class="glass flex items-center gap-4 rounded-3xl px-5 py-4 transition-colors hover:bg-white/10">
+            <span class="text-4xl font-extrabold tracking-[-0.04em] text-white">{SITE.rating}</span>
+            <span class="text-sm leading-tight text-silver"><span class="text-champagne" aria-hidden="true">★★★★★</span><br />{SITE.reviews} Google-Rezensionen</span>
+          </a>
+          <figure class="glass flex items-center gap-4 rounded-3xl px-5 py-4">
+            <div class="flex -space-x-3">
+              {team.map((b) => <Image src={img(`advisor:${b.advisorId}`)} alt="" width={44} height={44} densities={[1, 2]} class="h-11 w-11 rounded-full border-2 border-ink object-cover" />)}
+            </div>
+            <figcaption class="text-sm leading-tight text-silver"><span class="font-bold text-white">Das TarifWerk-Team</span><br />Termine täglich 8 bis 22 Uhr</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <a href="#themen" class="relative mx-auto mb-6 hidden flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-steel hover:text-white lg:flex" aria-label="Weiter zu den Themen">
+      Scrollen
+      <span class="relative h-10 w-[1px] overflow-hidden bg-white/10"><span class="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_var(--ease-in-out-quint)_infinite] bg-electric-soft"></span></span>
+    </a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <section class="relative border-y border-white/5 bg-ink-900/60 py-8" aria-label="Themen im Überblick">
+    <div class="mask-x overflow-hidden">
+      <div class="marquee items-center" style="--marquee-speed:45s" aria-hidden="true">
+        {[...marquee1, ...marquee1].map((t) => <span class="flex items-center whitespace-nowrap px-6 text-[clamp(2.2rem,5vw,4.5rem)] font-extrabold uppercase tracking-[-0.04em] text-white/90">{t}<span class="ml-12 text-electric">✦</span></span>)}
+      </div>
+    </div>
+    <div class="mask-x mt-2 overflow-hidden">
+      <div class="marquee items-center [animation-direction:reverse]" style="--marquee-speed:55s" aria-hidden="true">
+        {[...marquee2, ...marquee2].map((t) => <span class="flex items-center whitespace-nowrap px-6 text-[clamp(2.2rem,5vw,4.5rem)] font-extrabold uppercase tracking-[-0.04em] text-outline">{t}<span class="ml-12 text-champagne/60">✦</span></span>)}
+      </div>
+    </div>
+    <p class="sr-only">{[...marquee1, ...marquee2].join(', ')}</p>
+  </section>
+
+  <!-- ============ THEMEN ============ -->
+  <section id="themen" class="relative py-24 lg:py-36" aria-labelledby="themen-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Deine Themen</p>
+          <h2 id="themen-title" class="t-h2 mt-5" data-split>Worum geht es bei dir? <span class="text-silver">Von Handy bis Wärmepumpe.</span></h2>
+        </div>
+        <p class="t-lead" data-reveal>Bei Versicherungen und Immobilien bringen wir dich mit einem zugelassenen Fachpartner zusammen. Alles andere klärst du direkt mit deinem Berater.</p>
+      </div>
+
+      <!-- Bento: 4 große Themen mit Bild -->
+      <div class="mt-16 grid gap-4 md:grid-cols-6 md:grid-rows-[340px_340px]">
+        {featured.map((s, i) => {
+          const L = byslug[s];
+          const span = ['md:col-span-4 md:row-span-1', 'md:col-span-2', 'md:col-span-2', 'md:col-span-4'][i];
+          return (
+            <a href={url(`/leistungen/${s}`)} class:list={['card group relative block min-h-[300px] overflow-hidden', span]} data-reveal="scale">
+              <Image src={img(L.image!.src)} alt={L.image!.alt} widths={[480, 800, 1200]} sizes="(min-width: 768px) 66vw, 100vw" class="absolute inset-0 h-full w-full object-cover opacity-70 transition-[transform,opacity] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-90" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
+              <div class="relative flex h-full flex-col justify-end p-7">
+                <p class="text-xs font-bold uppercase tracking-[.16em] text-electric-soft">{L.eyebrow}</p>
+                <p class="mt-2 text-[clamp(1.6rem,2.6vw,2.4rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">{L.name}</p>
+                <p class="mt-2 max-w-md text-silver">{L.short}</p>
+                <span class="absolute right-6 top-6 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-ink/40 text-white backdrop-blur transition-all duration-500 group-hover:rotate-[-45deg] group-hover:bg-electric" aria-hidden="true">→</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Alle Themen nach Kategorie -->
+      <div class="mt-16 grid gap-10 lg:grid-cols-3">
+        {KATEGORIEN.map((c) => (
+          <div data-reveal>
+            <h3 class="border-b border-white/10 pb-4 text-sm font-bold uppercase tracking-[.16em] text-steel">{c.name}</h3>
+            <ul class="divide-y divide-white/5">
+              {c.items.map((it) => (
+                <li>
+                  <a href={url(`/leistungen/${it.slug}`)} class="group flex items-start justify-between gap-4 py-5">
+                    <span>
+                      <span class="block text-xl font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-electric-soft">{it.name}</span>
+                      <span class="mt-1 block text-[.95rem] text-silver">{it.short}</span>
+                    </span>
+                    <span class="mt-1 text-electric-soft opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="mt-12" data-reveal><a href={url('/leistungen')} class="btn btn-ghost">Alle Themen ansehen <span class="arrow">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- ============ SO LÄUFT ES (horizontal gepinnt) ============ -->
+  <section class="relative overflow-hidden bg-ink-900" data-hscroll aria-labelledby="ablauf-title">
+    <div class="absolute inset-0 bg-grid opacity-40" aria-hidden="true"></div>
+    <div class="relative flex flex-col gap-6 py-24 lg:h-screen lg:flex-row lg:items-center lg:gap-0 lg:py-0" data-hscroll-track>
+      <div class="shrink-0 px-4 sm:px-8 lg:w-[38vw] lg:pl-[max(2rem,calc((100vw-1440px)/2+2rem))]">
+        <p class="t-eyebrow">So läuft es</p>
+        <h2 id="ablauf-title" class="t-h2 mt-5">Anfrage.<br />Einschätzung.<br /><span class="text-gradient">Entscheidung.</span></h2>
+        <ul class="mt-8 space-y-3 text-silver">
+          <li class="flex gap-3"><span class="text-electric-soft">●</span>Du entscheidest. Ohne deine Antwort passiert nichts.</li>
+          <li class="flex gap-3"><span class="text-electric-soft">●</span>Wir versprechen keine Ersparnis. Wir rechnen nach und sagen dir das Ergebnis.</li>
+        </ul>
+      </div>
+      {steps.map((s) => (
+        <article class="card mx-4 shrink-0 p-8 sm:mx-8 lg:mx-0 lg:mr-6 lg:h-[62vh] lg:w-[min(520px,40vw)] lg:p-12">
+          <div class="flex h-full flex-col justify-between gap-16">
+            <span class="text-[clamp(5rem,10vw,9rem)] font-extrabold leading-none tracking-[-0.06em] text-outline">{s.n}</span>
+            <div>
+              <h3 class="t-h3 text-white !text-[clamp(1.6rem,2.4vw,2.2rem)]">{s.h}</h3>
+              <p class="mt-4 text-lg leading-relaxed text-silver">{s.p}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+      <article class="card mx-4 shrink-0 !border-champagne/25 bg-[linear-gradient(160deg,rgb(217_184_119/.12),rgb(10_18_36/.8))] p-8 sm:mx-8 lg:mx-0 lg:mr-[10vw] lg:h-[62vh] lg:w-[min(520px,40vw)] lg:p-12">
+        <div class="flex h-full flex-col justify-between gap-12">
+          <span class="grid h-16 w-16 place-items-center rounded-2xl bg-champagne/15 text-3xl text-champagne" aria-hidden="true">€</span>
+          <div>
+            <h3 class="t-h3 text-white !text-[clamp(1.6rem,2.4vw,2.2rem)]">So verdienen wir Geld</h3>
+            <p class="mt-4 text-lg leading-relaxed text-silver">Für dich ist die Beratung kostenlos. Kommt über uns ein Vertrag zustande, zahlt uns in vielen Bereichen der Anbieter eine Provision. Welcher Anbieter dahintersteht, sagen wir dir vorher.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ FAKTEN ============ -->
+  <section class="border-y border-white/5" aria-label="TarifWerk in Zahlen">
+    <ul class="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4" role="list">
+      {facts.map((f, i) => (
+        <li class:list={['px-4 py-10 sm:px-8 lg:py-14', i % 2 === 0 && 'border-r border-white/5', i < 2 && 'max-lg:border-b max-lg:border-white/5', i === 1 && 'lg:border-r']} data-reveal>
+          <p class="text-[clamp(1.4rem,2.4vw,2.2rem)] font-extrabold tracking-[-0.03em] text-white">{f.k}</p>
+          <p class="mt-1 text-silver">{f.v}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ============ FÄLLE ============ -->
+  <section class="relative overflow-hidden py-24 lg:py-36" aria-labelledby="faelle-title">
+    <div class="glow-blob right-0 top-1/3 h-[500px] w-[500px] bg-electric/30" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Aus der Beratung</p>
+      <h2 id="faelle-title" class="t-h2 mt-5 max-w-[18ch]" data-split>Menschen glücklich machen und verbinden, was sie wirklich brauchen.</h2>
+      <p class="t-lead mt-5" data-reveal>So sah das zuletzt aus.</p>
+      <ul class="mt-14 grid gap-4 md:grid-cols-2" role="list">
+        {FAELLE.map((f, i) => (
+          <li class="card p-7 sm:p-9" data-reveal data-tilt>
+            <p class="text-sm font-bold uppercase tracking-[.14em] text-steel">{f.t}</p>
+            <div class="mt-7 space-y-4">
+              <div>
+                <div class="flex items-baseline justify-between text-sm text-silver"><span>vorher</span><span class="text-xl font-bold text-silver line-through decoration-[#ff6b6b]/70">{f.vorher}</span></div>
+                <div class="mt-2 h-3 overflow-hidden rounded-full bg-white/5"><div class="h-full rounded-full bg-gradient-to-r from-steel to-silver/70" data-bar="100" data-delay={i * 0.08}></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between text-sm text-silver"><span>heute</span><span class="text-[clamp(2.4rem,4vw,3.4rem)] font-extrabold leading-none tracking-[-0.04em] text-white">{f.heute}</span></div>
+                <div class="mt-2 h-3 overflow-hidden rounded-full bg-white/5"><div class="h-full rounded-full bg-gradient-to-r from-electric-deep to-electric-soft shadow-[0_0_20px_rgb(79_141_255/.7)]" data-bar={Math.round((f.h / f.v) * 100)} data-delay={i * 0.08 + 0.25}></div></div>
+              </div>
+            </div>
+            <p class="mt-6 text-silver">{f.note}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-3xl text-sm text-steel" data-reveal>{FAELLE_NOTE}</p>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <!-- ============ RECHNER ============ -->
+  <section class="relative py-24 lg:py-32" aria-labelledby="rechner-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Erst selbst rechnen</p>
+      <h2 id="rechner-title" class="t-h2 mt-5 max-w-[20ch]" data-split>Was kostet dein Vertrag wirklich?</h2>
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {[
+          { h: 'Lockangebot-Rechner', p: 'Aktionspreis, Preis danach, Anschlusskosten und Bonus: Gesamtkosten und echter Monatspreis über die Laufzeit.', href: '/rechner', k: 'Ø € / Monat' },
+          { h: 'Bandbreite', p: 'Wie viel Mbit/s deine gleichzeitigen Nutzungen brauchen.', href: '/rechner/bandbreite', k: 'Mbit/s' },
+          { h: 'Ladekosten E-Auto', p: 'Was Laden zu Hause und öffentlich im Jahr kostet.', href: '/rechner/ladekosten', k: '€ / Jahr' },
+        ].map((r) => (
+          <a href={url(r.href)} class="card group flex min-h-[260px] flex-col justify-between p-8" data-reveal>
+            <span class="text-sm font-bold uppercase tracking-[.16em] text-electric-soft">{r.k}</span>
+            <div>
+              <p class="text-2xl font-extrabold tracking-[-0.03em] text-white">{r.h}</p>
+              <p class="mt-2 text-silver">{r.p}</p>
+              <span class="mt-6 inline-flex items-center gap-2 font-bold text-electric-soft group-hover:text-white">Rechner öffnen <span class="transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANFRAGE ============ -->
+  <section class="relative overflow-hidden py-24 lg:py-36" aria-labelledby="start-title">
+    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
+    <div class="glow-blob left-1/2 top-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 bg-electric-deep/30" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="t-eyebrow" data-reveal>Kostenlos starten</p>
+        <h2 id="start-title" class="t-h2 mt-5" data-split>Zwei Minuten für die Anfrage. Dann meldet sich dein Berater.</h2>
+        <ul class="mt-8 space-y-4 text-lg text-silver" data-reveal>
+          {['Ein Berater sieht sich deine Angaben persönlich an.', 'Du bekommst eine Rückmeldung, meist am nächsten Werktag.', 'Terminwünsche bestätigen wir dir ausdrücklich.', 'Du entscheidest, ob und wie es weitergeht.'].map((t, i) => (
+            <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-electric/15 text-sm font-bold text-electric-soft">{i + 1}</span>{t}</li>
+          ))}
+        </ul>
+        <p class="mt-8 text-silver" data-reveal>Lieber sofort sprechen? <a href={SITE.phoneHref} class="font-bold text-white underline decoration-electric underline-offset-4">{SITE.phone}</a></p>
+      </div>
+      <div data-reveal><LeadWizard id="start" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+</style>

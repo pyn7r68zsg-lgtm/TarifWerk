@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactChannels from '../../components/ContactChannels.astro';
+import { BERATER, TEAM, THEMEN } from '../../lib/data';
+import { url } from '../../lib/site';
+import { img } from '../../lib/images';
+---
+<Base title="TarifWerk Berater finden | Persönlich & deutschlandweit" description="TarifWerk Ansprechpartner nach Thema und Region finden. Persönliche Beratung vor Ort oder digital deutschlandweit. Kostenlos und unverbindlich starten.">
+  <PageHero eyebrow="Berater finden" title="Ein Mensch, der zu dir passt, nicht irgendein Kontaktformular."
+    lead="Wähle dein Thema und deine Region. Du siehst direkt, wer dich begleiten kann, mit Schwerpunkten, Kontaktwegen und direkter Terminanfrage." />
+
+  <section class="pb-20 lg:pb-32" aria-label="Berater">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <fieldset class="sticky min-w-0 top-[calc(var(--header-h)+.5rem)] z-20 -mx-4 bg-ink/80 px-4 py-4 backdrop-blur-lg sm:mx-0 sm:rounded-3xl sm:px-5" data-reveal>
+        <legend class="sr-only">Nach Thema filtern</legend>
+        <div class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" id="berater-filter">
+          <button type="button" class="fchip" aria-pressed="true" data-t="">Alle</button>
+          {THEMEN.map((t) => <button type="button" class="fchip" aria-pressed="false" data-t={t}>{t}</button>)}
+        </div>
+      </fieldset>
+      <p class="mt-6 text-sm font-semibold text-silver" aria-live="polite"><span id="berater-count">{BERATER.length}</span> Berater</p>
+
+      <ul class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3" role="list" id="berater-list">
+        {BERATER.map((b) => (
+          <li data-topics={b.topics.join('|')} data-reveal>
+            <article class="card group flex h-full flex-col overflow-hidden">
+              <a href={url(`/berater/${b.slug}`)} class="relative block aspect-[4/3.4] overflow-hidden" tabindex="-1" aria-hidden="true">
+                <Image src={img(`advisor:${b.advisorId}`)} alt="" widths={[400, 700]} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw" class="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/10 to-transparent"></div>
+                <span class="absolute left-5 top-5 rounded-full glass px-3 py-1.5 text-xs font-bold text-white">{b.location}</span>
+              </a>
+              <div class="flex flex-1 flex-col p-7">
+                <h2 class="text-2xl font-extrabold tracking-[-0.03em] text-white"><a href={url(`/berater/${b.slug}`)} class="hover:text-electric-soft">{b.name}</a></h2>
+                <p class="mt-1 font-semibold text-electric-soft">{b.role}</p>
+                <p class="mt-4 line-clamp-4 text-[.98rem] leading-relaxed text-silver">{b.teaser}</p>
+                <p class="mt-5 text-xs font-bold uppercase tracking-[.16em] text-steel">Schwerpunkte</p>
+                <ul class="mt-2 flex flex-wrap gap-1.5" role="list">
+                  {b.topics.map((t) => <li class="rounded-full border border-white/10 px-2.5 py-1 text-xs text-silver">{t}</li>)}
+                </ul>
+                <div class="mt-auto flex flex-wrap gap-2 pt-7">
+                  <a href={url(`/berater/${b.slug}#termin`)} class="btn btn-primary !min-h-[46px] !px-5 text-sm">Termin</a>
+                  {b.tel && <a href={b.tel} class="btn btn-ghost !min-h-[46px] !px-5 text-sm">Anruf</a>}
+                  <a href={url(`/berater/${b.slug}`)} class="btn btn-ghost !min-h-[46px] !px-5 text-sm">Profil ansehen</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <p id="berater-empty" class="mt-10 hidden rounded-3xl border border-white/10 p-8 text-center text-silver">Für dieses Thema ist gerade niemand direkt eingetragen. <a href={url('/anfrage')} class="font-bold text-electric-soft underline underline-offset-4">Stell einfach eine Anfrage</a>, wir finden den passenden Ansprechpartner.</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden border-t border-white/5 py-20 lg:py-28" aria-labelledby="team-title">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-4 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+      <div>
+        <p class="t-eyebrow" data-reveal>Das Team wächst</p>
+        <h2 id="team-title" class="t-h2 mt-5" data-split>{TEAM.h2}</h2>
+      </div>
+      <div data-reveal>
+        <p class="t-lead">{TEAM.p.replace(' Berater werden.', '')}</p>
+        <a href={url('/karriere')} class="btn btn-ghost mt-6">Berater werden <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <ContactChannels />
+</Base>
+
+<style>
+  .fchip { flex-shrink: 0; min-height: 42px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line-strong); color: #dfe7f3; font-weight: 600; font-size: .9rem; white-space: nowrap; transition: all .3s; }
+  .fchip:hover { background: rgb(255 255 255 / .06); }
+  .fchip[aria-pressed="true"] { background: var(--color-electric); border-color: var(--color-electric); color: #fff; }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#berater-filter .fchip')];
+  const items = [...document.querySelectorAll<HTMLElement>('#berater-list > li')];
+  const count = document.getElementById('berater-count')!;
+  const empty = document.getElementById('berater-empty')!;
+  const apply = (t: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+    let n = 0;
+    items.forEach((li) => {
+      const show = !t || li.dataset.topics!.split('|').some((x) => x.startsWith(t.slice(0, 6)));
+      li.hidden = !show; if (show) { n++; li.style.opacity = '1'; li.style.transform = 'none'; }
+    });
+    count.textContent = String(n);
+    empty.classList.toggle('hidden', n > 0);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.t || '')));
+  const q = new URLSearchParams(location.search).get('thema');
+  if (q) {
+    const hit = buttons.find((b) => b.dataset.t && (q.toLowerCase().startsWith(b.dataset.t.toLowerCase().slice(0, 6)) || b.dataset.t.toLowerCase().startsWith(q.toLowerCase().slice(0, 6))));
+    if (hit) apply(hit.dataset.t!);
+  }
+</script>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../lib/site';
+---
+<Base title="Offline | TarifWerk" description="Keine Verbindung. Gespeicherte Seiten funktionieren trotzdem.">
+  <section class="relative flex min-h-[90svh] items-center overflow-hidden pt-[var(--header-h)]">
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="glow-blob left-1/3 top-1/3 h-[420px] w-[520px] bg-electric-deep/40" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow">Offline</p>
+      <h1 class="t-h1 mt-5 max-w-[18ch]">Gerade keine Verbindung.</h1>
+      <p class="t-lead mt-6 max-w-xl">Diese Seite ist noch nicht gespeichert. Alle Themen, Rechner und Berater-Profile funktionieren aber auch offline. Sobald du wieder online bist, geht es normal weiter.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={url('/')} class="btn btn-primary">Zur Startseite <span class="arrow">→</span></a>
+        <a href={url('/rechner')} class="btn btn-ghost">Rechner (offline)</a>
+        <a href={SITE.phoneHref} class="btn btn-ghost">Anrufen: {SITE.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

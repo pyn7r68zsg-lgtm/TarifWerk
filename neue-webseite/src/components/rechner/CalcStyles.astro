@@ -1,0 +1,29 @@
+---
+// Gemeinsame Formular-Optik der Rechner (gleiche Sprache wie die Anfrage).
+---
+<style is:global>
+  .calc-field { display: grid; gap: .45rem; font-size: .9rem; font-weight: 600; color: var(--color-silver); align-content: start; }
+  .calc-field em { font-style: normal; color: var(--color-electric-soft); }
+  .calc-field small { font-size: .8rem; font-weight: 500; color: var(--color-steel); line-height: 1.4; }
+  .calc-field input, .calc-field select {
+    width: 100%; min-width: 0; min-height: 52px; border-radius: 16px; border: 1px solid var(--line-strong); background: rgb(6 11 22 / .6);
+    padding: .8rem 1rem; color: #fff; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .calc-field select { appearance: none; padding-right: 2.5rem; background-image: linear-gradient(45deg, transparent 50%, #8bb8ff 50%), linear-gradient(135deg, #8bb8ff 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .calc-field input[type="month"] { color-scheme: dark; }
+  .calc-field :focus { outline: none; border-color: var(--color-electric); box-shadow: 0 0 0 4px rgb(79 141 255 / .2); }
+  .calc-field .unit { position: relative; }
+  .calc-field .unit input { padding-right: 3.6rem; }
+  .calc-field .unit span { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--color-steel); font-weight: 700; pointer-events: none; }
+
+  .calc-seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: rgb(255 255 255 / .04); box-shadow: 0 0 0 1px var(--line-strong) inset; max-width: 100%; overflow-x: auto; }
+  .calc-seg button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--color-silver); white-space: nowrap; transition: background-color .3s, color .3s, box-shadow .3s; }
+  .calc-seg button:hover { color: #fff; }
+  .calc-seg button[aria-selected="true"], .calc-seg button[aria-pressed="true"] { background: var(--color-electric); color: #fff; box-shadow: 0 8px 30px -8px rgb(79 141 255 / .9); }
+
+  .calc-big { font-weight: 800; letter-spacing: -0.045em; line-height: .95; font-variant-numeric: tabular-nums; color: #fff; }
+  .calc-step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); color: #fff; font-size: 1.25rem; font-weight: 700; transition: background-color .3s, border-color .3s; }
+  .calc-step:hover { background: rgb(255 255 255 / .08); border-color: rgb(139 184 255 / .45); }
+  .calc-step:disabled { opacity: .35; cursor: not-allowed; }
+</style>

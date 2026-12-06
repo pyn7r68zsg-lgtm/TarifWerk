@@ -1,0 +1,1089 @@
+{
+ "categories": [
+  {
+   "name": "Verträge im Alltag",
+   "items": [
+    {
+     "name": "Internet & Mobilfunk",
+     "slug": "internet-glasfaser-tv",
+     "short": "Anschluss, Netz, Laufzeit und Kosten verständlich vergleichen."
+    },
+    {
+     "name": "Strom & Gas",
+     "slug": "strom-gas",
+     "short": "Verbrauch, Preise und Fristen prüfen und nur wechseln, wenn es Sinn ergibt."
+    },
+    {
+     "name": "Versicherungen",
+     "slug": "versicherungen",
+     "short": "über zugelassene Fachpartner"
+    }
+   ]
+  },
+  {
+   "name": "Zuhause & Energie",
+   "items": [
+    {
+     "name": "Sicherheitstechnik",
+     "slug": "sicherheitsloesungen",
+     "short": "Haus oder Wohnung gezielt schützen, ohne zu viel Technik zu kaufen."
+    },
+    {
+     "name": "Klimaanlagen",
+     "slug": "klimaanlagen",
+     "short": "Raum, Nutzung, Verbrauch und Budget gemeinsam betrachten."
+    },
+    {
+     "name": "Smart Home",
+     "slug": "smart-home",
+     "short": "Erst klären, was du steuern willst. Dann die passende Technik wählen."
+    },
+    {
+     "name": "Solar & Photovoltaik",
+     "slug": "solar-photovoltaik",
+     "short": "Dach, Verbrauch, Speicher und Angebot zusammen betrachten."
+    },
+    {
+     "name": "Wärmepumpe",
+     "slug": "waermepumpe",
+     "short": "Gebäude, Heizung und Betriebskosten einordnen, bevor du ein Angebot annimmst."
+    },
+    {
+     "name": "Wallbox & E-Mobilität",
+     "slug": "wallbox-e-mobilitaet",
+     "short": "Hausanschluss, Auto und Stromtarif abstimmen, bevor die Wallbox kommt."
+    }
+   ]
+  },
+  {
+   "name": "Werte & Immobilien",
+   "items": [
+    {
+     "name": "Edelmetalle",
+     "slug": "edelmetalle",
+     "short": "Kosten, Risiken, Lagerung und Zeithorizont verständlich einordnen."
+    },
+    {
+     "name": "Immobilien",
+     "slug": "immobilien",
+     "short": "über zugelassene Fachpartner"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "slug": "internet-glasfaser-tv",
+   "title": "Glasfaser, Internet & Handyvertrag prüfen | TarifWerk",
+   "description": "Glasfaser verfügbar? Handyvertrag zu teuer? Wir prüfen Verfügbarkeit, Bandbreite, Laufzeit und Gesamtkosten und begleiten den Wechsel.",
+   "ctas": [
+    {
+     "label": "Vertrag prüfen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Erst selbst durchgehen: Vertragscheck",
+     "href": "/rechner?bereich=telko#vertragscheck"
+    }
+   ],
+   "points": [
+    "Verfügbarkeit am Anschluss prüfen",
+    "Bandbreite und TV-Bedarf bestimmen",
+    "Laufzeiten, Fristen und Gesamtkosten vergleichen",
+    "Kündigung und Wechsel gemeinsam vorbereiten",
+    "Nutzung und Netzbedarf besprechen",
+    "Datenvolumen passend wählen"
+   ],
+   "forWhom": [
+    "Haushalte mit Homeoffice und Streaming",
+    "Menschen vor dem Umzug",
+    "Alle, die seit Jahren denselben Tarif haben"
+   ],
+   "faq": [
+    {
+     "q": "Prüft ihr die Verfügbarkeit für mich?",
+     "a": "Ja, das gehört zur Einschätzung dazu."
+    },
+    {
+     "q": "Kann ich meine Rufnummer mitnehmen?",
+     "a": "In der Regel ja. Wir sagen dir, was der neue Anbieter dafür braucht und wann du den Wechsel beauftragen solltest."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Letzte Rechnung oder Vertragsübersicht",
+     "Anschrift für die Verfügbarkeitsprüfung",
+     "Kündigungsfrist, soweit bekannt"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    },
+    {
+     "label": "Smart Home",
+     "href": "/leistungen/smart-home"
+    },
+    {
+     "label": "Sicherheitstechnik",
+     "href": "/leistungen/sicherheitsloesungen"
+    },
+    {
+     "label": "Klimaanlagen",
+     "href": "/leistungen/klimaanlagen"
+    },
+    {
+     "label": "Ratgeber: Handyvertrag und Internet kündigen: Fristen nach der Mindestlaufzeit",
+     "href": "/ratgeber/handyvertrag-internet-kuendigen-fristen"
+    }
+   ],
+   "situations": [
+    "Vertrag läuft bald aus",
+    "Ich ziehe um",
+    "Glasfaser wird ausgebaut",
+    "Zu langsam oder zu teuer"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Verbunden im Alltag",
+   "h1": "Internet- und Handyvertrag prüfen, bevor du verlängerst.",
+   "lead": "Anschluss, Netz, Laufzeit und Kosten verständlich vergleichen.",
+   "image": {
+    "src": "/assets/leistungen/internet.webp",
+    "alt": "Glasfaser-Router im Wohnzimmerregal am Abend als Symbol für Internet, Mobilfunk und TV"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Internet, Glasfaser und Mobilfunk vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Internet, Glasfaser und Mobilfunk",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über dein Internet und deinen Handyvertrag sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Internet & Mobilfunk",
+   "short": "Anschluss, Netz, Laufzeit und Kosten verständlich vergleichen.",
+   "category": "Verträge im Alltag",
+   "fachpartner": false
+  },
+  {
+   "slug": "strom-gas",
+   "title": "Strom und Gas wechseln: Vertrag prüfen lassen | TarifWerk",
+   "description": "Strom- oder Gasvertrag zu teuer? Wir prüfen Preis, Abschlag, Laufzeit und Kündigungsfrist und sagen ehrlich, ob sich ein Wechsel lohnt.",
+   "ctas": [
+    {
+     "label": "Vertrag prüfen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Erst selbst durchgehen: Vertragscheck",
+     "href": "/rechner?bereich=energie#vertragscheck"
+    }
+   ],
+   "points": [
+    "Abrechnung und Abschläge einordnen",
+    "Preisbestandteile und Boni nachvollziehen",
+    "Verträge und Fristen vergleichen",
+    "Wechsel und weitere Schritte begleiten"
+   ],
+   "forWhom": [
+    "Haushalte in der Grundversorgung",
+    "Eigentümer mit Wärmepumpe oder E-Auto",
+    "Haushalte, die gerade eine Preiserhöhung bekommen haben"
+   ],
+   "faq": [
+    {
+     "q": "Begleitet TarifWerk auch den Wechsel?",
+     "a": "Ja. Wenn du willst, erledigen wir den Wechsel für dich, vom Antrag bis zur Bestätigung."
+    },
+    {
+     "q": "Kann beim Wechsel der Strom ausfallen?",
+     "a": "Nein. Strom und Gas fließen beim Wechsel ohne Unterbrechung weiter. Die Kündigung beim bisherigen Versorger übernimmt in der Regel der neue Anbieter."
+    },
+    {
+     "q": "Was kostet mich die Prüfung?",
+     "a": "Nichts. Kommt über uns ein neuer Vertrag zustande, zahlt uns der Anbieter eine Provision. Das sagen wir dir vorher."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Letzte Jahresabrechnung",
+     "Aktueller Zählerstand und Zählernummer",
+     "Abschlag pro Monat"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    },
+    {
+     "label": "Wallbox & E-Mobilität",
+     "href": "/leistungen/wallbox-e-mobilitaet"
+    },
+    {
+     "label": "Internet & Mobilfunk",
+     "href": "/leistungen/internet-glasfaser-tv"
+    },
+    {
+     "label": "Wärmepumpe",
+     "href": "/leistungen/waermepumpe"
+    },
+    {
+     "label": "Ratgeber: Grundversorgung Strom: Kündigungsfrist, Preiserhöhung und Wechsel",
+     "href": "/ratgeber/grundversorgung-strom-kuendigen"
+    }
+   ],
+   "situations": [
+    "Vertrag läuft bald aus",
+    "Ich bin in der Grundversorgung",
+    "Ich ziehe um",
+    "Preiserhöhung erhalten"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Energie im Alltag",
+   "h1": "Strom- und Gasvertrag prüfen: bleiben oder wechseln.",
+   "lead": "Verbrauch, Preise und Fristen prüfen und nur wechseln, wenn es Sinn ergibt.",
+   "image": {
+    "src": "/assets/leistungen/energie.webp",
+    "alt": "Stromzähler und Abrechnung auf einem Holztisch im Abendlicht als Symbol für Strom und Gas"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Strom und Gas vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Strom und Gas",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über deinen Strom- und Gasvertrag sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Strom & Gas",
+   "short": "Verbrauch, Preise und Fristen prüfen und nur wechseln, wenn es Sinn ergibt.",
+   "category": "Verträge im Alltag",
+   "fachpartner": false
+  },
+  {
+   "slug": "versicherungen",
+   "title": "Versicherungen ordnen mit Fachpartner | TarifWerk",
+   "description": "Versicherungen geordnet: Wir bringen dich mit einem zugelassenen Fachpartner zusammen, der berät.",
+   "ctas": [
+    {
+     "label": "Kontakt zum Fachpartner anfragen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "So läuft es mit dem Fachpartner",
+     "href": "/erstinformation"
+    }
+   ],
+   "points": [
+    "Kontakt und Wunschtermin aufnehmen",
+    "Deine Fragen für den Fachpartner notieren",
+    "Termin mit einem zugelassenen Fachpartner organisieren",
+    "Prüfung und Beratung durch den Fachpartner, mit Erstinformation vorab"
+   ],
+   "forWhom": [
+    "Junge Familien",
+    "Selbstständige",
+    "Alle, die ihren Ordner seit Jahren nicht geöffnet haben"
+   ],
+   "faq": [
+    {
+     "q": "Wer berät mich zu Versicherungen?",
+     "a": "Ein Fachpartner mit eigener Erlaubnis nach § 34d GewO. Seine Angaben findest du in der Erstinformation, die du vor der Beratung auch in Textform erhältst. TarifWerk organisiert den Ablauf."
+    },
+    {
+     "q": "Verkauft ihr mir Verträge, die ich nicht brauche?",
+     "a": "Kommt ein Vertrag zustande, wird dafür eine Provision gezahlt. Das legen wir offen. Ob du etwas änderst, behältst oder kündigst, entscheidest du nach der Beratung durch den Fachpartner."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Aktuelle Policen oder Beitragsübersicht",
+     "Offene Fragen an den Fachpartner",
+     "Wunschtermin für das Gespräch"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Immobilien",
+     "href": "/leistungen/immobilien"
+    },
+    {
+     "label": "Edelmetalle",
+     "href": "/leistungen/edelmetalle"
+    },
+    {
+     "label": "Sicherheitstechnik",
+     "href": "/leistungen/sicherheitsloesungen"
+    },
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    }
+   ],
+   "situations": [
+    "Bestehende Verträge ordnen",
+    "Neuer Bedarf",
+    "Beitrag gestiegen"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. Beratung und Abschluss in diesem Bereich übernimmt ein zugelassener Fachpartner. Das Gespräch bleibt für dich kostenlos.",
+   "eyebrow": "Sicherheit & Vorsorge",
+   "h1": "Versicherung prüfen lassen, von einem zugelassenen Fachpartner.",
+   "lead": "Kontakt herstellen, Termin organisieren. Beraten wirst du von einem zugelassenen Fachpartner.",
+   "image": {
+    "src": "/assets/leistungen/versicherungen.webp",
+    "alt": "Symbolbild: Hände mit Füller über Unterlagen bei einem Beratungsgespräch zu Versicherungen"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Versicherungen vorher klären solltest.",
+   "pointsIntro": "Danach weißt du, was wirklich relevant ist und welcher nächste Schritt für dich Sinn ergibt.",
+   "faqTitle": "Häufige Fragen zu Versicherungen",
+   "ctaEyebrow": "Kostenloser Erstkontakt",
+   "ctaTitle": "Lass uns über deine Versicherungen sprechen.",
+   "ctaText": "Zwei Schritte, dann melden wir uns persönlich bei dir, meist am nächsten Werktag. Die Erstinformation des Fachpartners bekommst du vorab in Textform.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Versicherungen",
+   "short": "über zugelassene Fachpartner",
+   "category": "Verträge im Alltag",
+   "fachpartner": true
+  },
+  {
+   "slug": "sicherheitsloesungen",
+   "title": "Alarmanlage & Sicherheitstechnik: Beratung | TarifWerk",
+   "description": "Alarmanlage, Überwachung oder Smart Home: Bedarf, Technik und passende nächste Schritte gemeinsam mit Fachpartnern einordnen.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Berater ansehen",
+     "href": "/berater?thema=Sicherheitsl%C3%B6sungen"
+    }
+   ],
+   "points": [
+    "Bedarf und mögliche Schwachstellen besprechen",
+    "Funk, Kabel und Smart Home vergleichen",
+    "Datenschutz bei Kameras und Cloud mitdenken",
+    "Montage mit Fachpartnern abstimmen"
+   ],
+   "forWhom": [
+    "Haushalte, die Haus oder Wohnung besser schützen möchten",
+    "Eigentümer mit Ferienhaus oder Zweitwohnung",
+    "Läden und Praxen mit Publikumsverkehr"
+   ],
+   "faq": [
+    {
+     "q": "Brauche ich eine Alarmanlage oder reicht eine Kamera?",
+     "a": "Das hängt vom Objekt und davon ab, was du absichern willst. Wir gehen es mit dir durch, bevor du etwas kaufst."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Grundriss oder Skizze der Räume",
+     "Fotos von Eingängen und Fenstern",
+     "Vorhandene Technik, falls schon etwas da ist"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Smart Home",
+     "href": "/leistungen/smart-home"
+    },
+    {
+     "label": "Internet & Mobilfunk",
+     "href": "/leistungen/internet-glasfaser-tv"
+    },
+    {
+     "label": "Klimaanlagen",
+     "href": "/leistungen/klimaanlagen"
+    },
+    {
+     "label": "Versicherungen",
+     "href": "/leistungen/versicherungen"
+    }
+   ],
+   "situations": [
+    "Alarmanlage",
+    "Kamera",
+    "Zutritt"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Zuhause & Sicherheit",
+   "h1": "Alarmanlage oder Kamera: erst den Bedarf klären, dann kaufen.",
+   "lead": "Haus oder Wohnung gezielt schützen, ohne zu viel Technik zu kaufen.",
+   "image": {
+    "src": "/assets/leistungen/sicherheit.webp",
+    "alt": "Moderne Haustür mit Smart Lock in der Dämmerung als Symbol für Sicherheitslösungen"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Sicherheitslösungen vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Sicherheitslösungen",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über deine Sicherheitslösung sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Sicherheitstechnik",
+   "short": "Haus oder Wohnung gezielt schützen, ohne zu viel Technik zu kaufen.",
+   "category": "Zuhause & Energie",
+   "fachpartner": false
+  },
+  {
+   "slug": "klimaanlagen",
+   "title": "Klimaanlage planen: Bedarf & Angebot prüfen | TarifWerk",
+   "description": "Klimaanlagen passend zu Raum, Nutzung, Energiebedarf und Budget einordnen, gemeinsam mit geeigneten Fachpartnern.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Berater ansehen",
+     "href": "/berater?thema=Klimaanlagen"
+    }
+   ],
+   "points": [
+    "Raumgröße und Nutzung berücksichtigen",
+    "Lösungen und Energieverbrauch vergleichen",
+    "Montage und Einbau besprechen",
+    "Wartung und Reinigung von Anfang an mitdenken"
+   ],
+   "forWhom": [
+    "Dachgeschosswohnungen, die im Sommer heiß werden",
+    "Homeoffice in Räumen mit viel Sonne",
+    "Praxen und Büros mit Kundenverkehr"
+   ],
+   "faq": [
+    {
+     "q": "Kann eine Klimaanlage auch heizen?",
+     "a": "Viele Geräte können beides. Ob das für deine Räume sinnvoll ist, besprechen wir mit dir und dem Fachbetrieb."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Größe der Räume in Quadratmetern",
+     "Fotos der Wand innen und außen",
+     "Gewünschter Zeitraum für die Montage"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Wärmepumpe",
+     "href": "/leistungen/waermepumpe"
+    },
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    },
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    },
+    {
+     "label": "Smart Home",
+     "href": "/leistungen/smart-home"
+    }
+   ],
+   "situations": [
+    "Ein Raum",
+    "Mehrere Räume",
+    "Gewerbefläche"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Wohnen & Komfort",
+   "h1": "Klimaanlage planen: Raum, Bedarf und Angebot prüfen.",
+   "lead": "Raum, Nutzung, Verbrauch und Budget gemeinsam betrachten.",
+   "image": {
+    "src": "/assets/leistungen/klima.webp",
+    "alt": "Wandklimagerät in einem hellen Wohnraum mit offenem Fenster"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Klimaanlagen vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Klimaanlagen",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über deine Klimaanlage sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Klimaanlagen",
+   "short": "Raum, Nutzung, Verbrauch und Budget gemeinsam betrachten.",
+   "category": "Zuhause & Energie",
+   "fachpartner": false
+  },
+  {
+   "slug": "smart-home",
+   "title": "Smart Home planen: Bedarf, Technik, Datenschutz | TarifWerk",
+   "description": "Smart Home nachrüsten oder neu planen? Wir klären Bedarf, Standards, Datenschutz und Kosten mit dir. Montage durch Fachbetriebe.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Berater ansehen",
+     "href": "/berater?thema=Smart+Home"
+    }
+   ],
+   "points": [
+    "Bedarf und Prioritäten festlegen",
+    "Funk, Kabel und Standards wie Matter vergleichen",
+    "Datenschutz bei Cloud und Kameras mitdenken",
+    "Montage mit Fachbetrieben abstimmen"
+   ],
+   "forWhom": [
+    "Haushalte, die nachrüsten möchten",
+    "Bauherren und Sanierer",
+    "Selbstständige mit Büro oder Ladengeschäft"
+   ],
+   "faq": [
+    {
+     "q": "Muss ich mich auf einen Hersteller festlegen?",
+     "a": "Nicht unbedingt. Offene Standards lassen Geräte verschiedener Hersteller zusammenarbeiten. Wir zeigen dir, worauf du achten solltest."
+    },
+    {
+     "q": "Was passiert mit meinen Daten?",
+     "a": "Das hängt vom System ab. Manche arbeiten lokal, andere über die Cloud des Herstellers. Wir besprechen das mit dir vor dem Kauf."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Geräte, die schon vorhanden sind",
+     "Raumliste oder Grundriss",
+     "Was zuerst automatisch laufen soll"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Sicherheitstechnik",
+     "href": "/leistungen/sicherheitsloesungen"
+    },
+    {
+     "label": "Internet & Mobilfunk",
+     "href": "/leistungen/internet-glasfaser-tv"
+    },
+    {
+     "label": "Klimaanlagen",
+     "href": "/leistungen/klimaanlagen"
+    },
+    {
+     "label": "Wallbox & E-Mobilität",
+     "href": "/leistungen/wallbox-e-mobilitaet"
+    }
+   ],
+   "situations": [
+    "Nachrüsten",
+    "Neubau oder Sanierung",
+    "Heizung und Licht",
+    "Sicherheit"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Vernetztes Zuhause",
+   "h1": "Smart Home starten: erst der Bedarf, dann die Technik.",
+   "lead": "Erst klären, was du steuern willst. Dann die passende Technik wählen.",
+   "image": {
+    "src": "/assets/leistungen/smart-home.webp",
+    "alt": "Symbolbild: Smart-Home-Bedienfeld und Thermostat an der Wand eines Wohnzimmers am Abend"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Smart Home vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Smart Home",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über dein Smart Home sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Smart Home",
+   "short": "Erst klären, was du steuern willst. Dann die passende Technik wählen.",
+   "category": "Zuhause & Energie",
+   "fachpartner": false
+  },
+  {
+   "slug": "solar-photovoltaik",
+   "title": "Photovoltaik-Angebot prüfen lassen | TarifWerk",
+   "description": "PV-Anlage geplant? Wir prüfen Dach, Verbrauch, Speicher und Angebotspreis gemeinsam. Kostenloses Erstgespräch, persönlich oder digital.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Berater ansehen",
+     "href": "/berater?thema=Solar+%28Photovoltaik%29"
+    }
+   ],
+   "points": [
+    "Dachfläche und deinen Strombedarf einordnen",
+    "Photovoltaik und Speicher zusammen betrachten",
+    "Wirtschaftlichkeit nachvollziehbar prüfen lassen",
+    "Angebote und Umsetzung mit Fachpartnern besprechen"
+   ],
+   "forWhom": [
+    "Eigenheimbesitzer mit steigenden Stromkosten",
+    "Familien mit E-Auto oder Wärmepumpe",
+    "Vermieter, die Objekte aufwerten möchten"
+   ],
+   "faq": [
+    {
+     "q": "Kommt ihr vorbei?",
+     "a": "Ja, nach Absprache kommen wir zu dir, je nachdem, wo unsere Berater tätig sind. Alternativ prüfen wir per Video."
+    },
+    {
+     "q": "Muss ich mich für einen Anbieter entscheiden?",
+     "a": "Nein. Wir arbeiten mit mehreren Partnern und legen dir die Angebote nebeneinander. Welches du nimmst, entscheidest du."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Jahresverbrauch laut Stromrechnung",
+     "Fotos vom Dach und vom Zählerschrank",
+     "Vorhandene Angebote zum Vergleich"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Wärmepumpe",
+     "href": "/leistungen/waermepumpe"
+    },
+    {
+     "label": "Wallbox & E-Mobilität",
+     "href": "/leistungen/wallbox-e-mobilitaet"
+    },
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    },
+    {
+     "label": "Immobilien",
+     "href": "/leistungen/immobilien"
+    },
+    {
+     "label": "Ratgeber: Photovoltaik-Angebot prüfen: Checkliste vor der Unterschrift",
+     "href": "/ratgeber/photovoltaik-angebot-pruefen"
+    }
+   ],
+   "situations": [
+    "Eigenes Dach vorhanden",
+    "Speicher gewünscht",
+    "Angebot liegt vor"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Energie & Zukunft",
+   "h1": "Photovoltaik: das Angebot gemeinsam prüfen.",
+   "lead": "Dach, Verbrauch, Speicher und Angebot zusammen betrachten.",
+   "image": {
+    "src": "/assets/leistungen/solar.webp",
+    "alt": "Einfamilienhaus mit Photovoltaikanlage auf dem Dach im Abendlicht"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Photovoltaik vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Photovoltaik",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über deine Solaranlage sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Solar & Photovoltaik",
+   "short": "Dach, Verbrauch, Speicher und Angebot zusammen betrachten.",
+   "category": "Zuhause & Energie",
+   "fachpartner": false
+  },
+  {
+   "slug": "waermepumpe",
+   "title": "Wärmepumpe: Angebot und Eignung prüfen | TarifWerk",
+   "description": "Wärmepumpe geplant? Wir ordnen Gebäude, Heizung, Betriebskosten und Angebote mit dir ein. Planung und Förderung übernehmen Fachbetriebe.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Berater ansehen",
+     "href": "/berater?thema=W%C3%A4rmepumpe"
+    }
+   ],
+   "points": [
+    "Gebäude und bestehende Heizung berücksichtigen",
+    "Verbrauch und realistische Betriebskosten besprechen",
+    "Angebote vergleichbar machen",
+    "Mögliche Förderungen durch Fachbetriebe prüfen lassen"
+   ],
+   "forWhom": [
+    "Eigentümer mit alter Öl- oder Gasheizung",
+    "Bauherren und Sanierer",
+    "Haushalte mit Solaranlage oder Plänen dafür"
+   ],
+   "faq": [
+    {
+     "q": "Passt eine Wärmepumpe in jedes Haus?",
+     "a": "Nein. Das hängt von Gebäude, Dämmung und Heizflächen ab. Wir ordnen das mit dir ein, die technische Auslegung macht ein Fachbetrieb."
+    },
+    {
+     "q": "Sagt ihr mir, wie viel Förderung ich bekomme?",
+     "a": "Nein. Ob und in welcher Höhe eine Förderung möglich ist, prüft der Fachbetrieb. Wir sagen dir, welche Fragen du dafür klären solltest."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Heizkosten oder Verbrauch der letzten Jahre",
+     "Baujahr und Wohnfläche des Gebäudes",
+     "Fotos vom Heizungsraum"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    },
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    },
+    {
+     "label": "Klimaanlagen",
+     "href": "/leistungen/klimaanlagen"
+    },
+    {
+     "label": "Wallbox & E-Mobilität",
+     "href": "/leistungen/wallbox-e-mobilitaet"
+    }
+   ],
+   "situations": [
+    "Altbau",
+    "Neubau",
+    "Heizung muss bald ersetzt werden",
+    "Angebot liegt vor"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Heizen & Zukunft",
+   "h1": "Wärmepumpe prüfen: Gebäude, Heizung und Angebot im Blick.",
+   "lead": "Gebäude, Heizung und Betriebskosten einordnen, bevor du ein Angebot annimmst.",
+   "image": {
+    "src": "/assets/leistungen/waermepumpe.webp",
+    "alt": "Außeneinheit einer Wärmepumpe an der Hauswand am Abend"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Wärmepumpen vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Wärmepumpen",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über deine Wärmepumpe sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Wärmepumpe",
+   "short": "Gebäude, Heizung und Betriebskosten einordnen, bevor du ein Angebot annimmst.",
+   "category": "Zuhause & Energie",
+   "fachpartner": false
+  },
+  {
+   "slug": "wallbox-e-mobilitaet",
+   "title": "Wallbox & E-Auto laden zuhause: Beratung | TarifWerk",
+   "description": "Wallbox geplant? Wir klären Hausanschluss, Ladeleistung, Solaranlage und Stromtarif mit dir. Installation durch Fachbetriebe.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Erst selbst rechnen: Ladekosten",
+     "href": "/rechner/ladekosten"
+    }
+   ],
+   "points": [
+    "Hausanschluss und Ladeleistung klären",
+    "Anmeldung beim Netzbetreiber über den Fachbetrieb vorbereiten",
+    "Wallbox mit Solaranlage und Stromtarif abstimmen",
+    "Laden unterwegs: Ladekarte und Ladetarif einordnen"
+   ],
+   "forWhom": [
+    "Haushalte mit E-Auto oder konkreten Plänen dafür",
+    "Eigenheimbesitzer mit Solaranlage",
+    "Vermieter und Betriebe mit Fuhrpark"
+   ],
+   "faq": [
+    {
+     "q": "Muss ich eine Wallbox anmelden?",
+     "a": "In der Regel ja, beim Netzbetreiber. Das übernimmt der Fachbetrieb, der die Wallbox installiert. Wir sagen dir, worauf du im Angebot achten solltest."
+    },
+    {
+     "q": "Passt die Wallbox zu meiner Solaranlage?",
+     "a": "Das hängt von Wechselrichter, Zähler und Wallbox ab. Wir besprechen es mit dir und stimmen es mit dem Fachbetrieb ab."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Foto vom Zählerschrank",
+     "Stellplatz und Weg bis zum Hausanschluss",
+     "Fahrzeugmodell, auch wenn es erst geplant ist"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    },
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    },
+    {
+     "label": "Wärmepumpe",
+     "href": "/leistungen/waermepumpe"
+    },
+    {
+     "label": "Smart Home",
+     "href": "/leistungen/smart-home"
+    }
+   ],
+   "situations": [
+    "E-Auto vorhanden",
+    "E-Auto geplant",
+    "Solaranlage vorhanden"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Laden zuhause",
+   "h1": "Wallbox planen: Haus, Strom und Auto zusammen denken.",
+   "lead": "Hausanschluss, Auto und Stromtarif abstimmen, bevor die Wallbox kommt.",
+   "image": {
+    "src": "/assets/leistungen/wallbox.webp",
+    "alt": "Symbolbild: Elektroauto lädt an einer Wallbox im Carport eines modernen Hauses"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Wallbox und E-Mobilität vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Wallbox und E-Mobilität",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über deine Wallbox sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Wallbox & E-Mobilität",
+   "short": "Hausanschluss, Auto und Stromtarif abstimmen, bevor die Wallbox kommt.",
+   "category": "Zuhause & Energie",
+   "fachpartner": false
+  },
+  {
+   "slug": "edelmetalle",
+   "title": "Gold & Edelmetalle verstehen | TarifWerk",
+   "description": "Edelmetalle wie Gold und Silber verständlich einordnen: Möglichkeiten, Kosten und Risiken ohne Renditeversprechen. Persönliches Erstgespräch anfragen.",
+   "ctas": [
+    {
+     "label": "Vorhaben einordnen lassen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "Berater ansehen",
+     "href": "/berater?thema=Edelmetalle"
+    }
+   ],
+   "points": [
+    "Kaufpreise, Aufschläge und Lagerung verstehen",
+    "Risiken und deinen Zeithorizont besprechen",
+    "Seriöse Angebote nachvollziehbar einordnen"
+   ],
+   "forWhom": [
+    "Menschen, die einen Teil ihres Vermögens in Sachwerten halten möchten",
+    "Sparer, die vor dem ersten Kauf wissen wollen, worauf sie achten müssen",
+    "Familien mit Blick auf Generationen"
+   ],
+   "faq": [
+    {
+     "q": "Ist Gold immer eine gute Idee?",
+     "a": "Nein. Edelmetalle sind ein Baustein, kein Allheilmittel. Wenn andere Themen Vorrang haben, sagen wir das offen."
+    },
+    {
+     "q": "Garantiert ihr Wertsteigerungen?",
+     "a": "Nein, das kann niemand seriös. Der Preis von Edelmetallen schwankt, auch nach unten. Wir erklären dir, wovon er abhängt."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Ungefährer Betrag und Zeithorizont",
+     "Wunsch nach Lieferung oder Lagerung",
+     "Bereits vorhandener Bestand"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Immobilien",
+     "href": "/leistungen/immobilien"
+    },
+    {
+     "label": "Versicherungen",
+     "href": "/leistungen/versicherungen"
+    },
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    },
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    }
+   ],
+   "situations": [
+    "Erstkauf",
+    "Bestand ergänzen",
+    "Lagerung klären"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. So verdienen wir: Kommt über uns ein Vertrag zustande, erhalten wir in vielen Bereichen eine Provision vom Anbieter. Die Beratung bleibt für dich kostenlos.",
+   "eyebrow": "Werte & Weitblick",
+   "h1": "Edelmetalle kaufen: Kosten und Risiken vorher verstehen.",
+   "lead": "Kosten, Risiken, Lagerung und Zeithorizont verständlich einordnen.",
+   "image": {
+    "src": "/assets/leistungen/edelmetalle.webp",
+    "alt": "Gold- und Silberbarren mit Münzen als Symbol für Edelmetalle"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Edelmetallen vorher klären solltest.",
+   "pointsIntro": "Diese Punkte gehen wir gemeinsam durch. Du musst nichts davon allein klären.",
+   "faqTitle": "Häufige Fragen zu Edelmetallen",
+   "ctaEyebrow": "Kostenlose Einschätzung",
+   "ctaTitle": "Lass uns über Edelmetalle sprechen.",
+   "ctaText": "Zwei Schritte, dann meldet sich ein Berater persönlich bei dir, meist am nächsten Werktag. Kostenlos und unverbindlich.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Edelmetalle",
+   "short": "Kosten, Risiken, Lagerung und Zeithorizont verständlich einordnen.",
+   "category": "Werte & Immobilien",
+   "fachpartner": false
+  },
+  {
+   "slug": "immobilien",
+   "title": "Immobilien: Unterlagen ordnen mit Fachpartner | TarifWerk",
+   "description": "Immobilie kaufen oder finanzieren? Wir bringen dich mit einem zugelassenen Fachpartner zusammen. Kostenloser Erstkontakt.",
+   "ctas": [
+    {
+     "label": "Kontakt zum Fachpartner anfragen",
+     "href": "#anfrage"
+    },
+    {
+     "label": "So läuft es mit dem Fachpartner",
+     "href": "/erstinformation"
+    }
+   ],
+   "points": [
+    "Deine Fragen notieren und an einen zugelassenen Fachpartner weitergeben",
+    "Termin mit dem Fachpartner organisieren, Erstinformation vorab in Textform",
+    "Zugelassene Fachpartner für Objekt, Bewertung und Finanzierung finden"
+   ],
+   "forWhom": [
+    "Erstkäufer mit vielen offenen Fragen",
+    "Käufer einer vermieteten Immobilie",
+    "Eigentümer mit Fragen zu Verkauf oder Anschlussfinanzierung (Beratung durch den Fachpartner)"
+   ],
+   "faq": [
+    {
+     "q": "Vermittelt ihr auch Objekte oder Finanzierungen?",
+     "a": "Nicht selbst. Immobilien und Immobilienfinanzierungen vermitteln zugelassene Fachpartner mit eigener Erlaubnis. Wir bringen dich mit ihnen zusammen und bleiben für Organisatorisches erreichbar. Die Entscheidung bleibt immer bei dir."
+    },
+    {
+     "q": "Was kostet das erste Gespräch mit TarifWerk?",
+     "a": "Nichts. Wir klären, was du brauchst, und stellen den Kontakt zum Fachpartner her."
+    }
+   ],
+   "helpful": {
+    "items": [
+     "Exposé oder Eckdaten zum Objekt",
+     "Grober Zeitplan",
+     "Offene Fragen an den Fachpartner"
+    ],
+    "title": "Hilfreich, falls du es zur Hand hast",
+    "note": "Nichts davon ist Pflicht. Was fehlt, klären wir im Gespräch."
+   },
+   "related": [
+    {
+     "label": "Solar & Photovoltaik",
+     "href": "/leistungen/solar-photovoltaik"
+    },
+    {
+     "label": "Versicherungen",
+     "href": "/leistungen/versicherungen"
+    },
+    {
+     "label": "Edelmetalle",
+     "href": "/leistungen/edelmetalle"
+    },
+    {
+     "label": "Strom & Gas",
+     "href": "/leistungen/strom-gas"
+    }
+   ],
+   "situations": [
+    "Kaufen",
+    "Verkaufen",
+    "Finanzierung klären"
+   ],
+   "wizardNote": "Wir melden uns nur auf dem Weg, den du wählst. Beratung und Abschluss in diesem Bereich übernimmt ein zugelassener Fachpartner. Das Gespräch bleibt für dich kostenlos.",
+   "eyebrow": "Wohnen & Vermögen",
+   "h1": "Immobilie kaufen oder finanzieren: erst sortieren, dann Fachpartner.",
+   "lead": "Kontakt zu zugelassenen Fachpartnern für Objekt, Bewertung und Finanzierung herstellen.",
+   "image": {
+    "src": "/assets/leistungen/immobilien.webp",
+    "alt": "Modernes Einfamilienhaus mit Garten am Abend als Symbol für Immobilien"
+   },
+   "pointsEyebrow": "Darauf kommt es an",
+   "pointsTitle": "Was du zu Immobilien vorher klären solltest.",
+   "pointsIntro": "Danach weißt du, was wirklich relevant ist und welcher nächste Schritt für dich Sinn ergibt.",
+   "faqTitle": "Häufige Fragen zu Immobilien",
+   "ctaEyebrow": "Kostenloser Erstkontakt",
+   "ctaTitle": "Lass uns über dein Immobilienvorhaben sprechen.",
+   "ctaText": "Zwei Schritte, dann melden wir uns persönlich bei dir, meist am nächsten Werktag. Die Erstinformation des Fachpartners bekommst du vorab in Textform.",
+   "testimonial": {
+    "quote": "„Wir haben unsere SIM Karten für mich und meine Kinder über Herr Egenolf abgeschlossen und waren sehr zufrieden. Jetzt habe ich auch Solar und Wärmepumpe beraten …“",
+    "caption": "Lydia G. · Google-Rezension, wörtlich, Kürzung mit „…“. Wir prüfen nicht, ob die bewertende Person unsere Leistung genutzt hat."
+   },
+   "name": "Immobilien",
+   "short": "über zugelassene Fachpartner",
+   "category": "Werte & Immobilien",
+   "fachpartner": true
+  }
+ ]
+}
