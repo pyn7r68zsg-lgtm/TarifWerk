@@ -1,0 +1,284 @@
+---
+// KI & Digitalisierung (B2B, Sie-Form). Alle Texte wörtlich von www.tarifwerk.eu/ki-digitalisierung.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ShaderBg from '../components/ShaderBg.astro';
+import Faq from '../components/Faq.astro';
+import { SEITEN } from '../lib/data';
+import { SITE, url, wa } from '../lib/site';
+import { img } from '../lib/images';
+
+const page = SEITEN['/ki-digitalisierung'];
+const ld = (page.ld || []).map((x: string) => { try { return JSON.parse(x); } catch { return null; } }).filter((x: any) => x && x['@type'] === 'Service');
+const ANFRAGE = '/anfrage?thema=KI+%26+Digitalisierung&audience=b2b';
+
+const vonHand = ['Anfragen landen im Postfach und warten', 'Daten werden von Hand ins CRM übertragen', 'Rückrufe gehen im Alltag unter'];
+const mitKi = [
+  { h: 'Anfrage kommt rein', p: 'Per Formular, E-Mail, WhatsApp oder Telefon.' },
+  { h: 'KI ordnet ein', p: 'Erkennt das Anliegen, legt den Kontakt im CRM an und priorisiert.' },
+  { h: 'Nächster Schritt läuft', p: 'Terminvorschlag geht raus, Ihr Team bekommt eine Aufgabe.' },
+];
+const services = [
+  { h: 'KI-Agenten & Automatisierung', p: 'Digitale Mitarbeiter, die Aufgaben selbstständig erledigen und Abläufe von Anfang bis Ende automatisch durchziehen.', li: ['KI-Agenten in der Cloud oder auf eigenen Servern', 'Automatisierte Workflows über alle Systeme hinweg', 'CRM-Systeme, in denen KI von Grund auf mitarbeitet'], terms: ['AI Agents', 'Cloud & On-Premises', 'Automation Workflows', 'AI-native CRM'], icon: 'M12 8V4H8M4 12a8 8 0 0 1 8-8M8 14h.01M16 14h.01M5 10h14a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a1 1 0 0 1 1-1Z' },
+  { h: 'Private KI & Sprachmodelle', p: 'Eine eigene KI, die Ihr Firmenwissen kennt und Ihre Daten nicht an Dritte weitergibt.', li: ['Private KI-Systeme nur für Ihr Unternehmen', 'Sprachmodelle, die auf Ihre Dokumente zugreifen', 'Antworten mit Quelle statt Raten'], terms: ['Private AI', 'LLMs', 'RAG'], icon: 'M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5zM12 15v2' },
+  { h: 'Dokumenten-Intelligenz', p: 'Papier und PDFs werden zu nutzbaren Daten, und neue Dokumente entstehen auf Knopfdruck.', li: ['Texterkennung aus Scans, Fotos und PDFs', 'Automatisches Einlesen und Einsortieren großer Dokumentenmengen', 'Angebote, Verträge und Berichte automatisch erstellen'], terms: ['Document Intelligence', 'OCR', 'Document Ingestion', 'Document Generation'], icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 13h8M8 17h5' },
+  { h: 'IT, Infrastruktur & Integration', p: 'Von der Oberfläche bis zum Server: Wir bauen das komplette System und verbinden es mit Ihren vorhandenen Programmen.', li: ['Webseiten, Apps und Portale samt Technik dahinter', 'Betrieb in der Cloud oder auf eigener Hardware', 'Anbindung an CRM, Buchhaltung, E-Mail und mehr'], terms: ['Frontend', 'Backend', 'DevOps', 'Cloud Deployment', 'API-Integration', 'NVIDIA GPUs', 'Apple Silicon'], icon: 'M2 4h20v6H2zM2 14h20v6H2zM6 7h.01M6 17h.01' },
+];
+const spans = ['lg:col-span-4', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-4'];
+const praxis = [
+  { h: 'Eigenes Kundenportal mit CRM', p: 'Anfragen, Kunden, Aufgaben und Teamarbeit laufen bei uns in einem selbst entwickelten Portal statt in verstreuten Listen.', icon: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z' },
+  { h: 'Eigene KI auf der Webseite', p: 'TarifWerks KI beantwortet Fragen rund um die Uhr und übergibt Anliegen an einen Menschen, sobald es konkret wird. Sie nutzt einen externen KI-Dienst, siehe Datenschutzerklärung.', icon: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z' },
+  { h: 'Automatisierte Abläufe', p: 'Erinnerungen, Fristen, Weiterleitungen und Benachrichtigungen laufen im Hintergrund, ohne dass jemand daran denken muss.', icon: 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5' },
+];
+const schritte = [
+  { h: 'Anfrage über TarifWerk', p: 'Sie schildern kurz, was Sie vorhaben oder wo heute Zeit verloren geht. Wir melden uns persönlich.' },
+  { h: 'Erstgespräch mit dem Fachberater', p: 'Wir stimmen einen Termin mit Herrn Khalifa ab. Gemeinsam klären Sie Ziele, Abläufe und vorhandene Systeme.' },
+  { h: 'Konzept, Angebot, Umsetzung', p: 'Sie erhalten ein nachvollziehbares Konzept mit Aufwand und Kosten. Umgesetzt wird erst nach Ihrer Freigabe.' },
+];
+const faq = [
+  { q: 'Was kostet eine Lösung?', a: 'Das hängt vom Umfang ab. Eine Webseite ist ein anderes Projekt als eine eigene KI auf eigener Infrastruktur. Nach dem Erstgespräch erhalten Sie ein konkretes Angebot. Das Erstgespräch selbst ist kostenlos und unverbindlich.' },
+  { q: 'Was passiert mit unseren Daten?', a: 'Datenschutz wird von Anfang an mitgeplant. Unsere eigene Website-KI nutzt einen externen KI-Dienst. Für Ihr Projekt ist auch der Betrieb auf eigener Infrastruktur möglich, dann gehen Ihre Daten nicht an externe KI-Anbieter. Welche Variante passt, klären wir gemeinsam.' },
+  { q: 'Warum eine eigene KI statt eines fertigen Chat-Abos?', a: 'Fertige Tools sind ein guter Start. Eine eigene Lösung kennt Ihre Inhalte, folgt Ihren Regeln und bleibt unter Ihrer Kontrolle. Ob sich das für Sie lohnt, besprechen wir ehrlich im Erstgespräch.' },
+  { q: 'Für welche Unternehmen ist das gedacht?', a: 'Für kleine und mittlere Unternehmen, Selbstständige und Teams, die wiederkehrende Arbeit reduzieren oder digital sichtbarer werden möchten. Technisches Vorwissen brauchen Sie nicht.' },
+];
+const terms = services.flatMap((s) => s.terms);
+const waText = 'Hallo TarifWerk, ich interessiere mich für KI & Digitalisierung für unser Unternehmen.';
+---
+<Base title={page.title} description={page.description} ld={ld}>
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] lg:pt-[calc(var(--header-h)+6rem)]">
+    <ShaderBg intensity={0.9} />
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal="fade">Für Unternehmen · KI & Digitalisierung</p>
+      <h1 class="t-display mt-5 max-w-[14ch]" data-split="hero">Wir automatisieren. <span class="text-gradient">Sie wachsen.</span></h1>
+      <div class="mt-9 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <p class="t-lead max-w-3xl" data-reveal>Chatbots, Telefon-KI, KI-Agenten, eigene Sprachmodelle, Webseiten und Workflows: Wir bauen Lösungen, die wiederkehrende Arbeit in Ihrem Unternehmen übernehmen. Persönlich begleitet, angefragt über TarifWerk.</p>
+        <div class="flex flex-wrap gap-3 lg:justify-end" data-reveal>
+          <a href={url(ANFRAGE)} class="btn btn-primary !min-h-[58px] !px-7" data-magnetic>Erstgespräch anfragen <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#was-ki-uebernimmt" class="btn btn-ghost !min-h-[58px]">Beispiele ansehen <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="relative mt-16 overflow-hidden border-y border-white/5 bg-ink/40 py-5 mask-x lg:mt-24" aria-hidden="true">
+      <div class="marquee gap-3 [--marquee-speed:55s]">
+        {[...terms, ...terms].map((t) => <span class="whitespace-nowrap rounded-full border border-white/10 bg-white/[.03] px-4 py-2 font-mono text-sm text-silver">{t}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMO: VON HAND VS. MIT KI ============ -->
+  <section id="was-ki-uebernimmt" class="relative py-20 lg:py-32" aria-labelledby="demo-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Probieren Sie es aus</p>
+          <h2 id="demo-title" class="t-h2 mt-5" data-split>Was würde KI bei Ihnen übernehmen?</h2>
+        </div>
+        <div class="lg:justify-self-end" data-reveal>
+          <div class="glass inline-flex rounded-full p-1.5" role="group" aria-label="Ansicht umschalten">
+            <button type="button" class="seg" data-mode="hand" aria-pressed="true" aria-controls="ki-demo">Heute, von Hand</button>
+            <button type="button" class="seg" data-mode="ki" aria-pressed="false" aria-controls="ki-demo">Mit KI, automatisch</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ki-demo" class="demo mt-12 grid gap-4 lg:grid-cols-[1fr_1.35fr]" data-ki-demo data-state="hand">
+        <div class="panel panel-hand card p-7 lg:p-10" data-reveal>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-steel">Heute, von Hand</p>
+          <ul class="mt-8 space-y-3" role="list">
+            {vonHand.map((t) => (
+              <li class="flex items-center gap-4 rounded-2xl border border-dashed border-white/10 p-4 text-silver">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#ff8b8b]/10 text-[#ff8b8b]" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="panel panel-ki card p-7 lg:p-10" data-reveal>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-electric-soft">Mit KI, automatisch</p>
+          <ol class="flow relative mt-8 space-y-4" role="list">
+            <span class="flow-line absolute bottom-6 left-[21px] top-6 w-px bg-gradient-to-b from-electric/60 via-electric/30 to-electric/60" aria-hidden="true"></span>
+            {mitKi.map((s, i) => (
+              <li class="flow-step relative flex gap-5" style={`--d:${i * 0.25}s`}>
+                <span class="relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full bg-electric text-sm font-extrabold text-white shadow-[0_0_30px_-4px_rgb(79_141_255/.9)]">{i + 1}</span>
+                <div class="pt-1.5">
+                  <p class="text-lg font-extrabold text-white">{s.h}</p>
+                  <p class="mt-1 text-silver">{s.p}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xl font-extrabold tracking-[-0.02em] text-white">Keine Anfrage bleibt mehr liegen.</p>
+            <a href={url(ANFRAGE)} class="btn btn-primary shrink-0">Umsetzung anfragen <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEISTUNGEN (BENTO) ============ -->
+  <section class="relative overflow-hidden border-t border-white/5 bg-ink-900/50 py-20 lg:py-32" aria-labelledby="kette-title">
+    <div class="glow-blob -left-40 top-1/3 h-[460px] w-[560px] bg-electric-deep/30" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Das steckt dahinter</p>
+          <h2 id="kette-title" class="t-h2 mt-5" data-split>Von KI bis IT. <span class="text-silver">Von der Idee bis zum Server.</span></h2>
+        </div>
+        <p class="t-lead" data-reveal>Unser Fachberater deckt die komplette Kette ab: KI, Automatisierung, Dokumente und die IT, auf der alles läuft. Sie bekommen eine Lösung aus einer Hand, ohne mehrere Dienstleister zu koordinieren.</p>
+      </div>
+      <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6" role="list">
+        {services.map((s, i) => {
+          const wide = i === 0 || i === 3;
+          return (
+            <li class:list={['card group relative flex flex-col p-7 lg:p-9', spans[i], wide && 'bg-[linear-gradient(150deg,rgb(79_141_255/.14),rgb(10_18_36/.7)_60%)]']} data-reveal="scale">
+              <span class="pointer-events-none absolute right-6 top-4 select-none text-[5.5rem] font-extrabold leading-none tracking-[-0.06em] text-outline" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-electric/15 text-electric-soft transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={s.icon} /></svg>
+              </span>
+              <div class:list={['mt-6 grid gap-6', wide && 'lg:grid-cols-2 lg:gap-10']}>
+                <div>
+                  <h3 class="text-[clamp(1.4rem,2vw,1.9rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">{s.h}</h3>
+                  <p class="mt-3 leading-relaxed text-silver">{s.p}</p>
+                </div>
+                <ul class="space-y-2.5" role="list">
+                  {s.li.map((t) => <li class="flex gap-3 text-white/90"><svg class="mt-1 shrink-0 text-electric-soft" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10" /></svg>{t}</li>)}
+                </ul>
+              </div>
+              <p class="mt-auto pt-8 text-xs leading-relaxed text-steel"><span class="sr-only">Fachbegriffe: </span>{s.terms.map((t) => <span class="mb-1.5 mr-1.5 inline-block rounded-full border border-white/10 px-2.5 py-1 font-mono text-[.72rem] text-silver">{t}</span>)}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EIGENE PRAXIS ============ -->
+  <section class="relative border-t border-white/5 py-20 lg:py-32" aria-labelledby="praxis-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Aus eigener Praxis</p>
+          <h2 id="praxis-title" class="t-h2 mt-5" data-split>Was wir für uns gebaut haben, bauen wir auch für Sie.</h2>
+        </div>
+        <p class="t-lead" data-reveal>TarifWerk arbeitet selbst täglich mit diesen Systemen. Sie bekommen also keine Theorie, sondern Systeme, die wir selbst jeden Tag nutzen.</p>
+      </div>
+      <ul class="mt-14 grid gap-4 md:grid-cols-3" role="list">
+        {praxis.map((p) => (
+          <li class="card group flex flex-col p-8" data-reveal>
+            <span class="relative grid h-14 w-14 place-items-center rounded-2xl border border-electric/30 bg-electric/10 text-electric-soft">
+              <span class="absolute inset-0 rounded-2xl bg-electric/20 opacity-0 blur-xl transition-opacity duration-700 group-hover:opacity-100" aria-hidden="true"></span>
+              <svg class="relative" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
+            </span>
+            <h3 class="mt-7 text-2xl font-extrabold tracking-[-0.03em] text-white">{p.h}</h3>
+            <p class="mt-3 leading-relaxed text-silver">{p.p.endsWith('Datenschutzerklärung.') ? <>{p.p.replace(/Datenschutzerklärung\.$/, '')}<a href={url('/datenschutz')} class="text-electric-soft underline underline-offset-2 hover:text-white">Datenschutzerklärung</a>.</> : p.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FACHBERATER ============ -->
+  <section class="relative overflow-hidden border-t border-white/5 bg-ink-900/50 py-20 lg:py-32" aria-labelledby="berater-title">
+    <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[0.9fr_1.2fr] lg:items-center">
+      <figure class="relative mx-auto w-full max-w-[520px]" data-reveal="scale">
+        <div class="ring pointer-events-none absolute -inset-4 rounded-[44px] opacity-80 blur-xl" aria-hidden="true"></div>
+        <div class="card relative overflow-hidden !rounded-[36px]" data-tilt>
+          <Image src={img('/assets/berater/cherif-khalifa.webp')} alt="Cherif Khalifa, Fachberater für KI & Digitalisierung bei TarifWerk" widths={[480, 720]} sizes="(min-width: 1024px) 36vw, 100vw" class="aspect-square w-full object-cover" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/60 to-transparent p-6 pt-16">
+            <p class="text-sm font-bold text-white">Cherif Khalifa</p>
+            <p class="text-sm text-silver">Fachberater für KI & Digitalisierung</p>
+          </div>
+        </div>
+      </figure>
+      <div>
+        <p class="t-eyebrow" data-reveal>Ihr Fachberater</p>
+        <h2 id="berater-title" class="t-h1 mt-5" data-split>Cherif Khalifa</h2>
+        <p class="mt-4 text-lg font-bold text-electric-soft" data-reveal>Fachberater für KI & Digitalisierung</p>
+        <p class="t-lead mt-6" data-reveal>Herr Khalifa verantwortet bei TarifWerk alle Projekte rund um KI, Automatisierung und IT. Von KI-Agenten und privaten Sprachmodellen über Dokumenten-Intelligenz bis zur Infrastruktur in der Cloud oder auf eigener Hardware. Er hört zuerst zu, übersetzt Technik in verständliche Schritte und begleitet die Umsetzung bis zum laufenden System.</p>
+        <p class="mt-6 rounded-2xl border border-white/10 bg-white/[.03] p-5 leading-relaxed text-silver" data-reveal>Erreichbar ausschließlich über TarifWerk. Ihre Anfrage kommt bei uns an, wir stimmen den Termin mit Herrn Khalifa ab und bleiben Ihr fester Ansprechpartner.</p>
+        <div class="mt-8" data-reveal><a href={url(ANFRAGE)} class="btn btn-primary !min-h-[58px] !px-7" data-magnetic>Termin über TarifWerk anfragen <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABLAUF ============ -->
+  <section class="relative border-t border-white/5 py-20 lg:py-32" aria-labelledby="ablauf-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Ablauf</p>
+      <h2 id="ablauf-title" class="t-h2 mt-5" data-split>In drei Schritten zur Lösung.</h2>
+      <div class="relative mt-14">
+        <div class="absolute left-0 right-0 top-[27px] hidden h-px bg-white/10 lg:block" aria-hidden="true"><div class="h-full bg-gradient-to-r from-electric-deep via-electric to-electric-soft shadow-[0_0_16px_rgb(79_141_255/.8)]" data-bar="100"></div></div>
+        <ol class="relative grid gap-4 lg:grid-cols-3 lg:gap-8" role="list">
+          {schritte.map((s, i) => (
+            <li class="relative" data-reveal>
+              <span class="relative grid h-14 w-14 place-items-center rounded-full border border-electric/40 bg-ink text-lg font-extrabold text-white shadow-[0_0_30px_-6px_rgb(79_141_255/.9)]">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-6 text-2xl font-extrabold tracking-[-0.03em] text-white">{s.h}</h3>
+              <p class="mt-3 max-w-md leading-relaxed text-silver">{s.p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="mt-12 max-w-3xl border-l-2 border-champagne/60 pl-5 text-silver" data-reveal>Keine pauschalen Versprechen: Aufwand, Kosten und Nutzen hängen von Ihren Abläufen ab und werden vor jeder Umsetzung transparent mit Ihnen besprochen.</p>
+    </div>
+  </section>
+
+  <div class="border-t border-white/5 bg-ink-900/50">
+    <Faq items={faq} eyebrow="Häufige Fragen" title="Gut zu wissen." id="ki-faq" />
+  </div>
+
+  <!-- ============ ABSCHLUSS-CTA ============ -->
+  <section class="relative overflow-hidden border-t border-white/5 py-24 lg:py-36" aria-labelledby="ki-cta">
+    <ShaderBg intensity={0.6} />
+    <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 text-center sm:px-8">
+      <p class="t-eyebrow" data-reveal>Kostenloses Erstgespräch</p>
+      <h2 id="ki-cta" class="t-display mx-auto mt-6 max-w-[16ch] !text-[clamp(2.4rem,6vw,6rem)]" data-split>Was soll in Ihrem Unternehmen <span class="text-gradient">einfacher werden?</span></h2>
+      <p class="t-lead mx-auto mt-7 max-w-2xl" data-reveal>Schildern Sie uns kurz Ihre Ausgangslage. Wir melden uns persönlich und vereinbaren ein unverbindliches Gespräch mit unserem Fachberater.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3" data-reveal>
+        <a href={url(ANFRAGE)} class="btn btn-primary !min-h-[62px] !px-8 text-lg" data-magnetic>Projekt besprechen <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={wa(waText)} class="btn btn-wa !min-h-[62px]" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+        <a href={SITE.phoneHref} class="btn btn-ghost !min-h-[62px]">Anrufen</a>
+      </div>
+      <p class="mt-10 text-silver" data-reveal>Privat unterwegs? <a href={url('/leistungen')} class="font-bold text-electric-soft underline underline-offset-4 hover:text-white">Zu den Leistungen für Privatkunden</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .seg { min-height: 44px; padding: .5rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: .92rem; color: var(--color-silver); transition: background-color .4s, color .4s, box-shadow .4s; }
+  .seg:hover { color: #fff; }
+  .seg[aria-pressed="true"] { background: var(--color-electric); color: #fff; box-shadow: 0 8px 30px -8px rgb(79 141 255 / .9); }
+
+  .panel { transition: opacity .8s var(--ease-out-expo), filter .8s var(--ease-out-expo), transform .8s var(--ease-out-expo), border-color .8s, box-shadow .8s; }
+  :global(html.js) .demo[data-state="hand"] .panel-ki,
+  :global(html.js) .demo[data-state="ki"] .panel-hand { opacity: .42; filter: saturate(.25); transform: scale(.985); }
+  .demo[data-state="hand"] .panel-hand { border-color: rgb(255 139 139 / .25); }
+  .demo[data-state="ki"] .panel-ki { border-color: rgb(79 141 255 / .45); box-shadow: 0 40px 100px -40px rgb(79 141 255 / .7); }
+  .demo[data-state="ki"] .flow-step { animation: step-in .9s var(--ease-out-expo) both; animation-delay: var(--d); }
+  .demo[data-state="ki"] .flow-line { background-size: 100% 300%; animation: flow 2.2s linear infinite; background-image: linear-gradient(to bottom, transparent, var(--color-electric-soft), transparent); }
+  @keyframes step-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+  @keyframes flow { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+
+  .ring { background: conic-gradient(from 120deg, rgb(79 141 255 / .6), rgb(139 184 255 / .2), rgb(33 94 230 / .6), rgb(79 141 255 / .6)); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ki-demo]').forEach((root) => {
+    const btns = [...document.querySelectorAll<HTMLButtonElement>(`[aria-controls="${root.id}"]`)];
+    let touched = false;
+    const set = (m: string) => { root.dataset.state = m; btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); };
+    btns.forEach((b) => b.addEventListener('click', () => { touched = true; set(b.dataset.mode!); }));
+    // Einmal automatisch umschalten, sobald die Demo im Bild ist: erst Handarbeit, dann der automatische Ablauf.
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setTimeout(() => { if (!touched) set('ki'); }, 1400);
+    }, { threshold: 0.45 });
+    io.observe(root);
+  });
+</script>

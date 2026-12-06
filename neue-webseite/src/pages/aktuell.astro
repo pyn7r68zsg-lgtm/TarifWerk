@@ -1,0 +1,222 @@
+---
+// Markt aktuell. Zahlen, Texte und Quellen werden beim Bauen aus den übernommenen Inhalten von
+// www.tarifwerk.eu/aktuell gelesen (src/data/seiten.json), nichts davon ist hier erfunden.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import { SEITEN } from '../lib/data';
+import { SITE, url } from '../lib/site';
+
+const page = SEITEN['/aktuell'];
+const B = page.blocks.map((b) => ({ ...b, x: (b.x || '').trim() }));
+const NEW_TAB = / \(öffnet in neuem Tab\)/g;
+const i0 = B.findIndex((b) => b.t === 'h2' && b.x === 'Preise im Überblick');
+const i1 = B.findIndex((b) => b.t === 'h2' && b.x === 'Meldungen aus offiziellen Quellen');
+if (i0 < 0 || i1 < 0) throw new Error('aktuell: Abschnitte nicht gefunden');
+const preiseIntro = B[i0 + 1].x;
+
+const num = (s: string) => parseFloat(s.replace('−', '-').replace('±', '').replace(/[^\d,+-]/g, '').replace(',', '.'));
+type Karte = { label: string; value?: string; trend?: string; v?: number; h: string; p: string; link?: { x: string; href: string }; quelle?: string; stand?: string; prev?: { label: string; value: string; v: number } };
+const karten: Karte[] = [];
+for (let j = i0 + 2; j < i1; j++) {
+  if (B[j].t !== 'h3') continue;
+  let k = j - 1;
+  const m = B[k].x.match(/^(.*) \((gesunken|gestiegen|kaum verändert)\)$/);
+  const c: Karte = { label: '', h: B[j].x, p: B[j + 1].x };
+  if (m) { c.value = m[1]; c.trend = m[2]; c.v = num(m[1]); k--; }
+  c.label = B[k].x;
+  if (B[j + 2]?.t === 'a') c.link = { x: B[j + 2].x, href: B[j + 2].href! };
+  const q = B[j + 3];
+  if (q?.t === 'p' && q.x.startsWith('Quelle:')) {
+    const [quelle, stand] = q.x.replace(NEW_TAB, '').replace(/^Quelle:\s*/, '').split(' · Stand ');
+    c.quelle = quelle; c.stand = stand;
+  }
+  const vw = c.p.match(/Vorwoche ([\d,]+ ct\/kWh)/);
+  const vj = c.p.match(/^Vor einem Jahr ([\d,]+ %)/);
+  if (vw) c.prev = { label: 'Vorwoche', value: vw[1], v: num(vw[1]) };
+  if (vj) c.prev = { label: 'Vor einem Jahr', value: vj[1], v: num(vj[1]) };
+  karten.push(c);
+}
+const werte = karten.filter((c) => c.value);
+const tipp = karten.find((c) => !c.value);
+if (werte.length < 5 || !tipp) throw new Error('aktuell: Marktwerte nicht erkannt');
+
+// Diagramm: alle Verbraucherpreise mit gleicher Quelle und Einheit (Veränderung zum Vorjahresmonat).
+const hicp = werte.filter((c) => c.quelle?.startsWith('Eurostat') && c.value?.endsWith('%'));
+const hicpQuelle = hicp[0];
+const MIN = Math.min(-10, Math.floor(Math.min(...hicp.map((c) => c.v!)) / 10) * 10);
+const MAX = Math.max(10, Math.ceil(Math.max(...hicp.map((c) => c.v!)) / 10) * 10);
+const span = MAX - MIN;
+const zero = (-MIN / span) * 100;
+const ticks = Array.from({ length: span / 10 + 1 }, (_, i) => MIN + i * 10);
+
+// Startseiten der genannten Quellen (die Originalmeldungen selbst sind hier nicht verlinkt).
+const QUELLEN: [RegExp, string][] = [
+  [/^Eurostat/, 'https://ec.europa.eu/eurostat'],
+  [/SMARD/, 'https://www.smard.de/'],
+  [/^EZB/, 'https://www.ecb.europa.eu/'],
+  [/^Verbraucherzentrale Bundesverband/, 'https://www.vzbv.de/'],
+  [/^Bundesnetzagentur/, 'https://www.bundesnetzagentur.de/'],
+];
+const quelleUrl = (q = '') => QUELLEN.find(([re]) => re.test(q))?.[1];
+
+const meldungenIntro = B[i1 + 1].x.replace(' Ein Klick führt zur Originalmeldung.', '');
+const RE = /^(Versicherungen|Heizung & Solar|Strom & Gas|Internet & Mobilfunk) (.+) (Verbraucherzentrale Bundesverband|Bundesnetzagentur) · (\d{2})\. (\S+ \d{4}) Was das für dich heißen kann: (.+)$/;
+const meldungen = B.slice(i1 + 2).filter((b) => b.t === 'li').map((b) => {
+  const m = b.x.replace(NEW_TAB, '').match(RE);
+  if (!m) throw new Error('aktuell: Meldung nicht erkannt: ' + b.x.slice(0, 60));
+  return { kat: m[1], h: m[2], quelle: m[3], tag: m[4], monat: m[5], einordnung: m[6] };
+});
+
+const tone = (t?: string) => (t === 'gesunken' ? 'down' : t === 'gestiegen' ? 'up' : 'flat');
+const hrefOf = (h = '') => (h.startsWith('/') ? url(h) : h);
+---
+<Base title={page.title} description={page.description}>
+  <PageHero eyebrow="Markt aktuell" title="Was sich bei Strom, Gas und Telefon gerade bewegt." lead="Echte Zahlen aus offiziellen Quellen, aktualisiert, sobald neue Werte erscheinen. Und was das für laufende Verträge bedeutet." shader>
+    <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+      <a href="#preise" class="btn btn-primary !min-h-[58px] !px-7" data-magnetic>Preise im Überblick <span class="arrow" aria-hidden="true">↓</span></a>
+      <a href={url('/anfrage')} class="btn btn-ghost !min-h-[58px]">Verträge kostenfrei prüfen lassen <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <!-- Laufband mit allen Werten -->
+  <div class="relative overflow-hidden border-y border-white/5 bg-ink-900/70 py-4 mask-x" aria-hidden="true">
+    <div class="marquee gap-10 [--marquee-speed:60s]">
+      {[...werte, ...werte].map((c) => (
+        <span class="flex items-center gap-3 whitespace-nowrap text-sm">
+          <span class="font-semibold text-silver">{c.label}</span>
+          <span class:list={['font-extrabold', tone(c.trend) === 'down' ? 'text-electric-soft' : tone(c.trend) === 'up' ? 'text-champagne' : 'text-white']}>{tone(c.trend) === 'down' ? '▼' : tone(c.trend) === 'up' ? '▲' : '●'} {c.value}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- ============ PREISE ============ -->
+  <section id="preise" class="relative py-20 lg:py-32" aria-labelledby="preise-title">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Markt aktuell</p>
+          <h2 id="preise-title" class="t-h2 mt-5" data-split>Preise im Überblick</h2>
+        </div>
+        <p class="t-lead" data-reveal>{preiseIntro}</p>
+      </div>
+
+      <!-- Diagramm -->
+      <figure class="card mt-14 p-6 sm:p-8 lg:p-10" data-reveal>
+        <figcaption class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <span class="text-lg font-extrabold text-white">Verbraucherpreise im Vergleich zum Vorjahresmonat</span>
+          {hicpQuelle && <span class="text-sm text-steel">Quelle: {hicpQuelle.quelle} · Stand {hicpQuelle.stand}</span>}
+        </figcaption>
+        <div class="mt-8 space-y-4">
+          {hicp.map((c, i) => (
+            <div class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_4.5rem] items-center gap-3 sm:grid-cols-[13rem_minmax(0,1fr)_5rem] sm:gap-5">
+              <span class="truncate text-sm font-semibold text-silver" title={c.label}>{c.label}</span>
+              <div class="relative h-7">
+                {ticks.map((t) => <span class:list={['absolute inset-y-0 w-px', t === 0 ? 'bg-white/35' : 'bg-white/[.06]']} style={`left:${((t - MIN) / span) * 100}%`} aria-hidden="true"></span>)}
+                {c.v! < 0 ? (
+                  <span class="absolute inset-y-1 rounded-l-full bg-gradient-to-l from-electric to-electric-soft shadow-[0_0_18px_rgb(79_141_255/.6)]" style={`right:${100 - zero}%`} data-bar={(Math.abs(c.v!) / span * 100).toFixed(2)} data-delay={i * 0.06} aria-hidden="true"></span>
+                ) : c.v! > 0 ? (
+                  <span class="absolute inset-y-1 rounded-r-full bg-gradient-to-r from-champagne/70 to-champagne shadow-[0_0_18px_rgb(217_184_119/.45)]" style={`left:${zero}%`} data-bar={(c.v! / span * 100).toFixed(2)} data-delay={i * 0.06} aria-hidden="true"></span>
+                ) : (
+                  <span class="absolute inset-y-0 w-1 -translate-x-1/2 rounded-full bg-white" style={`left:${zero}%`} aria-hidden="true"></span>
+                )}
+              </div>
+              <span class:list={['text-right text-sm font-extrabold tabular-nums', tone(c.trend) === 'down' ? 'text-electric-soft' : tone(c.trend) === 'up' ? 'text-champagne' : 'text-white']}>{c.value}</span>
+            </div>
+          ))}
+          <div class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_4.5rem] gap-3 sm:grid-cols-[13rem_minmax(0,1fr)_5rem] sm:gap-5" aria-hidden="true">
+            <span></span>
+            <div class="relative h-5 text-[.7rem] text-steel">
+              {ticks.map((t) => <span class="absolute -translate-x-1/2 tabular-nums" style={`left:${((t - MIN) / span) * 100}%`}>{t > 0 ? '+' : ''}{t} %</span>)}
+            </div>
+            <span></span>
+          </div>
+        </div>
+      </figure>
+
+      <!-- Karten -->
+      <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3" role="list">
+        {werte.map((c) => {
+          const t = tone(c.trend);
+          const max = c.prev ? Math.max(c.v!, c.prev.v) : 0;
+          return (
+            <li class="card group flex flex-col p-7" data-reveal>
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-xs font-bold uppercase tracking-[.16em] text-steel">{c.label}</p>
+                <span class:list={['inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold', t === 'down' ? 'bg-electric/15 text-electric-soft' : t === 'up' ? 'bg-champagne/15 text-champagne' : 'bg-white/10 text-silver']}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={t === 'down' ? 'M12 5v14M19 12l-7 7-7-7' : t === 'up' ? 'M12 19V5M5 12l7-7 7 7' : 'M5 12h14'} /></svg>
+                  {c.trend}
+                </span>
+              </div>
+              <p class:list={['mt-5 text-[clamp(2.6rem,4vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums', t === 'down' ? 'text-electric-soft' : t === 'up' ? 'text-champagne' : 'text-white']}>{c.value}</p>
+              {c.prev && (
+                <div class="mt-5 space-y-2" aria-hidden="true">
+                  <div class="flex items-center gap-3 text-xs"><span class="w-24 shrink-0 text-silver">Aktuell</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-white/5"><span class="block h-full rounded-full bg-champagne" data-bar={(c.v! / max * 100).toFixed(1)}></span></span><span class="w-20 shrink-0 text-right tabular-nums text-white">{c.value}</span></div>
+                  <div class="flex items-center gap-3 text-xs"><span class="w-24 shrink-0 text-silver">{c.prev.label}</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-white/5"><span class="block h-full rounded-full bg-steel" data-bar={(c.prev.v / max * 100).toFixed(1)} data-delay="0.15"></span></span><span class="w-20 shrink-0 text-right tabular-nums text-silver">{c.prev.value}</span></div>
+                </div>
+              )}
+              <h3 class="mt-6 text-xl font-extrabold leading-snug tracking-[-0.02em] text-white">{c.h}</h3>
+              <p class="mt-3 leading-relaxed text-silver">{c.p}</p>
+              {c.link && <a href={hrefOf(c.link.href)} class="mt-5 inline-flex font-bold text-electric-soft transition-colors hover:text-white">{c.link.x} →</a>}
+              {c.quelle && (
+                <div class="mt-auto pt-6">
+                  <p class="border-t border-white/5 pt-5 text-xs leading-relaxed text-steel">
+                    Quelle: {quelleUrl(c.quelle) ? <a href={quelleUrl(c.quelle)} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-white">{c.quelle}<span class="sr-only"> (öffnet in neuem Tab)</span></a> : c.quelle} · Stand {c.stand}
+                  </p>
+                </div>
+              )}
+            </li>
+          );
+        })}
+        <li class="card relative overflow-hidden !border-champagne/30 bg-[linear-gradient(130deg,rgb(217_184_119/.14),rgb(10_18_36/.8)_60%)] p-8 md:col-span-2 lg:col-span-3 lg:p-12" data-reveal="scale">
+          <div class="grid gap-6 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-12">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-champagne">{tipp.label}</p>
+            <div>
+              <h3 class="text-[clamp(1.6rem,2.8vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">{tipp.h}</h3>
+              <p class="mt-3 max-w-3xl text-lg leading-relaxed text-silver">{tipp.p}</p>
+            </div>
+            {tipp.link && <a href={hrefOf(tipp.link.href)} class="btn btn-primary !min-h-[58px] !px-7" data-magnetic>{tipp.link.x} <span class="arrow" aria-hidden="true">→</span></a>}
+          </div>
+        </li>
+      </ul>
+
+      <p class="mt-8 text-sm text-steel" data-reveal>Momentaufnahme: Zahlen und Texte übernommen von <a href={`${SITE.live}/aktuell`} class="underline underline-offset-2 hover:text-white">www.tarifwerk.eu/aktuell</a>. Die jeweils aktuellen Werte stehen dort.</p>
+    </div>
+  </section>
+
+  <!-- ============ MELDUNGEN ============ -->
+  <section class="relative overflow-hidden border-t border-white/5 bg-ink-900/50 py-20 lg:py-32" aria-labelledby="meldungen-title">
+    <div class="glow-blob -right-40 top-10 h-[420px] w-[520px] bg-electric-deep/30" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="t-eyebrow" data-reveal>Bundesnetzagentur · Verbraucherzentrale</p>
+          <h2 id="meldungen-title" class="t-h2 mt-5" data-split>Meldungen aus offiziellen Quellen</h2>
+        </div>
+        <p class="t-lead" data-reveal>{meldungenIntro}</p>
+      </div>
+
+      <ol class="mt-14 divide-y divide-white/10 border-y border-white/10" role="list">
+        {meldungen.map((m) => (
+          <li class="group grid gap-4 py-8 transition-colors duration-500 md:grid-cols-[9rem_1fr] md:gap-10" data-reveal>
+            <p class="flex items-baseline gap-2 md:block">
+              <span class="text-4xl font-extrabold leading-none tracking-[-0.05em] text-white md:text-5xl">{m.tag}.</span>
+              <span class="block text-sm font-semibold text-silver md:mt-2">{m.monat}</span>
+            </p>
+            <div class="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+              <div>
+                <span class="inline-block rounded-full border border-electric/30 bg-electric/10 px-3 py-1 text-xs font-bold text-electric-soft">{m.kat}</span>
+                <h3 class="mt-3 text-xl font-extrabold leading-snug tracking-[-0.02em] text-white transition-colors group-hover:text-electric-soft sm:text-2xl">{m.h}</h3>
+                <p class="mt-2 text-sm text-steel">Quelle: {quelleUrl(m.quelle) ? <a href={quelleUrl(m.quelle)} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-white">{m.quelle}<span class="sr-only"> (öffnet in neuem Tab)</span></a> : m.quelle}</p>
+              </div>
+              <p class="self-start rounded-2xl border border-white/10 bg-white/[.03] p-5 text-sm leading-relaxed text-silver"><span class="font-bold text-white">Was das für dich heißen kann:</span> {m.einordnung}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ContactChannels waText="Hallo TarifWerk, ich habe die Marktzahlen gesehen und möchte meinen Vertrag prüfen lassen." />
+</Base>
