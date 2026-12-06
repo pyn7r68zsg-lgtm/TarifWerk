@@ -1,0 +1,39 @@
+{
+  "name": "TarifWerk – Verträge prüfen lassen",
+  "short_name": "TarifWerk",
+  "description": "Persönliche Vertragsberatung: Internet, Strom, Gas, Solar, Wärmepumpe und mehr.",
+  "lang": "de",
+  "start_url": "/TarifWerk/",
+  "scope": "/TarifWerk/",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#060b16",
+  "icons": [
+    {
+      "src": "/TarifWerk/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/TarifWerk/tarifwerk-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/TarifWerk/tarifwerk-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vertrag prüfen lassen",
+      "url": "/TarifWerk/anfrage/"
+    },
+    {
+      "name": "Lockangebot-Rechner",
+      "url": "/TarifWerk/rechner/"
+    }
+  ]
+}
