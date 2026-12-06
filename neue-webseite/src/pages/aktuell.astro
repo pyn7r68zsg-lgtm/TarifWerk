@@ -110,9 +110,9 @@ const hrefOf = (h = '') => (h.startsWith('/') ? url(h) : h);
         </figcaption>
         <div class="mt-8 space-y-4">
           {hicp.map((c, i) => (
-            <div class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_4.5rem] items-center gap-3 sm:grid-cols-[13rem_minmax(0,1fr)_5rem] sm:gap-5">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 sm:grid-cols-[13rem_minmax(0,1fr)_5rem] sm:gap-5">
               <span class="truncate text-sm font-semibold text-silver" title={c.label}>{c.label}</span>
-              <div class="relative h-7">
+              <div class="relative h-7 max-sm:col-span-2 max-sm:row-start-2">
                 {ticks.map((t) => <span class:list={['absolute inset-y-0 w-px', t === 0 ? 'bg-white/35' : 'bg-white/[.06]']} style={`left:${((t - MIN) / span) * 100}%`} aria-hidden="true"></span>)}
                 {c.v! < 0 ? (
                   <span class="absolute inset-y-1 rounded-l-full bg-gradient-to-l from-electric to-electric-soft shadow-[0_0_18px_rgb(79_141_255/.6)]" style={`right:${100 - zero}%`} data-bar={(Math.abs(c.v!) / span * 100).toFixed(2)} data-delay={i * 0.06} aria-hidden="true"></span>
@@ -125,12 +125,12 @@ const hrefOf = (h = '') => (h.startsWith('/') ? url(h) : h);
               <span class:list={['text-right text-sm font-extrabold tabular-nums', tone(c.trend) === 'down' ? 'text-electric-soft' : tone(c.trend) === 'up' ? 'text-champagne' : 'text-white']}>{c.value}</span>
             </div>
           ))}
-          <div class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_4.5rem] gap-3 sm:grid-cols-[13rem_minmax(0,1fr)_5rem] sm:gap-5" aria-hidden="true">
-            <span></span>
+          <div class="grid gap-3 sm:grid-cols-[13rem_minmax(0,1fr)_5rem] sm:gap-5" aria-hidden="true">
+            <span class="max-sm:hidden"></span>
             <div class="relative h-5 text-[.7rem] text-steel">
-              {ticks.map((t) => <span class="absolute -translate-x-1/2 tabular-nums" style={`left:${((t - MIN) / span) * 100}%`}>{t > 0 ? '+' : ''}{t} %</span>)}
+              {ticks.map((t) => <span class="absolute -translate-x-1/2 whitespace-nowrap tabular-nums" style={`left:${((t - MIN) / span) * 100}%`}>{t > 0 ? '+' : ''}{t} %</span>)}
             </div>
-            <span></span>
+            <span class="max-sm:hidden"></span>
           </div>
         </div>
       </figure>
@@ -169,14 +169,14 @@ const hrefOf = (h = '') => (h.startsWith('/') ? url(h) : h);
             </li>
           );
         })}
-        <li class="card relative overflow-hidden !border-champagne/30 bg-[linear-gradient(130deg,rgb(217_184_119/.14),rgb(10_18_36/.8)_60%)] p-8 md:col-span-2 lg:col-span-3 lg:p-12" data-reveal="scale">
+        <li class="card relative overflow-hidden !border-champagne/30 bg-[linear-gradient(130deg,rgb(217_184_119/.14),rgb(10_18_36/.8)_60%)] p-6 sm:p-8 md:col-span-2 lg:col-span-3 lg:p-12" data-reveal="scale">
           <div class="grid gap-6 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-12">
             <p class="text-xs font-bold uppercase tracking-[.18em] text-champagne">{tipp.label}</p>
             <div>
               <h3 class="text-[clamp(1.6rem,2.8vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">{tipp.h}</h3>
               <p class="mt-3 max-w-3xl text-lg leading-relaxed text-silver">{tipp.p}</p>
             </div>
-            {tipp.link && <a href={hrefOf(tipp.link.href)} class="btn btn-primary !min-h-[58px] !px-7" data-magnetic>{tipp.link.x} <span class="arrow" aria-hidden="true">→</span></a>}
+            {tipp.link && <a href={hrefOf(tipp.link.href)} class="btn btn-primary !min-h-[58px] !px-7 max-sm:w-full max-sm:!whitespace-normal max-sm:!px-5 max-sm:text-center max-sm:leading-snug" data-magnetic>{tipp.link.x} <span class="arrow" aria-hidden="true">→</span></a>}
           </div>
         </li>
       </ul>
