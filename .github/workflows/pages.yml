@@ -1,5 +1,8 @@
 name: Neue Webseite auf GitHub Pages
 
+# Baut neue-webseite/ und legt das Ergebnis in den Branch gh-pages.
+# GitHub Pages veröffentlicht gh-pages automatisch unter https://<owner>.github.io/<repo>/.
+
 on:
   push:
     branches: [claude/tarifwerk-website-review-4mk5bw, main]
@@ -7,16 +10,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: gh-pages-deploy
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -33,16 +34,16 @@ jobs:
         env:
           SITE: https://${{ github.repository_owner }}.github.io
           BASE: /${{ github.event.repository.name }}/
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: neue-webseite/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Auf gh-pages veröffentlichen
+        working-directory: .
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add -B gh-pages ../site FETCH_HEAD
+          rsync -a --delete --exclude .git neue-webseite/dist/ ../site/
+          touch ../site/.nojekyll
+          cd ../site
+          git add -A
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Webseite aus ${GITHUB_SHA::7}"
+          git push origin gh-pages
