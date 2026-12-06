@@ -56,7 +56,9 @@ export function parse(blocks: Block[]): Parsed {
     }
     if (b.t === 'summary') {
       const a: string[] = [];
-      while (blocks[i + 1] && ['p', 'li'].includes(blocks[i + 1].t) && blocks[i + 2]?.t !== 'h2') { a.push(blocks[++i].x!); if (blocks[i + 1]?.t === 'summary') break; }
+      // Die erste Zeile nach der Frage ist immer die Antwort, auch wenn direkt danach die nächste Überschrift folgt.
+      if (blocks[i + 1] && ['p', 'li'].includes(blocks[i + 1].t)) a.push(blocks[++i].x!);
+      while (blocks[i + 1] && ['p', 'li'].includes(blocks[i + 1].t) && blocks[i + 2]?.t !== 'h2') a.push(blocks[++i].x!);
       group('faq').items.push({ q: b.x!, a: a.join('\n') });
       continue;
     }

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import Chatwoot from '../components/Chatwoot.astro';
+import Assistent from '../components/Assistent.astro';
 import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import { url } from '../lib/site';
 
@@ -52,6 +53,7 @@ const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
     </main>
     <Footer />
     <StickyCta />
+    <Assistent />
     <Chatwoot />
     <script>
       import '../scripts/motion.ts';

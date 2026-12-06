@@ -1,0 +1,250 @@
+---
+// „Schnelle Antworten“: beantwortet Fragen sofort aus den FAQ-Texten der Webseite und übergibt an WhatsApp.
+// Ersatz für einen Live-Chat ohne Drittanbieter: keine KI, kein Konto, nichts wird gespeichert, funktioniert offline.
+// Wissensbasis: src/pages/assistent.json.ts (wird beim Build aus den Seiteninhalten erzeugt).
+import { Image } from 'astro:assets';
+import zeichen from '../assets/tarifwerk-zeichen.png';
+import { SITE, CHATWOOT, url } from '../lib/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<button type="button" id="assist-launch" data-assist-open inert
+  class="fixed bottom-6 left-6 z-40 hidden translate-y-24 items-center gap-2.5 rounded-full glass py-2 pl-2 pr-5 text-sm font-semibold text-white opacity-0 shadow-[0_20px_60px_-10px_rgb(0_0_0/.8)] transition-all duration-700 ease-[var(--ease-out-expo)] hover:bg-white/10 lg:flex"
+  aria-haspopup="dialog" aria-controls="assist">
+  <span class="grid h-10 w-10 place-items-center rounded-full bg-[#2a66e8]" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5h.01"/></svg>
+  </span>
+  Fragen? Sofort-Antwort
+</button>
+
+<div id="assist" class="assist fixed inset-x-2 bottom-2 z-[60] hidden lg:inset-x-auto lg:bottom-6 lg:left-6 lg:w-[410px]" role="dialog" aria-modal="false" aria-labelledby="assist-title"
+  data-src={`${base}assistent.json`} data-wa={SITE.whatsapp} data-base={base}>
+  <div class="assist-card flex max-h-[min(85svh,680px)] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-ink-900/95 shadow-[0_30px_90px_-20px_rgb(0_0_0/.9),0_0_0_1px_rgb(139_184_255/.08)] backdrop-blur-xl">
+    <div class="flex items-center gap-3 border-b border-white/5 px-5 py-4">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/5"><Image src={zeichen} alt="" width={64} class="h-7 w-7 object-contain" /></span>
+      <div class="min-w-0 flex-1">
+        <p id="assist-title" class="font-extrabold text-white" tabindex="-1">Schnelle Antworten</p>
+        <p class="truncate text-xs text-steel">Aus unseren häufigen Fragen · persönlich per WhatsApp</p>
+      </div>
+      <button type="button" data-assist-close class="grid h-11 w-11 place-items-center rounded-full text-silver hover:bg-white/10 hover:text-white" aria-label="Schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="assist-log flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" data-lenis-prevent aria-live="polite"></div>
+
+    <form class="assist-form border-t border-white/5 p-3" autocomplete="off">
+      <label for="assist-q" class="sr-only">Deine Frage</label>
+      <div class="flex gap-2">
+        <input id="assist-q" name="q" type="text" maxlength="200" enterkeyhint="send" placeholder="Deine Frage, z. B. Was kostet das?"
+          class="h-12 min-w-0 flex-1 rounded-full border border-white/10 bg-white/5 px-5 text-[1rem] text-white placeholder:text-steel focus:border-electric focus:outline-none focus:ring-4 focus:ring-electric/20" />
+        <button type="submit" class="btn btn-primary !min-h-[48px] !w-[48px] !p-0" aria-label="Frage senden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="mt-3 grid grid-cols-3 gap-2 text-[.8rem] font-semibold">
+        <a data-assist-wa href="#" class="assist-act bg-whatsapp/15 text-[#7ef0ad] hover:bg-whatsapp/25">WhatsApp</a>
+        <a href={SITE.phoneHref} class="assist-act bg-white/5 text-white hover:bg-white/10">Anrufen</a>
+        <a href={url('/anfrage')} class="assist-act bg-white/5 text-white hover:bg-white/10">Vertrag prüfen</a>
+      </div>
+      {CHATWOOT.websiteToken && <button type="button" data-consent-open class="mt-2 w-full rounded-full py-2 text-xs font-semibold text-electric-soft hover:bg-white/5">Live-Chat mit dem Team starten</button>}
+      <p class="mt-2 text-center text-[.7rem] text-steel">Keine KI, nichts wird gespeichert: Die Suche läuft nur in deinem Browser.</p>
+    </form>
+  </div>
+</div>
+
+<style>
+  .assist :global(.b) { max-width: 92%; border-radius: 20px; padding: .8rem 1rem; font-size: .93rem; line-height: 1.55; }
+  .assist :global(.b-bot) { background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .07); color: #dfe7f3; border-bottom-left-radius: 6px; }
+  .assist :global(.b-me) { margin-left: auto; background: #2a66e8; color: #fff; border-bottom-right-radius: 6px; }
+  .assist :global(.b-src) { display: block; margin-bottom: .3rem; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-electric-soft); }
+  .assist :global(.b-q) { display: block; margin-bottom: .35rem; font-weight: 800; color: #fff; }
+  .assist :global(.b p + p) { margin-top: .5rem; }
+  .assist :global(.b-link) { display: inline-flex; margin-top: .6rem; font-weight: 700; color: var(--color-electric-soft); }
+  .assist :global(.b-link:hover) { color: #fff; }
+  .assist :global(.chips) { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .assist :global(.chip-q) { min-height: 40px; padding: .45rem .85rem; border-radius: 16px; border: 1px solid rgb(139 184 255 / .28); background: rgb(79 141 255 / .08); color: #dfe7f3; font-size: .84rem; font-weight: 600; text-align: left; line-height: 1.3; transition: background .25s, border-color .25s; }
+  .assist :global(.chip-q:hover) { background: rgb(79 141 255 / .18); border-color: rgb(139 184 255 / .5); }
+  .assist :global(.b-wa) { display: inline-flex; align-items: center; gap: .4rem; margin-top: .7rem; min-height: 40px; padding: 0 1rem; border-radius: 999px; background: var(--color-whatsapp); color: #04140a; font-weight: 800; font-size: .85rem; }
+  .assist-act { display: grid; place-items: center; min-height: 42px; border-radius: 14px; text-align: center; transition: background .25s; }
+  .assist { animation: assist-in .45s var(--ease-out-expo); }
+  @keyframes assist-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  @media (prefers-reduced-motion: reduce) { .assist { animation: none; } }
+</style>
+
+<script>
+  type Eintrag = { q: string; a: string; p: string; t: string; ps: string[] };
+  const root = document.getElementById('assist') as HTMLElement | null;
+  if (root) {
+    const log = root.querySelector<HTMLElement>('.assist-log')!;
+    const form = root.querySelector<HTMLFormElement>('.assist-form')!;
+    const input = root.querySelector<HTMLInputElement>('#assist-q')!;
+    const waBtn = root.querySelector<HTMLAnchorElement>('[data-assist-wa]')!;
+    const base = root.dataset.base!;
+    const waUrl = (text: string) => `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(text)}`;
+    const here = location.pathname.replace(base.replace(/\/$/, ''), '').replace(/\/$/, '') || '/';
+    const waDefault = 'Hallo TarifWerk, ich habe eine Frage.';
+    waBtn.href = waUrl(waDefault);
+
+    type Seite = { p: string; t: string; d: string; tt: string[]; dt: string[] };
+    let data: { eintraege: (Eintrag & { qt: string[]; at: string[]; tt: string[] })[]; start: number[]; seiten: Seite[] } | null = null;
+    let opener: HTMLElement | null = null;
+
+    // ---------- Suche ----------
+    const STOP = new Set('der die das den dem des ein eine einer eines einem einen und oder aber ich du er sie es wir ihr man mir mich dir dich uns euch mein meine meinen meinem dein deine euer eure ist sind bin bist war hat habe hast haben wird werden kann kannst koennt muss musst soll sollte will moechte wuerde was wie wo wann warum wer wen wem welche welcher welches wieso weshalb bei mit von zu zum zur im in am an auf aus fuer ueber unter nach vor fuer ob nicht kein keine noch auch schon nur so als wenn dann da dass denn doch mal gibt euch ihr eure etwas bitte hallo danke tarifwerk sich gerne gern lohnt mehr viel wirklich eigentlich'.split(' '));
+    const SYN = [
+      ['kost', 'preis', 'gebuehr', 'bezahl', 'zahl', 'kostenlos', 'gratis', 'geld', 'verdien', 'provision', 'haken'],
+      ['wechsel', 'kuendig', 'anbieterwechsel', 'umstell'],
+      ['daten', 'datenschutz', 'unterlag', 'speicher', 'dsgvo'],
+      ['handy', 'mobilfunk', 'smartphone', 'handyvertrag', 'rufnummer', 'sim'],
+      ['internet', 'glasfaser', 'dsl', 'wlan', 'router', 'verfuegbar'],
+      ['schnell', 'mbit', 'geschwindigkeit', 'bandbreit', 'speed', 'tempo', 'langsam'],
+      ['strom', 'energie', 'stromtarif', 'gas', 'grundversorg'],
+      ['solar', 'photovoltaik', 'pv', 'solaranlag', 'speicher'],
+      ['waermepump', 'heizung', 'heiz', 'foerder', 'zuschuss'],
+      ['wallbox', 'ladestation', 'laden', 'e auto', 'elektroauto', 'mobilitaet'],
+      ['abschliess', 'abschluss', 'unterschreib', 'verpflicht', 'bind'],
+      ['termin', 'gespraech', 'beratung', 'vorbei', 'vor ort', 'treffen', 'berat'],
+      ['versicher', 'police'],
+      ['gold', 'silber', 'edelmetall'],
+      ['app', 'kunden app', 'vertragsmanager'],
+    ];
+    const norm = (s: string) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9€]+/g, ' ').trim();
+    const stem = (t: string) => (t.length > 5 ? t.replace(/(ungen|ung|en|er|es|em|e|n|s)$/, '') : t);
+    const toks = (s: string) => norm(s).split(' ').filter((t) => t.length > 2 && !STOP.has(t)).map(stem);
+    const alts = (t: string) => { const g = SYN.find((grp) => grp.some((x) => t.startsWith(x) || (t.length >= 4 && x.startsWith(t)))); return g ? [t, ...g] : [t]; };
+    const hit = (as: string[], list: string[]) => list.some((t) => as.some((a) => t === a || (a.length >= 4 && t.startsWith(a)) || (t.length >= 4 && a.startsWith(t))));
+    // Seltene Wörter zählen mehr (z. B. „Gold“ mehr als „Vertrag“).
+    const idf = (as: string[]) => { const n = data!.eintraege.length; const df = data!.eintraege.filter((e) => hit(as, e.qt) || hit(as, e.at)).length; return 1 + Math.log((n + 1) / (df + 1)); };
+    const search = (query: string) => {
+      const qs = toks(query);
+      if (!qs.length || !data) return { qs, res: [] as { e: Eintrag; s: number }[] };
+      const ws = qs.map((t) => idf(alts(t)));
+      const res = data.eintraege.map((e) => {
+        let s = 0, inFrage = 0, genau = 0;
+        for (const [i, t] of qs.entries()) {
+          const a = alts(t), w = ws[i];
+          // Genaues Wort in der Frage > Synonym in der Frage > Thema > Antwort.
+          const q = hit([t], e.qt) ? 3 : hit(a, e.qt) ? 2 : 0;
+          if (q === 3) genau++;
+          if (q || hit(a, e.tt)) inFrage++;
+          s += w * (q + (hit(a, e.tt) ? 1 : 0) + (hit([t], e.at) ? 1 : hit(a, e.at) ? 0.5 : 0));
+        }
+        // Kontext: Fragen dieser Seite zuerst, sonst die allgemeine FAQ.
+        if (e.ps.includes(here)) s += 1.5; else if (e.p === '/faq') s += 1.5;
+        return { e, s, inFrage, genau };
+      }).filter((r) => r.inFrage > 0 && r.s >= 3).sort((x, y) => y.s - x.s);
+      // Passende Seite (z. B. Ratgeber oder Rechner) über Titel und Beschreibung.
+      const seite = data.seiten.map((x) => {
+        let s = 0, imTitel = 0, exakt = 0;
+        for (const [i, t] of qs.entries()) {
+          const a = alts(t);
+          // Wort im Titel zählt am meisten, ein Synonym im Titel etwas weniger, die Beschreibung am wenigsten.
+          if (hit([t], x.tt)) { imTitel++; exakt++; s += 3 * ws[i]; } else if (hit(a, x.tt)) { imTitel++; s += 2 * ws[i]; } else if (hit(a, x.dt)) s += ws[i];
+        }
+        return { x: { ...x, exakt }, s: imTitel ? s : 0 };
+      }).filter((r) => r.s >= 4 && r.x.p !== here).sort((a, b) => b.s - a.s)[0]?.x;
+      return { qs, res, seite };
+    };
+
+    // ---------- Darstellung ----------
+    const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const scrollEnd = () => requestAnimationFrame(() => log.scrollTo({ top: log.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    const bot = (...children: Node[]) => { const b = el('div', 'b b-bot'); children.forEach((c) => b.append(c)); log.append(b); scrollEnd(); return b; };
+    const me = (text: string) => { log.append(el('div', 'b b-me', text)); scrollEnd(); };
+    const chips = (list: Eintrag[], label?: string) => {
+      const wrap = el('div', 'space-y-2');
+      if (label) wrap.append(el('p', 'text-xs font-semibold text-steel', label));
+      const c = el('div', 'chips');
+      list.forEach((e) => { const b = el('button', 'chip-q', e.q.replace(/^[^:]{2,40}:\s+/, '')) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', () => ask(e.q, e)); c.append(b); });
+      wrap.append(c); log.append(wrap); scrollEnd();
+    };
+    const waLink = (text: string, label = 'Per WhatsApp nachfragen') => { const a = el('a', 'b-wa', label) as HTMLAnchorElement; a.href = waUrl(text); a.target = '_blank'; a.rel = 'noopener'; return a; };
+    const answer = (e: Eintrag, frage: string) => {
+      const frag: Node[] = [el('span', 'b-src', e.t || 'Häufige Frage'), el('span', 'b-q', e.q.replace(/^[^:]{2,40}:\s+/, ''))];
+      e.a.split('\n').filter(Boolean).forEach((p) => frag.push(el('p', '', p)));
+      if (!e.ps.includes(here)) { const l = el('a', 'b-link', 'Mehr dazu auf der Seite →') as HTMLAnchorElement; l.href = base + e.p.replace(/^\//, '') + (e.p === '/' ? '' : '/'); frag.push(l); }
+      frag.push(el('br'), waLink(`Hallo TarifWerk, ich habe eine Frage: ${frage}`));
+      bot(...frag);
+      waBtn.href = waUrl(`Hallo TarifWerk, ich habe eine Frage: ${frage}`);
+    };
+    function ask(frage: string, direkt?: Eintrag) {
+      frage = frage.trim().slice(0, 200);
+      if (!frage) return;
+      me(direkt ? direkt.q.replace(/^[^:]{2,40}:\s+/, '') : frage);
+      if (direkt) { answer(direkt, direkt.q); return; }
+      const { qs, res, seite } = search(frage);
+      const seitenTipp = () => { if (!seite || (res[0] && (res[0].e.p === seite.p || !seite.exakt))) return; const l = el('a', 'b-link', `${seite.t} →`) as HTMLAnchorElement; l.href = base + seite.p.replace(/^\//, '') + '/'; bot(el('p', 'text-xs font-semibold text-steel', 'Passende Seite dazu:'), l); };
+      if (!qs.length) { bot(el('p', '', 'Beschreib deine Frage etwas genauer, zum Beispiel mit dem Thema (Strom, Internet, Solar) oder dem, was du wissen möchtest.')); return; }
+      if (!res.length) {
+        bot(el('p', '', 'Dazu habe ich keine passende Antwort in unseren häufigen Fragen gefunden. Schick sie uns direkt, wir antworten persönlich.'), waLink(`Hallo TarifWerk, ich habe eine Frage: ${frage}`, 'Frage per WhatsApp senden'));
+        seitenTipp();
+        waBtn.href = waUrl(`Hallo TarifWerk, ich habe eine Frage: ${frage}`);
+        return;
+      }
+      // Passt nur das Thema, aber keine Frage wörtlich: zuerst die passende Seite zeigen.
+      if (seite && res[0].genau === 0) {
+        const l = el('a', 'b-link', 'Zur Seite →') as HTMLAnchorElement; l.href = base + seite.p.replace(/^\//, '') + '/';
+        bot(el('span', 'b-src', 'Passende Seite'), el('span', 'b-q', seite.t), el('p', '', seite.d), l, el('br'), waLink(`Hallo TarifWerk, ich habe eine Frage: ${frage}`));
+        waBtn.href = waUrl(`Hallo TarifWerk, ich habe eine Frage: ${frage}`);
+        chips(res.slice(0, 2).map((r) => r.e), 'Passt vielleicht auch:');
+        return;
+      }
+      answer(res[0].e, frage);
+      seitenTipp();
+      const more = res.slice(1).filter((r) => r.s >= Math.max(3, res[0].s * 0.5)).slice(0, 3).map((r) => r.e);
+      if (more.length) chips(more, 'Passt vielleicht auch:');
+    }
+
+    const load = async () => {
+      if (data) return true;
+      try {
+        const r = await fetch(root.dataset.src!);
+        const j = await r.json();
+        data = { start: j.start, eintraege: j.eintraege.map((e: Eintrag) => ({ ...e, qt: toks(e.q.replace(/^[^:]{2,40}:\s+/, '')), at: toks(e.a), tt: toks(e.t) })), seiten: (j.seiten || []).map((x: Seite) => ({ ...x, tt: toks(x.t), dt: toks(x.d) })) };
+        return true;
+      } catch { return false; }
+    };
+
+    let started = false;
+    const start = async () => {
+      if (started) return;
+      started = true;
+      bot(el('p', '', 'Hallo! Stell deine Frage oder tippe auf ein Thema. Ich zeige dir die passende Antwort aus unseren häufigen Fragen. Für deine persönliche Situation schreib uns direkt.'));
+      if (!(await load()) || !data) { bot(el('p', '', 'Die Antworten konnten gerade nicht geladen werden. Schreib uns einfach direkt.'), waLink(waDefault, 'WhatsApp öffnen')); return; }
+      const local = data.eintraege.filter((e) => e.ps.includes(here)).slice(0, 4);
+      chips(local.length >= 2 ? local : data.start.map((i) => data!.eintraege[i]), local.length >= 2 ? 'Häufig gefragt zu diesem Thema:' : 'Häufig gefragt:');
+    };
+
+    // ---------- Öffnen / Schließen ----------
+    const isOpen = () => !root.classList.contains('hidden');
+    const open = (from?: HTMLElement) => {
+      opener = from || null;
+      root.classList.remove('hidden');
+      document.documentElement.classList.add('assist-open');
+      window.dispatchEvent(new Event('assist-toggle'));
+      document.querySelectorAll('[data-assist-open]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+      start();
+      if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+      else root.querySelector<HTMLElement>('#assist-title')?.focus({ preventScroll: true });
+    };
+    const close = () => {
+      // Fokus erst aus dem Eingabefeld nehmen, damit die Kontaktleiste wieder erscheint und den Fokus annehmen kann.
+      if (root.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      root.classList.add('hidden');
+      document.documentElement.classList.remove('assist-open');
+      window.dispatchEvent(new Event('assist-toggle'));
+      document.querySelectorAll('[data-assist-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      opener?.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('[data-assist-open]') as HTMLElement | null;
+      if (t) { e.preventDefault(); isOpen() ? close() : open(t); }
+    });
+    root.querySelector('[data-assist-close]')!.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(); });
+    form.addEventListener('submit', async (e) => { e.preventDefault(); const q = input.value; input.value = ''; await load(); ask(q); });
+    // Daten im Leerlauf vorladen, damit die erste Antwort sofort kommt.
+    const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 2500));
+    window.addEventListener('load', () => idle(() => load()), { once: true });
+  }
+</script>

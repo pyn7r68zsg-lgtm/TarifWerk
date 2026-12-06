@@ -1,16 +1,16 @@
 ---
 import { SITE, url, wa } from '../lib/site';
 ---
-<!-- Mobil: feste Aktionsleiste unten. Desktop: WhatsApp-Bubble. Erscheint nach dem ersten Bildschirm. -->
+<!-- Mobil: feste Aktionsleiste unten (Anfrage, WhatsApp, Schnelle Antworten). Desktop: WhatsApp-Bubble rechts, Schnelle Antworten links. Erscheint nach dem ersten Bildschirm. -->
 <aside id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 translate-y-full px-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] transition-transform duration-700 ease-[var(--ease-out-expo)] lg:hidden" aria-label="Schnellkontakt" inert>
   <div class="glass grid grid-cols-[1fr_auto_auto] gap-2 rounded-[22px] p-2 shadow-[0_20px_60px_-10px_rgb(0_0_0/.8)]">
     <a href={url('/anfrage')} class="btn btn-primary !min-h-[48px] !px-4 text-[.95rem]">Vertrag prüfen <span class="arrow">→</span></a>
     <a href={wa('Hallo TarifWerk, ich möchte kurz meine Situation besprechen.')} class="btn btn-wa !min-h-[48px] !w-[48px] !p-0" aria-label="WhatsApp schreiben">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
     </a>
-    <a href={SITE.phoneHref} class="btn btn-ghost !min-h-[48px] !w-[48px] !p-0" aria-label={`Anrufen: ${SITE.phone}`}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
-    </a>
+    <button type="button" data-assist-open aria-haspopup="dialog" aria-controls="assist" class="btn btn-ghost !min-h-[48px] !w-[48px] !p-0" aria-label="Schnelle Antworten auf deine Frage">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5h.01"/></svg>
+    </button>
   </div>
 </aside>
 
@@ -27,6 +27,7 @@ import { SITE, url, wa } from '../lib/site';
 <script>
   const bar = document.getElementById('sticky-cta')!;
   const bubble = document.getElementById('wa-bubble')!;
+  const launch = document.getElementById('assist-launch');
   const hide = document.body.classList.contains('no-sticky');
   // Ausblenden, solange ein Anfrage-Formular oder der Footer-CTA sichtbar ist oder ein Eingabefeld
   // fokussiert ist (Bildschirmtastatur): dann verdeckt die Leiste nichts Wichtiges.
@@ -42,13 +43,16 @@ import { SITE, url, wa } from '../lib/site';
   let ticking = false;
   function update() {
     ticking = false;
-    const show = !hide && !typing && covering.size === 0 && window.scrollY > window.innerHeight * 0.6;
-    bar.style.transform = show ? 'translateY(0)' : '';
+    const assistOpen = document.documentElement.classList.contains('assist-open');
+    const show = !hide && !typing && !assistOpen && covering.size === 0 && window.scrollY > window.innerHeight * 0.6;
+    bar.style.translate = show ? '0 0' : '';
     bar.inert = !show;
-    bubble.style.transform = show ? 'translateY(0)' : '';
+    bubble.style.translate = show ? '0 0' : '';
     bubble.style.opacity = show ? '1' : '';
     bubble.inert = !show;
+    if (launch) { launch.style.translate = show ? '0 0' : ''; launch.style.opacity = show ? '1' : ''; launch.inert = !show; }
   }
+  window.addEventListener('assist-toggle', () => update());
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 </script>
