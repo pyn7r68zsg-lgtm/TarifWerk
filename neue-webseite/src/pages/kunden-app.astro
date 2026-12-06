@@ -1,0 +1,213 @@
+---
+// Kunden-App. Alle Texte wörtlich von www.tarifwerk.eu/kunden-app.
+import Base from '../layouts/Base.astro';
+import ShaderBg from '../components/ShaderBg.astro';
+import Faq from '../components/Faq.astro';
+import { SEITEN } from '../lib/data';
+import { url } from '../lib/site';
+
+const page = SEITEN['/kunden-app'];
+const ld = (page.ld || []).map((x: string) => { try { return JSON.parse(x); } catch { return null; } }).filter((x: any) => x && x['@type'] === 'SoftwareApplication');
+const APP = 'https://app.tarifwerk.eu/';
+
+const features = [
+  { h: 'Alle Verträge an einem Ort', p: 'Internet, Handy, Strom, Gas, Versicherungen und Abos. Mit Monatskosten, Laufzeit und allem, was du beim Anbieter brauchst: Kundennummer, Hotline, Kundenportal.', icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z' },
+  { h: 'Kündigungsfrist auf den Tag genau', p: 'Die App rechnet aus Beginn, Laufzeit und Frist den letzten Tag aus, an dem deine Kündigung beim Anbieter sein muss. Nach den Regeln, die seit 2022 für neue Verträge gelten.', icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z' },
+  { h: 'Erinnerung per E-Mail', p: '30 Tage vor dem Stichtag bekommst du eine Mail, dazu kurz vor Vertragsende, vor der Fälligkeit deiner Policen und vor jedem Termin. Mit Plus zusätzlich 90, 60 und 7 Tage vorher.', icon: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0' },
+  { h: 'Kündigung direkt aus der App', p: 'Die App schreibt die Kündigung und schickt sie auf Wunsch direkt per E-Mail an den Anbieter. Du bekommst einen Versandnachweis, und die App erinnert, wenn die Bestätigung ausbleibt.', icon: 'M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z' },
+  { h: 'Preiserhöhung und Bonus im Blick', p: 'Preisverlauf je Vertrag, Rechner für dein Sonderkündigungsrecht und eine Erinnerung, wenn ein Neukundenbonus fällig ist.', icon: 'M22 7 13.5 15.5 8.5 10.5 2 17M16 7h6v6' },
+  { h: 'Wunsch-Service', p: 'Schreib einen Satz, zum Beispiel: Internet für 4 Personen, aber kein O2. Dein Berater sucht passende Angebote und meldet sich. Du entscheidest erst, wenn du sie kennst.', icon: 'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z' },
+  { h: 'Unterlagen bleiben bei dir', p: 'Fotos und PDFs zu jedem Vertrag liegen nur auf deinem Gerät. Deine Daten kannst du jederzeit exportieren oder dein Konto löschen.', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z' },
+  { h: '54 Themen, 10 Lebenslagen', p: 'Von Glasfaser über Grundsteuer bis Gold: kurze Fakten, die nötigen Unterlagen und mit einem Tipp ein Anliegen an TarifWerk. Für Umzug, Hauskauf, Nachwuchs oder Erbe gibt es fertige Checklisten.', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z' },
+  { h: 'Schreiben an den Anbieter', p: 'Mit Plus schreibt die App Störungsmeldung, Entschädigung bei Ausfall, Beanstandung bei zu langsamem Internet, Beschwerde, Upgrade oder Downgrade und Widerruf und verschickt sie mit Nachweis.', icon: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z' },
+  { h: 'Rechner wie auf der Website', p: 'Kosten-Check, Abschlag, Bandbreite fürs Internet, Ladekosten fürs E-Auto und mehr. Die App rechnet mit derselben Logik wie tarifwerk.eu, nur mit deinen Angaben.', icon: 'M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8' },
+  { h: 'Ratgeber mit Quellen', p: 'Die Artikel aus dem TarifWerk-Ratgeber direkt in der App, passend zu jedem Thema. Mit den Gesetzen und Quellen, auf die sie sich stützen.', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5' },
+  { h: 'Ein Mensch statt Callcenter', p: 'Hinter der App steht ein fester Ansprechpartner von TarifWerk. Erreichbar per WhatsApp, Anruf oder Nachricht direkt aus der App.', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z' },
+];
+const spans = ['lg:col-span-4', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-4', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3'];
+const wide = [0, 6];
+const vertraege = ['Internet', 'Handy', 'Strom', 'Gas', 'Versicherungen', 'Abos'];
+const install = [
+  { h: 'App öffnen', p: 'Öffne die App-Adresse im Browser deines Handys, am schnellsten über den Knopf oben. Auf dem iPhone in Safari, auf Android in Chrome.' },
+  { h: 'Teilen oder Menü antippen', p: 'iPhone: das Teilen-Symbol unten in der Leiste. Android: die drei Punkte oben rechts.' },
+  { h: 'Zum Home-Bildschirm', p: 'Wähle „Zum Home-Bildschirm“ oder „App installieren“. Die App liegt danach wie jede andere auf deinem Handy.' },
+];
+const gratis = ['Unbegrenzt viele Verträge mit Fristberechnung', 'E-Mail-Erinnerungen vor dem Stichtag, bei Vertragsende und vor Terminen', 'Kündigung schreiben und mit Nachweis direkt verschicken', '56 Themen, 10 Lebenslagen und Anliegen direkt an TarifWerk', 'Wunsch-Service und direkter Draht zu deinem Berater'];
+const plus = ['Schreiben-Paket: Störung, Entschädigung, Beschwerde, Tarifwechsel, Widerruf', 'Erinnerungen 90, 60, 30 und 7 Tage vorher', 'Notfallmappe und Jahresreport', 'Optimierungsservice mit Vorrang bei deinem Berater', 'Kündigung jederzeit direkt in der App'];
+const faq = [
+  { q: 'Was kostet die TarifWerk-App?', a: 'Die App ist kostenlos. Dazu gehören die Vertragsübersicht, die Fristberechnung, eine Erinnerung 30 Tage vor dem Kündigungstag, das Kündigungsschreiben, die Rechner und der Wunsch-Service. TarifWerk Plus kostet 1,99 € im Monat und ist monatlich kündbar, mit 12 Monaten Laufzeit 19,90 € im Jahr. Plus bringt zusätzliche Erinnerungen und Auswertungen. Wer den Newsletter in der App bestellt und bestätigt, bekommt 3 Monate Plus geschenkt, ohne Abo.' },
+  { q: 'Muss ich die App im App Store laden?', a: 'Nein. Die App läuft im Browser und lässt sich in wenigen Sekunden auf dem Home-Bildschirm ablegen, auf dem iPhone über Safari, auf Android über Chrome. Sie braucht kaum Speicherplatz und ist immer aktuell.' },
+  { q: 'Wie berechnet die App meine Kündigungsfrist?', a: 'Aus Vertragsbeginn, Mindestlaufzeit, Kündigungsfrist und der Art der Verlängerung. Bei Verträgen, die sich nach der Mindestlaufzeit nur noch monatlich verlängern, zeigt sie das ebenfalls an. Maßgeblich bleiben immer die Bedingungen in deinem Vertrag.' },
+  { q: 'Brauche ich Zugriff auf mein Bankkonto?', a: 'Nein. Die App fragt weder nach Bankzugang noch nach Kontoauszügen. Du trägst deine Verträge selbst ein.' },
+  { q: 'Was passiert mit meinen Daten?', a: 'Deine Angaben werden verschlüsselt übertragen und in deinem Kundenkonto gespeichert, damit du sie auf jedem Gerät hast. Abgelegte Unterlagen bleiben nur auf deinem Gerät. Du kannst alles exportieren und dein Konto jederzeit selbst löschen.' },
+  { q: 'Wie verdient TarifWerk Geld, wenn die App kostenlos ist?', a: 'Wenn du über uns einen Vertrag abschließt, zahlt der Anbieter eine Vergütung. Die App selbst kostet nichts, und du musst nichts abschließen, um sie zu nutzen. Bei Versicherungen, Finanzierungen und Immobilien bringen wir dich mit einem zugelassenen Fachpartner zusammen.' },
+  { q: 'Kann ich die App erst ausprobieren?', a: 'Ja. Du kannst dich ohne Konto umsehen und die Rechner benutzen. Ein Konto brauchst du erst, wenn du Verträge speichern und Erinnerungen bekommen möchtest.' },
+];
+const check = 'M5 12.5 10 17l9-10';
+---
+<Base title={page.title} description={page.description} ld={ld}>
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden pt-[calc(var(--header-h)+3rem)] pb-20 lg:pt-[calc(var(--header-h)+5rem)] lg:pb-28">
+    <ShaderBg intensity={0.85} />
+    <div class="absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-16 px-4 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+      <div>
+        <p class="t-eyebrow" data-reveal="fade">Kostenlose App für deine Verträge</p>
+        <h1 class="t-display mt-5 !text-[clamp(2.7rem,6.8vw,7rem)]" data-split="hero">Verträge verwalten per App. <span class="text-gradient">Jede Frist im Blick.</span></h1>
+        <p class="t-lead mt-8 max-w-2xl" data-reveal>Alle Verträge, Kosten und Kündigungsfristen an einem Ort. Die App erinnert dich rechtzeitig, schreibt die Kündigung und verbindet dich mit einem festen Ansprechpartner. Ohne Bankzugang, ohne App Store.</p>
+        <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+          <a href={APP} class="btn btn-primary !min-h-[58px] !px-7" target="_blank" rel="noopener" data-magnetic>App kostenlos öffnen<span class="sr-only"> (öffnet in neuem Tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="#installieren" class="btn btn-ghost !min-h-[58px]">So kommt die App auf dein Handy <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <!-- Telefon-Attrappe: zeigt nur Begriffe von der Seite, keine erfundenen Werte -->
+      <div class="relative mx-auto w-full max-w-[400px]" aria-hidden="true" data-reveal="scale">
+        <div class="glow-blob left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 bg-electric/45"></div>
+        <div class="phone relative mx-auto w-[min(300px,78vw)] rounded-[48px] border border-white/15 bg-ink-900 p-3 shadow-[0_60px_120px_-40px_rgb(0_0_0/.9),0_0_0_1px_rgb(255_255_255/.04)_inset]" data-tilt>
+          <div class="relative overflow-hidden rounded-[38px] bg-[linear-gradient(180deg,#0d1730,#070d1b)] px-5 pb-6 pt-10">
+            <span class="absolute left-1/2 top-3 h-5 w-24 -translate-x-1/2 rounded-full bg-black"></span>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-steel">Kündigungsfrist</p>
+            <div class="mt-4 flex items-center gap-4">
+              <div class="ring-countdown relative grid h-24 w-24 shrink-0 place-items-center rounded-full">
+                <span class="relative text-center leading-none"><span class="block text-2xl font-extrabold text-white">30</span><span class="text-[.65rem] font-bold uppercase tracking-wider text-silver">Tage</span></span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Erinnerung per E-Mail</p>
+                <p class="mt-1 text-xs text-silver">vor dem Stichtag</p>
+              </div>
+            </div>
+            <ul class="mt-6 space-y-2">
+              {vertraege.map((v, i) => (
+                <li class="phone-row flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[.03] px-3 py-2.5" style={`--i:${i}`}>
+                  <span class:list={['h-2 w-2 rounded-full', i === 0 ? 'bg-champagne shadow-[0_0_10px_#d9b877]' : 'bg-electric-soft/70']}></span>
+                  <span class="text-sm font-semibold text-white">{v}</span>
+                  <span class="ml-auto h-2 w-14 rounded-full bg-white/10"></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <span class="float-chip glass absolute -left-2 top-16 rounded-full px-4 py-2 text-xs font-bold text-white sm:-left-8">Ohne Bankzugang</span>
+        <span class="float-chip glass absolute -right-2 bottom-24 rounded-full px-4 py-2 text-xs font-bold text-white [animation-delay:-3s] sm:-right-8">Ohne App Store</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNKTIONEN (BENTO) ============ -->
+  <section class="relative overflow-hidden border-t border-white/5 py-20 lg:py-32" aria-labelledby="features-title">
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Was die App für dich tut</p>
+      <h2 id="features-title" class="t-h2 mt-5" data-split>Ein Vertragsmanager, <span class="text-gradient">der mitdenkt.</span></h2>
+      <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6" role="list">
+        {features.map((f, i) => {
+          const big = wide.includes(i);
+          return (
+            <li class:list={['card group relative flex flex-col overflow-hidden p-7', spans[i], big && 'bg-[linear-gradient(150deg,rgb(79_141_255/.16),rgb(10_18_36/.7)_60%)] lg:p-9']} data-reveal="scale">
+              {big && <svg class="pointer-events-none absolute -bottom-10 -right-10 h-56 w-56 text-electric/10 transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:-rotate-6 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon} /></svg>}
+              <span class="relative grid h-12 w-12 place-items-center rounded-2xl bg-electric/15 text-electric-soft transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon} /></svg>
+              </span>
+              <h3 class:list={['relative mt-6 font-extrabold tracking-[-0.02em] text-white', big ? 'text-[clamp(1.5rem,2.2vw,2.1rem)] leading-tight' : 'text-xl']}>{f.h}</h3>
+              <p class:list={['relative mt-3 leading-relaxed text-silver', big && 'max-w-xl text-lg']}>{f.p}</p>
+              {i === 0 && <ul class="relative mt-6 flex flex-wrap gap-2" aria-hidden="true">{vertraege.map((v) => <li class="rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 text-sm font-semibold text-white/90">{v}</li>)}</ul>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ INSTALLATION ============ -->
+  <section id="installieren" class="relative overflow-hidden border-t border-white/5 bg-ink-900/50 py-20 lg:py-32" aria-labelledby="install-title">
+    <div class="glow-blob -left-40 top-10 h-[420px] w-[520px] bg-electric-deep/35" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+      <p class="t-eyebrow" data-reveal>Auf iPhone und Android</p>
+      <h2 id="install-title" class="t-h2 mt-5" data-split>So kommt die App auf dein Handy.</h2>
+      <ol class="mt-14 grid gap-4 lg:grid-cols-3" role="list">
+        {install.map((s, i) => (
+          <li class="card relative flex flex-col p-8" data-reveal>
+            <div class="flex items-center gap-4">
+              <span class="grid h-14 w-14 place-items-center rounded-full bg-electric text-lg font-extrabold text-white shadow-[0_0_30px_-6px_rgb(79_141_255/.9)]">{i + 1}</span>
+              <span class="text-xs font-bold uppercase tracking-[.16em] text-steel">Schritt {i + 1}</span>
+            </div>
+            <h3 class="mt-7 text-2xl font-extrabold tracking-[-0.03em] text-white">{s.h}</h3>
+            <p class="mt-3 leading-relaxed text-silver">{s.p}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10" data-reveal>
+        <a href={APP} class="btn btn-primary !min-h-[58px] !px-7" target="_blank" rel="noopener">App kostenlos öffnen<span class="sr-only"> (öffnet in neuem Tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREISE ============ -->
+  <section class="relative border-t border-white/5 py-20 lg:py-32" aria-labelledby="free-title plus-title">
+    <div class="mx-auto grid max-w-[1440px] gap-4 px-4 sm:px-8 lg:grid-cols-2">
+      <article class="card flex flex-col p-8 lg:p-12" data-reveal="scale">
+        <p class="t-eyebrow">Kostenlos</p>
+        <p class="mt-8 text-[clamp(4rem,8vw,7rem)] font-extrabold leading-none tracking-[-0.06em] text-white" aria-hidden="true">0 €</p>
+        <h2 id="free-title" class="mt-4 text-[clamp(1.5rem,2.4vw,2.2rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">0 € für alles, was du täglich brauchst.</h2>
+        <ul class="mt-8 space-y-3" role="list">
+          {gratis.map((t) => <li class="flex gap-3 text-white/90"><svg class="mt-1 shrink-0 text-electric-soft" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>{t}</li>)}
+        </ul>
+        <div class="mt-auto pt-10">
+          <a href={APP} class="btn btn-ghost w-full !min-h-[56px]" target="_blank" rel="noopener">App kostenlos öffnen<span class="sr-only"> (öffnet in neuem Tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="plus-card card relative flex flex-col !border-electric/40 p-8 lg:p-12" data-reveal="scale">
+        <span class="plus-sheen pointer-events-none absolute inset-0" aria-hidden="true"></span>
+        <div class="relative flex flex-wrap items-center justify-between gap-3">
+          <p class="t-eyebrow">TarifWerk Plus</p>
+          <span class="rounded-full bg-champagne px-3 py-1 text-xs font-extrabold text-ink">3 Monate geschenkt</span>
+        </div>
+        <p class="relative mt-8 flex items-baseline gap-3" aria-hidden="true"><span class="text-[clamp(4rem,8vw,7rem)] font-extrabold leading-none tracking-[-0.06em] text-white">1,99 €</span><span class="text-lg text-silver">im Monat</span></p>
+        <h2 id="plus-title" class="relative mt-4 text-[clamp(1.5rem,2.4vw,2.2rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">1,99 € im Monat, monatlich kündbar.</h2>
+        <p class="relative mt-2 text-silver">Oder 19,90 € im Jahr bei 12 Monaten Laufzeit.</p>
+        <p class="relative mt-5 rounded-2xl border border-champagne/30 bg-champagne/[.08] px-4 py-3 text-sm font-semibold text-white">3 Monate geschenkt: Newsletter in der App bestellen und bestätigen</p>
+        <ul class="relative mt-8 space-y-3" role="list">
+          {plus.map((t) => <li class="flex gap-3 text-white/90"><svg class="mt-1 shrink-0 text-champagne" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>{t}</li>)}
+        </ul>
+        <p class="relative mt-8 text-sm text-steel">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Plus ist freiwillig, die App bleibt auch ohne nutzbar.</p>
+        <div class="relative mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+          <a href={APP} class="btn btn-primary flex-1 !min-h-[56px]" target="_blank" rel="noopener" data-magnetic>App kostenlos öffnen<span class="sr-only"> (öffnet in neuem Tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href={url('/optimierungsservice')} class="btn btn-ghost !min-h-[56px]">Optimierungsservice <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="border-t border-white/5 bg-ink-900/50">
+    <Faq items={faq} eyebrow="Häufige Fragen" title="Kurz und ehrlich beantwortet." id="app-faq" />
+  </div>
+
+  <!-- ============ ABSCHLUSS-CTA ============ -->
+  <section class="relative overflow-hidden border-t border-white/5 py-24 lg:py-36" aria-labelledby="app-cta">
+    <ShaderBg intensity={0.65} />
+    <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 text-center sm:px-8">
+      <p class="t-eyebrow" data-reveal>In wenigen Schritten startklar</p>
+      <h2 id="app-cta" class="t-display mx-auto mt-6 max-w-[17ch] !text-[clamp(2.4rem,5.8vw,6rem)]" data-split>Trag deinen ersten Vertrag ein. <span class="text-gradient">Die App kümmert sich um die Frist.</span></h2>
+      <div class="mt-12 flex flex-wrap justify-center gap-3" data-reveal>
+        <a href={APP} class="btn btn-primary !min-h-[64px] !px-8 text-lg" target="_blank" rel="noopener" data-magnetic>App kostenlos öffnen<span class="sr-only"> (öffnet in neuem Tab)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#installieren" class="btn btn-ghost !min-h-[64px]">So kommt die App auf dein Handy</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ring-countdown { background: conic-gradient(var(--color-electric) 0 var(--p, 0%), rgb(255 255 255 / .08) 0); animation: ring 3.2s var(--ease-out-expo) .6s both; }
+  .ring-countdown::before { content: ""; position: absolute; inset: 7px; border-radius: 999px; background: #0b1428; }
+  @property --p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+  @keyframes ring { to { --p: 72%; } }
+  .phone-row { animation: row-in .9s var(--ease-out-expo) both; animation-delay: calc(.5s + var(--i) * .12s); }
+  @keyframes row-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .float-chip { animation: var(--animate-float); }
+
+  .plus-card { background: linear-gradient(160deg, rgb(79 141 255 / .24), rgb(10 18 36 / .8) 60%); box-shadow: 0 40px 120px -40px rgb(79 141 255 / .7); }
+  .plus-sheen { background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .07) 50%, transparent 65%); background-size: 250% 100%; animation: sheen 6s var(--ease-in-out-quint) infinite; }
+  @keyframes sheen { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
+</style>
