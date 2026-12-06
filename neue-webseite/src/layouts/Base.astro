@@ -36,7 +36,11 @@ const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
     <link rel="apple-touch-icon" href={url('/apple-icon.png')} />
     <link rel="manifest" href={url('/manifest.webmanifest')} />
     <link rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Fallback: Lädt das Bewegungs-Skript nicht (alter Browser, Fehler), Inhalte trotzdem zeigen.
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 3500);
+    </script>
     {lds.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
   </head>
   <body class={bodyClass}>

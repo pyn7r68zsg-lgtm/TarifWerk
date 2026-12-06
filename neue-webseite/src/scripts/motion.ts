@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+(window as any).__motion = true; // Signal für den Fallback in Base.astro
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(pointer: fine)').matches;
@@ -21,7 +22,9 @@ if (!reduce) {
 function splitWords(el: HTMLElement) {
   if (el.dataset.splitDone) return [] as HTMLElement[];
   el.dataset.splitDone = '1';
-  const label = el.textContent?.replace(/\s+/g, ' ').trim() || '';
+  const clone = el.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
+  const label = clone.textContent?.replace(/\s+/g, ' ').trim() || '';
   const words: HTMLElement[] = [];
   const walk = (node: Node, extra = '') => {
     [...node.childNodes].forEach((child) => {
@@ -51,7 +54,11 @@ function splitWords(el: HTMLElement) {
     });
   };
   walk(el);
-  el.setAttribute('aria-label', label);
+  // Screenreader lesen den Satz genau einmal am Stück (Wort-Spans sind aria-hidden).
+  const sr = document.createElement('span');
+  sr.className = 'sr-only';
+  sr.textContent = label;
+  el.prepend(sr);
   return words;
 }
 
@@ -61,7 +68,7 @@ function initSplit() {
     if (!words.length || reduce) return;
     const isHero = el.dataset.split === 'hero';
     gsap.set(words, { yPercent: 110, rotate: 4 });
-    const anim = () => gsap.to(words, { yPercent: 0, rotate: 0, duration: isHero ? 1.25 : 1, ease: 'expo.out', stagger: isHero ? 0.06 : 0.025, delay: isHero ? 0.15 : 0 });
+    const anim = () => gsap.to(words, { yPercent: 0, rotate: 0, duration: isHero ? 1.1 : 1, ease: 'expo.out', stagger: isHero ? 0.05 : 0.025, delay: isHero ? 0.05 : 0 });
     if (isHero) anim();
     else ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: anim });
   });

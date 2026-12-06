@@ -2,7 +2,7 @@
 import { SITE, url, wa } from '../lib/site';
 ---
 <!-- Mobil: feste Aktionsleiste unten. Desktop: WhatsApp-Bubble. Erscheint nach dem ersten Bildschirm. -->
-<div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 translate-y-full px-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] transition-transform duration-700 ease-[var(--ease-out-expo)] lg:hidden" aria-label="Schnellkontakt">
+<aside id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 translate-y-full px-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] transition-transform duration-700 ease-[var(--ease-out-expo)] lg:hidden" aria-label="Schnellkontakt" inert>
   <div class="glass grid grid-cols-[1fr_auto_auto] gap-2 rounded-[22px] p-2 shadow-[0_20px_60px_-10px_rgb(0_0_0/.8)]">
     <a href={url('/anfrage')} class="btn btn-primary !min-h-[48px] !px-4 text-[.95rem]">Vertrag prüfen <span class="arrow">→</span></a>
     <a href={wa('Hallo TarifWerk, ich möchte kurz meine Situation besprechen.')} class="btn btn-wa !min-h-[48px] !w-[48px] !p-0" aria-label="WhatsApp schreiben">
@@ -12,9 +12,9 @@ import { SITE, url, wa } from '../lib/site';
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
     </a>
   </div>
-</div>
+</aside>
 
-<a id="wa-bubble" href={wa('Hallo TarifWerk, ich möchte kurz meine Situation besprechen.')}
+<a id="wa-bubble" inert href={wa('Hallo TarifWerk, ich möchte kurz meine Situation besprechen.')}
   class="group fixed bottom-6 right-6 z-40 hidden translate-y-24 items-center gap-3 opacity-0 transition-all duration-700 ease-[var(--ease-out-expo)] lg:flex"
   aria-label="WhatsApp schreiben – Antwort meist am selben Tag">
   <span class="glass max-w-0 overflow-hidden whitespace-nowrap rounded-full py-2.5 text-sm font-semibold text-white opacity-0 transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:max-w-[260px] group-hover:px-4 group-hover:opacity-100">Frag einfach per WhatsApp</span>
@@ -28,12 +28,27 @@ import { SITE, url, wa } from '../lib/site';
   const bar = document.getElementById('sticky-cta')!;
   const bubble = document.getElementById('wa-bubble')!;
   const hide = document.body.classList.contains('no-sticky');
-  const onScroll = () => {
-    const show = !hide && window.scrollY > window.innerHeight * 0.6;
+  // Ausblenden, solange ein Anfrage-Formular oder der Footer-CTA sichtbar ist oder ein Eingabefeld
+  // fokussiert ist (Bildschirmtastatur): dann verdeckt die Leiste nichts Wichtiges.
+  const covering = new Set<Element>();
+  let typing = false;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? covering.add(e.target) : covering.delete(e.target)));
+    update();
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-wizard], footer').forEach((el) => io.observe(el));
+  document.addEventListener('focusin', (e) => { typing = (e.target as HTMLElement).matches?.('input:not([type=checkbox]):not([type=radio]), textarea, select') ?? false; update(); });
+  document.addEventListener('focusout', () => { typing = false; requestAnimationFrame(update); });
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const show = !hide && !typing && covering.size === 0 && window.scrollY > window.innerHeight * 0.6;
     bar.style.transform = show ? 'translateY(0)' : '';
+    bar.inert = !show;
     bubble.style.transform = show ? 'translateY(0)' : '';
     bubble.style.opacity = show ? '1' : '';
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+    bubble.inert = !show;
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 </script>

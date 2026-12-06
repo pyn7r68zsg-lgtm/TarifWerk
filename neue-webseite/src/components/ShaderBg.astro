@@ -25,7 +25,7 @@ uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uInt;
 float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
-float fbm(vec2 p){ float v=0., a=.5; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<5;i++){ v+=a*noise(p); p=r*p*2.02; a*=.5; } return v; }
+float fbm(vec2 p){ float v=0., a=.5; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<4;i++){ v+=a*noise(p); p=r*p*2.02; a*=.5; } return v; }
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes.xy;
   vec2 p = (gl_FragCoord.xy - .5*uRes.xy) / uRes.y;
@@ -64,11 +64,23 @@ void main(){
   const VERT = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLElement>('.shader-wrap').forEach((wrap) => {
+  const saveData = (navigator as any).connection?.saveData === true;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+
+  // Startet erst, wenn die Seite geladen ist und der Browser Luft hat: Text und Buttons zuerst.
+  const whenIdle = (fn: () => void) => {
+    const go = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  };
+
+  const start = (wrap: HTMLElement) => {
     const canvas = wrap.querySelector('canvas')!;
-    if (reduce) return;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!gl) return;
+    // Software-Rendering (SwiftShader/llvmpipe) würde die CPU auslasten: dann bleibt der statische Verlauf.
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+    if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); return; }
     const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram()!;
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
@@ -88,7 +100,8 @@ void main(){
     const uInt = gl.getUniformLocation(prog, 'uInt');
     gl.uniform1f(uInt, parseFloat(wrap.dataset.intensity || '1'));
 
-    const scale = Math.min(window.devicePixelRatio, 2) * (window.innerWidth < 768 ? 0.45 : 0.6);
+    // Weiches Lichtfeld: reduzierte Auflösung reicht, das Bild wird ohnehin weich hochskaliert.
+    let scale = Math.min(window.devicePixelRatio, 1.5) * (window.innerWidth < 768 ? 0.4 : 0.55);
     const resize = () => {
       const w = Math.max(1, Math.floor(wrap.clientWidth * scale));
       const h = Math.max(1, Math.floor(wrap.clientHeight * scale));
@@ -98,25 +111,33 @@ void main(){
     resize();
 
     const mouse = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 };
-    window.addEventListener('pointermove', (e) => {
+    if (!coarse) window.addEventListener('pointermove', (e) => {
       const r = wrap.getBoundingClientRect();
       mouse.tx = (e.clientX - r.left) / r.width;
       mouse.ty = 1 - (e.clientY - r.top) / r.height;
     }, { passive: true });
 
-    let visible = true, raf = 0, start = performance.now(), shown = false;
+    // Bildrate begrenzen (Touch-Geräte 30 fps, sonst 60) und bei langsamer GPU die Auflösung senken.
+    const minDt = coarse ? 1000 / 31 : 1000 / 61;
+    let visible = true, raf = 0, t0 = performance.now(), last = 0, shown = false, slow = 0;
     const frame = (now: number) => {
-      mouse.x += (mouse.tx - mouse.x) * 0.04;
-      mouse.y += (mouse.ty - mouse.y) * 0.04;
-      gl.uniform1f(uTime, (now - start) / 1000 + 20);
+      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+      const dt = now - last;
+      if (dt < minDt) return;
+      if (last && dt > 70 && ++slow > 20 && scale > 0.25) { scale *= 0.75; slow = 0; resize(); }
+      last = now;
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
+      gl.uniform1f(uTime, (now - t0) / 1000 + 20);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!shown) { shown = true; canvas.style.opacity = '1'; }
-      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
     };
-    const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
+    const kick = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(wrap);
     document.addEventListener('visibilitychange', kick);
     kick();
-  });
+  };
+
+  if (!reduce && !saveData) whenIdle(() => document.querySelectorAll<HTMLElement>('.shader-wrap').forEach(start));
 </script>

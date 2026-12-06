@@ -49,7 +49,7 @@ const isActive = (h: string) => path.startsWith(url(h));
         {[{ href: '/', label: 'Start' }, ...nav, { href: '/faq', label: 'FAQ' }, { href: '/kontakt', label: 'Kontakt' }].map((n, i) => (
           <li class="mm-item" style={`--i:${i}`}>
             <a href={url(n.href)} class="flex items-baseline justify-between border-b border-white/5 py-3.5 text-[2rem] font-extrabold tracking-[-0.03em] text-white">
-              {n.label}<span class="text-sm font-semibold text-steel">0{i + 1}</span>
+              {n.label}<span class="text-sm font-semibold text-steel" aria-hidden="true">0{i + 1}</span>
             </a>
           </li>
         ))}
@@ -90,6 +90,7 @@ const isActive = (h: string) => path.startsWith(url(h));
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  const outside = () => [...document.body.children].filter((el) => el !== header && !el.matches('script, #sticky-cta, #wa-bubble')) as HTMLElement[];
   const setOpen = (open: boolean) => {
     header.classList.toggle('open', open);
     menu.classList.toggle('hidden', !open);
@@ -97,8 +98,23 @@ const isActive = (h: string) => path.startsWith(url(h));
     btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     document.documentElement.style.overflow = open ? 'hidden' : '';
     (window as any).__lenis?.[open ? 'stop' : 'start']();
+    // Restliche Seite ist bei offenem Menü nicht erreichbar (Tastatur + Screenreader).
+    outside().forEach((el) => (el.inert = open));
+    if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   };
   btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
   menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  document.addEventListener('keydown', (e) => {
+    if (!header.classList.contains('open')) return;
+    if (e.key === 'Escape') { setOpen(false); btn.focus(); return; }
+    if (e.key !== 'Tab') return;
+    // Fokus bleibt zwischen Menü-Button und Menü-Links.
+    const items = [btn, ...menu.querySelectorAll<HTMLElement>('a[href], button')];
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1);
+    e.preventDefault();
+    items[next].focus();
+  });
+  // Beim Wechsel auf Desktop-Breite Menü schließen.
+  matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches && header.classList.contains('open')) setOpen(false); });
 </script>
