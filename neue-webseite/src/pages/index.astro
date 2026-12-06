@@ -38,7 +38,7 @@ const ld = {
     <ShaderBg />
     <div class="absolute inset-0 bg-grid opacity-70" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -right-24 top-1/2 hidden -translate-y-1/2 opacity-[.08] lg:block" aria-hidden="true" data-parallax="0.12">
-      <Image src={zeichen} alt="" width={760} class="animate-float" />
+      <Image src={zeichen} alt="" width={749} format="avif" quality={40} loading="lazy" fetchpriority="low" class="animate-float" />
     </div>
 
     <div class="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-4 pb-16 pt-16 sm:px-8 lg:pb-20 lg:pt-20">
@@ -73,7 +73,7 @@ const ld = {
         </div>
       </div>
     </div>
-    <a href="#themen" class="relative mx-auto mb-6 hidden flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-steel hover:text-white lg:flex" aria-label="Weiter zu den Themen">
+    <a href="#themen" class="relative mx-auto mb-6 hidden flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-steel hover:text-white lg:flex" aria-label="Scrollen: weiter zu den Themen">
       Scrollen
       <span class="relative h-10 w-[1px] overflow-hidden bg-white/10"><span class="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_var(--ease-in-out-quint)_infinite] bg-electric-soft"></span></span>
     </a>
@@ -112,7 +112,7 @@ const ld = {
           const span = ['md:col-span-4 md:row-span-1', 'md:col-span-2', 'md:col-span-2', 'md:col-span-4'][i];
           return (
             <a href={url(`/leistungen/${s}`)} class:list={['card group relative block min-h-[300px] overflow-hidden', span]} data-reveal="scale">
-              <Image src={img(L.image!.src)} alt={L.image!.alt} widths={[480, 800, 1200]} sizes="(min-width: 768px) 66vw, 100vw" class="absolute inset-0 h-full w-full object-cover opacity-70 transition-[transform,opacity] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-90" />
+              <Image src={img(L.image!.src)} alt={L.image!.alt} widths={[400, 640, 960, 1200]} sizes={i === 0 || i === 3 ? '(min-width: 1440px) 920px, (min-width: 768px) 64vw, 100vw' : '(min-width: 1440px) 460px, (min-width: 768px) 32vw, 100vw'} class="absolute inset-0 h-full w-full object-cover opacity-70 transition-[transform,opacity] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-90" />
               <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
               <div class="relative flex h-full flex-col justify-end p-7">
                 <p class="text-xs font-bold uppercase tracking-[.16em] text-electric-soft">{L.eyebrow}</p>
@@ -158,8 +158,8 @@ const ld = {
         <p class="t-eyebrow">So läuft es</p>
         <h2 id="ablauf-title" class="t-h2 mt-5">Anfrage.<br />Einschätzung.<br /><span class="text-gradient">Entscheidung.</span></h2>
         <ul class="mt-8 space-y-3 text-silver">
-          <li class="flex gap-3"><span class="text-electric-soft">●</span>Du entscheidest. Ohne deine Antwort passiert nichts.</li>
-          <li class="flex gap-3"><span class="text-electric-soft">●</span>Wir versprechen keine Ersparnis. Wir rechnen nach und sagen dir das Ergebnis.</li>
+          <li class="flex gap-3"><span class="text-electric-soft" aria-hidden="true">●</span>Du entscheidest. Ohne deine Antwort passiert nichts.</li>
+          <li class="flex gap-3"><span class="text-electric-soft" aria-hidden="true">●</span>Wir versprechen keine Ersparnis. Wir rechnen nach und sagen dir das Ergebnis.</li>
         </ul>
       </div>
       {steps.map((s) => (

@@ -94,7 +94,7 @@ const kanaele = ['WhatsApp', 'Telefon', 'E-Mail', 'Video-Call', 'Vor Ort'];
         <input type="checkbox" name="consent" required class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-electric)]" />
         <span>Ich bin einverstanden, dass TarifWerk meine Angaben zur Bearbeitung meiner Anfrage verarbeitet. <a href={url('/datenschutz')} class="text-electric-soft underline underline-offset-2">Datenschutz</a></span>
       </label>
-      <p class="hidden text-sm font-semibold text-[#ff8b8b]" role="alert" data-error="2"></p>
+      <p class="hidden text-sm font-semibold text-[#ff8b8b]" role="alert" id={`${uid}-err2`} data-error="2"></p>
       <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button type="button" class="btn btn-ghost" data-back>← Zurück</button>
         <button type="submit" class="btn btn-primary" data-magnetic>Kostenlose Einschätzung anfragen <span class="arrow">→</span></button>
@@ -142,7 +142,7 @@ const kanaele = ['WhatsApp', 'Telefon', 'E-Mail', 'Video-Call', 'Vor Ort'];
   }
   .lead-wizard :global(.chip-wide span) { display: flex; width: 100%; border-radius: 18px; min-height: 56px; }
   .lead-wizard :global(.chip:hover span) { border-color: rgb(139 184 255 / .45); background: rgb(255 255 255 / .06); }
-  .lead-wizard :global(.chip input:checked + span) { background: var(--color-electric); border-color: var(--color-electric); color: #fff; box-shadow: 0 8px 30px -8px rgb(79 141 255 / .9); }
+  .lead-wizard :global(.chip input:checked + span) { background: #2a66e8; border-color: var(--color-electric); color: #fff; box-shadow: 0 8px 30px -8px rgb(79 141 255 / .9); }
   .lead-wizard :global(.chip input:focus-visible + span) { outline: 2px solid var(--color-electric-soft); outline-offset: 3px; }
   .lead-wizard :global(.field) { display: grid; gap: .45rem; font-size: .9rem; font-weight: 600; color: var(--color-silver); }
   .lead-wizard :global(.field em) { font-style: normal; color: var(--color-electric-soft); }
@@ -190,10 +190,17 @@ const kanaele = ['WhatsApp', 'Telefon', 'E-Mail', 'Video-Call', 'Vor Ort'];
       progress.style.width = `${Math.min(n, 3) / 3 * 100}%`;
       stepLabel.textContent = n > 3 ? 'Erledigt' : `Schritt ${n} von 3`;
       stepName.textContent = names[n - 1];
+      root.querySelectorAll<Sel>('[data-error]').forEach((x) => x.classList.add('hidden'));
       if (focus) {
         const target = steps[n - 1].querySelector<HTMLElement>('legend, p, [tabindex]');
-        const top = root.getBoundingClientRect().top + window.scrollY - 100;
-        if (root.getBoundingClientRect().top < 0) ((window as any).__lenis?.scrollTo(top) ?? window.scrollTo({ top, behavior: 'smooth' }));
+        // Neuer Schritt beginnt oben im Formular: dorthin scrollen, wenn der Anfang nicht sichtbar ist.
+        const head = document.getElementById('site-header')?.offsetHeight || 72;
+        const rt = root.getBoundingClientRect().top;
+        if (rt < head || rt > window.innerHeight * 0.5) {
+          const top = rt + window.scrollY - head - 12;
+          const lenis = (window as any).__lenis;
+          if (lenis) lenis.scrollTo(top, { duration: 0.9 }); else window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
         if (target) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
       }
     };
@@ -210,7 +217,23 @@ const kanaele = ['WhatsApp', 'Telefon', 'E-Mail', 'Video-Call', 'Vor Ort'];
       root.querySelector('[data-req-region]')!.classList.toggle('hidden', !needRegion);
       root.querySelector('[data-opt-region]')!.classList.toggle('hidden', needRegion);
     };
-    form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name?.startsWith('kanal')) updateRequired(); });
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name?.startsWith('kanal')) { updateRequired(); ['phone', 'email', 'region'].forEach((n) => field(n).removeAttribute('aria-invalid')); }
+      if (current === 1 && val('thema') && val('lage')) root.querySelector('[data-error="1"]')!.classList.add('hidden');
+      if (t.name === 'consent' && t.checked) clearErr2();
+    });
+    // Fehler verschwinden, sobald das Feld korrigiert wird.
+    const clearErr2 = () => {
+      const err = root.querySelector<Sel>('[data-error="2"]')!;
+      const fieldsOk = !form.querySelector('[aria-invalid="true"]');
+      const consentOk = (field('consent') as HTMLInputElement).checked || err.dataset.kind === 'fields';
+      if (fieldsOk && consentOk) err.classList.add('hidden');
+    };
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.getAttribute('aria-invalid') === 'true' && t.value.trim() && (t.type !== 'email' || t.checkValidity())) { t.removeAttribute('aria-invalid'); clearErr2(); }
+    });
     updateRequired();
 
     const message = () => {
@@ -235,25 +258,38 @@ const kanaele = ['WhatsApp', 'Telefon', 'E-Mail', 'Video-Call', 'Vor Ort'];
 
     root.querySelector('[data-next]')!.addEventListener('click', () => {
       const ok = val('thema') && val('lage');
-      root.querySelector('[data-error="1"]')!.classList.toggle('hidden', !!ok);
-      if (ok) { show(2); try { sessionStorage.setItem('tw-wiz', '2'); } catch {} }
+      const err1 = root.querySelector<Sel>('[data-error="1"]')!;
+      if (!ok) {
+        err1.textContent = !val('thema') && !val('lage') ? 'Bitte wähle ein Thema und wo du gerade stehst.' : !val('thema') ? 'Bitte wähle noch ein Thema.' : 'Bitte wähle noch, wo du gerade stehst.';
+        err1.classList.remove('hidden');
+        form.querySelector<HTMLInputElement>(`[name^="${val('thema') ? 'lage' : 'thema'}"]`)?.focus();
+        return;
+      }
+      show(2);
+      try { sessionStorage.setItem('tw-wiz', '2'); } catch {}
     });
     root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
     root.querySelector('[data-restart]')!.addEventListener('click', () => { form.reset(); updateRequired(); show(1); });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      // Enter-Taste: in Schritt 1 = „Weiter“, nach dem Absenden keine doppelte Auslösung.
+      if (current === 1) { root.querySelector<HTMLButtonElement>('[data-next]')!.click(); return; }
+      if (current !== 2) return;
       const err = root.querySelector<Sel>('[data-error="2"]')!;
       const inputs = ['name', 'phone', 'email', 'region'].map(field);
       let firstBad: HTMLInputElement | null = null;
       inputs.forEach((i) => {
-        const bad = (i.required && !i.value.trim()) || (i.type === 'email' && i.value && !i.checkValidity());
-        i.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        const v = i.value.trim();
+        const bad = (i.required && !v) || (i.type === 'email' && !!v && !i.checkValidity()) || (i.type === 'tel' && !!v && v.replace(/\D/g, '').length < 6);
+        if (bad) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', err.id); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
         if (bad && !firstBad) firstBad = i;
       });
       const consent = field('consent') as HTMLInputElement;
       if (firstBad || !consent.checked) {
-        err.textContent = firstBad ? 'Bitte fülle die markierten Pflichtfelder aus.' : 'Bitte bestätige noch die Einwilligung zur Bearbeitung deiner Anfrage.';
+        const fb = firstBad as HTMLInputElement | null;
+        err.dataset.kind = fb ? 'fields' : 'consent';
+        err.textContent = fb ? (fb.value.trim() ? 'Bitte prüfe die markierten Felder.' : 'Bitte fülle die markierten Pflichtfelder aus.') : 'Bitte bestätige noch die Einwilligung zur Bearbeitung deiner Anfrage.';
         err.classList.remove('hidden');
         (firstBad || consent).focus();
         return;
