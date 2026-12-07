@@ -191,3 +191,28 @@ details.faq[open] .plus { transform: rotate(45deg); }
   .hw-i, html.js [data-hero] [data-reveal] { animation: none !important; }
   .marquee { animation: none; }
 }
+
+/* ---------- Drucken (Impressum, AGB, Rechner-Ergebnis …): hell, ohne Bedienleisten, alles sichtbar ---------- */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; }
+  *, *::before, *::after { color: #111 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+  .text-gradient { -webkit-text-fill-color: #111; }
+  .text-outline { color: transparent !important; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px #888; }
+  /* Noch nicht eingeblendete Inhalte trotzdem drucken */
+  html.js [data-reveal], .split-line > *, .hw-i { opacity: 1 !important; transform: none !important; }
+  #site-header { position: static !important; }
+  #sticky-cta, #wa-bubble, #assist, #assist-launch, #scroll-progress, #cursor-glow, #menu-btn, #mobile-menu,
+  .shader-wrap, .glow-blob, .bg-grid, canvas, video, [data-wizard] { display: none !important; }
+  .card { border: 1px solid #ccc !important; break-inside: avoid; min-height: 0 !important; }
+  /* Fotos hinter Kartentext (ohne dunklen Verlauf auf Papier unlesbar) und Laufbänder weglassen */
+  .card img.absolute.inset-0, .marquee[aria-hidden="true"], [aria-hidden="true"]:has(> .marquee),
+  section:has(> div > .marquee[aria-hidden="true"]) { display: none !important; }
+  /* Bewertungen: untereinander statt Laufband, ohne die Wiederholungen */
+  .marquee { animation: none !important; flex-wrap: wrap; width: auto !important; }
+  .marquee > [aria-hidden="true"] { display: none !important; }
+  .mask-x { mask-image: none !important; }
+  [class*="min-h-[100svh]"] { min-height: 0 !important; }
+  h1, h2, h3, .t-eyebrow { break-after: avoid; }
+  a { text-decoration: underline; }
+}

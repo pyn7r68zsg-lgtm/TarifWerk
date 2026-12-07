@@ -23,7 +23,7 @@ const legal = [['/impressum', 'Impressum'], ['/datenschutz', 'Datenschutz'], ['/
   <div class="glow-blob left-1/2 top-0 h-[380px] w-[680px] -translate-x-1/2 -translate-y-1/2 bg-electric/40" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-    <section class="grid gap-10 border-b border-white/5 py-20 lg:grid-cols-[1.4fr_1fr] lg:py-28" aria-labelledby="f-cta">
+    <section class="grid gap-10 border-b border-white/5 py-20 lg:grid-cols-[1.4fr_1fr] lg:py-28 print:hidden" aria-labelledby="f-cta">
       <div>
         <p class="t-eyebrow" data-reveal>Kostenlos & unverbindlich</p>
         <h2 id="f-cta" class="t-display mt-5 max-w-[14ch] !text-[clamp(2.6rem,6.5vw,6.5rem)]" data-reveal>Ein Ansprechpartner. <span class="text-gradient">Alle Themen.</span></h2>
@@ -66,7 +66,7 @@ const legal = [['/impressum', 'Impressum'], ['/datenschutz', 'Datenschutz'], ['/
       ))}
     </div>
 
-    <div class="pointer-events-none select-none py-6 opacity-[.07]" aria-hidden="true">
+    <div class="pointer-events-none select-none py-6 opacity-[.07] print:hidden" aria-hidden="true">
       <Image src={schriftzug} alt="" widths={[700, 1400]} sizes="(min-width: 1440px) 1376px, 100vw" quality={60} class="h-auto w-full" />
     </div>
 
