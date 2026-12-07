@@ -13,10 +13,19 @@ export function getStaticPaths() {
 const { L } = Astro.props as { L: Leistung };
 const others = L.related.map((r) => ({ ...r, L: LEISTUNGEN.find((x) => `/leistungen/${x.slug}` === r.href) }));
 const ctaHref = (h: string) => (h.startsWith('#') ? h : url(h));
-const ld = {
+const abs = (p: string) => new URL(url(p), Astro.site).href;
+const ld = [{
   '@context': 'https://schema.org', '@type': 'Service', name: L.name, description: L.description,
   provider: { '@type': 'LocalBusiness', name: 'TarifWerk', telephone: SITE.phone }, areaServed: 'DE',
-};
+}, {
+  // Entspricht der sichtbaren Brotkrumen-Navigation oben auf der Seite.
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Startseite', item: abs('/') },
+    { '@type': 'ListItem', position: 2, name: 'Leistungen', item: abs('/leistungen') },
+    { '@type': 'ListItem', position: 3, name: L.name, item: abs(`/leistungen/${L.slug}`) },
+  ],
+}];
 ---
 <Base title={L.title} description={L.description} ld={ld}>
   <!-- HERO -->
@@ -26,7 +35,11 @@ const ld = {
     <div class="relative mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:items-center">
       <div>
         <nav aria-label="Brotkrumen" class="mb-8 text-sm text-steel" data-reveal="fade">
-          <a href={url('/leistungen')} class="hover:text-white">Leistungen</a> <span aria-hidden="true">/</span> <span class="text-silver">{L.name}</span>
+          <ol class="flex flex-wrap items-center gap-x-1.5">
+            <li><a href={url('/leistungen')} class="hover:text-white">Leistungen</a></li>
+            <li aria-hidden="true">/</li>
+            <li><span class="text-silver" aria-current="page">{L.name}</span></li>
+          </ol>
         </nav>
         <p class="t-eyebrow" data-reveal="fade">{L.eyebrow}</p>
         <h1 class="t-h1 mt-5" data-split="hero">{L.h1}</h1>

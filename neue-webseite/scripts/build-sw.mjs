@@ -41,7 +41,7 @@ const manifest = {
   icons: [
     { src: BASE + 'icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: BASE + 'tarifwerk-icon-512.png', sizes: '512x512', type: 'image/png' },
-    { src: BASE + 'tarifwerk-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    { src: BASE + 'tarifwerk-icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
   shortcuts: [
     { name: 'Vertrag prüfen lassen', url: BASE + 'anfrage/' },
