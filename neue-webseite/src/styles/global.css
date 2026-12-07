@@ -127,7 +127,7 @@ h1, h2, .prose-tw { overflow-wrap: anywhere; }
 .card:hover { border-color: var(--line-strong); }
 .card:hover::before { opacity: 1; }
 
-.glass { background: var(--glass); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid var(--line); }
+.glass { background: var(--glass); backdrop-filter: blur(18px) saturate(140%); border: 1px solid var(--line); }
 
 /* ---------- Buttons ---------- */
 .btn {

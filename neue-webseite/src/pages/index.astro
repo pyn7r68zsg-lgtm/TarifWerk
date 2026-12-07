@@ -46,9 +46,9 @@ const ld = {
       <h1 class="t-display mt-6 uppercase" data-split="hero">
         Ein Haushalt.<br />Ein Berater.<br /><span class="text-gradient">Ein Gesamtblick.</span>
       </h1>
-      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,620px)_1fr] lg:items-end">
+      <div class="mt-10 grid gap-10 xl:grid-cols-[minmax(0,620px)_1fr] xl:items-end">
         <div>
-          <p class="t-lead" data-reveal>Ob laufender Vertrag oder größere Anschaffung: Wir schauen uns an, was du heute hast, und sagen dir ehrlich, ob es sich lohnt, etwas zu ändern. Wenn ja, kümmern wir uns darum.</p>
+          <p class="t-lead max-w-[620px]" data-reveal>Ob laufender Vertrag oder größere Anschaffung: Wir schauen uns an, was du heute hast, und sagen dir ehrlich, ob es sich lohnt, etwas zu ändern. Wenn ja, kümmern wir uns darum.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal>
             <a href={url('/anfrage')} class="btn btn-primary !min-h-[60px] !px-8 text-lg" data-magnetic>Vertrag prüfen lassen <span class="arrow">→</span></a>
             <a href={url('/rechner')} class="btn btn-ghost !min-h-[60px] !px-8 text-lg" data-magnetic>Erst selbst rechnen</a>
@@ -59,14 +59,14 @@ const ld = {
             ))}
           </ul>
         </div>
-        <div class="flex flex-col gap-3 sm:flex-row lg:justify-end" data-reveal>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap xl:ml-auto xl:w-fit xl:flex-col min-[1440px]:w-auto min-[1440px]:flex-row min-[1440px]:justify-end" data-reveal>
           <a href="#bewertungen" class="glass flex items-center gap-4 rounded-3xl px-5 py-4 transition-colors hover:bg-white/10">
             <span class="text-4xl font-extrabold tracking-[-0.04em] text-white">{SITE.rating}</span>
             <span class="text-sm leading-tight text-silver"><span class="text-champagne" aria-hidden="true">★★★★★</span><br />{SITE.reviews} Google-Rezensionen</span>
           </a>
-          <figure class="glass flex items-center gap-4 rounded-3xl px-5 py-4">
-            <div class="flex -space-x-3">
-              {team.map((b) => <Image src={img(`advisor:${b.advisorId}`)} alt="" width={44} height={44} densities={[1, 2]} class="h-11 w-11 rounded-full border-2 border-ink object-cover" />)}
+          <figure class="glass flex items-center gap-3 rounded-3xl px-4 py-4 sm:gap-4 sm:px-5">
+            <div class="flex shrink-0 -space-x-4 sm:-space-x-3">
+              {team.map((b) => <Image src={img(`advisor:${b.advisorId}`)} alt="" width={44} height={44} densities={[1, 2]} class="h-11 w-11 max-w-none shrink-0 rounded-full border-2 border-ink object-cover" />)}
             </div>
             <figcaption class="text-sm leading-tight text-silver"><span class="font-bold text-white">Das TarifWerk-Team</span><br />Termine täglich 8 bis 22 Uhr</figcaption>
           </figure>

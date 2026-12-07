@@ -12,6 +12,11 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Astro baut mit target "esnext"; dann bekommt der CSS-Minifier keine Browserziele und
+    // wirft nötige -webkit-Präfixe weg (z. B. Glas-Unschärfe in Safari 16.4–17).
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
+  },
   image: { responsiveStyles: true },
 });
