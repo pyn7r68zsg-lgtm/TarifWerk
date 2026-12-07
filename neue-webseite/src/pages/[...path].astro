@@ -1,11 +1,13 @@
 ---
 // Inhaltsseiten, deren Text 1:1 von www.tarifwerk.eu stammt (src/data/seiten.json), im neuen Design.
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionView from '../components/SectionView.astro';
 import Article from '../components/Article.astro';
 import ContactChannels from '../components/ContactChannels.astro';
-import { SEITEN } from '../lib/data';
+import { SEITEN, LEISTUNGEN } from '../lib/data';
+import { img } from '../lib/images';
 import { parse } from '../lib/sections';
 import { url } from '../lib/site';
 
@@ -25,6 +27,13 @@ const page = SEITEN[p];
 const parsed = parse(page.blocks);
 const legal = RECHTLICH.includes(p);
 const isArticle = p.startsWith('/ratgeber/');
+// Ratgeber-Artikel: Foto des passenden Themas von www.tarifwerk.eu (wie in der Ratgeber-Übersicht).
+const ARTIKEL_THEMA: Record<string, string> = {
+  '/ratgeber/grundversorgung-strom-kuendigen': 'strom-gas',
+  '/ratgeber/handyvertrag-internet-kuendigen-fristen': 'internet-glasfaser-tv',
+  '/ratgeber/photovoltaik-angebot-pruefen': 'solar-photovoltaik',
+};
+const artikelBild = isArticle ? (LEISTUNGEN as any[]).find((l) => l.slug === ARTIKEL_THEMA[p])?.image : null;
 const hrefOf = (h = '') => (h.startsWith('/') ? url(h) : h);
 const ext = (h = '') => /^https?:/.test(h);
 
@@ -81,6 +90,14 @@ const lds = (page.ld || []).map((x: string) => { try { return JSON.parse(x); } c
     </section>
   ) : (
     <>
+      {artikelBild && (
+        <div class="mx-auto max-w-[1440px] px-4 pb-4 sm:px-8" data-reveal="scale">
+          <div class="relative overflow-hidden rounded-[32px] border border-white/10">
+            <Image src={img(artikelBild.src)} alt={artikelBild.alt || ''} widths={[640, 1024, 1440]} sizes="(min-width: 1440px) 1376px, 100vw" loading="eager" class="aspect-[16/10] w-full scale-[1.08] object-cover sm:aspect-[21/9]" data-parallax="0.04" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" aria-hidden="true"></div>
+          </div>
+        </div>
+      )}
       {isArticle ? <Article blocks={page.blocks} /> : parsed.sections.map((s, i) => <SectionView s={s} i={i} />)}
       {isArticle && (
         <section class="border-t border-white/5 py-12">

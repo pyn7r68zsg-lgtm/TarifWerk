@@ -17,7 +17,7 @@ const walk = (dir) => {
 };
 walk(DIST);
 
-const skip = (f) => /(^|\/)(sw\.js|robots\.txt|sitemap.*|manifest\.webmanifest)$/.test(f) || /manrope-(cyrillic|greek|vietnamese)/.test(f) || f.endsWith('.map');
+const skip = (f) => /(^|\/)(sw\.js|robots\.txt|sitemap.*|manifest\.webmanifest)$/.test(f) || f.startsWith('og/') || /manrope-(cyrillic|greek|vietnamese)/.test(f) || f.endsWith('.map');
 const precache = files.filter((f) => !skip(f)).map((f) => {
   if (f === 'index.html') return BASE;
   if (f.endsWith('/index.html')) return BASE + f.slice(0, -'index.html'.length);
