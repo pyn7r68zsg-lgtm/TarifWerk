@@ -7,8 +7,20 @@ const OFFLINE = BASE + 'offline/';
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
+    // Datensparmodus oder sehr langsames Netz: Fotos nicht vorab laden (Texte, Rechner, Styles schon).
+    // Angesehene Fotos landen trotzdem im Speicher (siehe unten, „Speicher zuerst“).
+    const c = self.navigator && self.navigator.connection;
+    const lean = !!c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''));
+    const list = lean ? PRECACHE.filter((u) => !/\.(webp|avif|png|jpe?g)$/i.test(u)) : PRECACHE;
+    // Dateien unter _astro/ tragen ihren Inhalt im Namen und ändern sich nie: aus der Vorversion übernehmen statt neu laden.
+    const alt = [];
+    for (const k of await caches.keys()) if (k !== VERSION && k.startsWith('tw-')) alt.push(await caches.open(k));
+    const ausAlt = async (u) => { for (const a of alt) { const r = await a.match(u); if (r) return r; } return null; };
     // Einzeln laden, damit eine fehlende Datei nicht alles abbricht.
-    await Promise.allSettled(PRECACHE.map((u) => cache.add(new Request(u, { cache: 'reload' }))));
+    await Promise.allSettled(list.map(async (u) => {
+      if (u.startsWith(BASE + '_astro/')) { const r = await ausAlt(u); if (r) return cache.put(u, r); }
+      return cache.add(new Request(u, { cache: 'reload' }));
+    }));
     await self.skipWaiting();
   })());
 });
