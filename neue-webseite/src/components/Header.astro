@@ -44,7 +44,7 @@ const isActive = (h: string) => path.startsWith(url(h));
 
   <div id="mobile-menu" class="lg:hidden fixed inset-0 top-[var(--header-h)] z-40 hidden bg-ink/95 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
-    <nav aria-label="Mobile Navigation" class="relative flex h-full flex-col justify-between overflow-y-auto px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8">
+    <nav aria-label="Mobile Navigation" data-lenis-prevent class="relative flex h-full flex-col justify-between overflow-y-auto px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8">
       <ul class="space-y-1">
         {[{ href: '/', label: 'Start' }, ...nav, { href: '/faq', label: 'FAQ' }, { href: '/kontakt', label: 'Kontakt' }].map((n, i) => (
           <li class="mm-item" style={`--i:${i}`}>
