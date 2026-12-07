@@ -71,6 +71,15 @@ body {
 }
 .t-h1 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; font-size: clamp(2.4rem, 6vw, 5.6rem); text-wrap: balance; }
 .t-h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(2rem, 4.4vw, 4rem); text-wrap: balance; }
+
+/* Lange deutsche Wörter (z. B. „Verbraucherstreitbeilegung/Universalschlichtungsstelle“) und lange Adressen:
+   lieber trennen als die Seite am Handy seitlich scrollen lassen. Silbentrennung nur am Handy und nur bei langen Wörtern. */
+h1, h2, .prose-tw { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  body { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+  /* Einspaltige Raster am Handy: Spalte nie breiter als der Bildschirm, auch wenn ein Inhalt breiter wäre */
+  .grid > * { min-width: 0; }
+}
 .t-h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
 .t-lead { font-size: clamp(1.06rem, 1.35vw, 1.3rem); line-height: 1.6; color: var(--color-silver); text-wrap: pretty; }
 .t-eyebrow {
@@ -137,6 +146,8 @@ body {
 .btn-ghost:hover { background: rgb(255 255 255 / .08); }
 .btn-wa { color: #04140a; background: var(--color-whatsapp); box-shadow: 0 10px 40px -10px rgb(37 211 102 / .7); }
 .btn .arrow { transition: transform .5s var(--ease-out-expo); }
+/* Am Handy dürfen lange Knopftexte umbrechen, statt über den Rand zu ragen */
+@media (max-width: 640px) { .btn { white-space: normal; text-align: center; } }
 .btn:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Reveal-Ausgangszustände (nur mit JS) ---------- */
@@ -164,7 +175,7 @@ html.js [data-hero] [data-reveal] { animation: hero-rise 1.1s var(--ease-out-exp
 
 /* ---------- Prose (Rechtstexte, Ratgeber) ---------- */
 .prose-tw { color: #cdd6e4; font-size: 1.06rem; line-height: 1.75; }
-.prose-tw h2 { color: #fff; font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; margin: 3rem 0 1rem; }
+.prose-tw h2 { color: #fff; font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.15; margin: 3rem 0 1rem; }
 .prose-tw h3 { color: #fff; font-weight: 700; font-size: 1.25rem; margin: 2rem 0 .6rem; }
 .prose-tw h4 { color: #fff; font-weight: 700; margin: 1.4rem 0 .4rem; }
 .prose-tw p { margin: 0 0 1rem; }

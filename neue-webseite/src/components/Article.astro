@@ -31,6 +31,7 @@ for (let i = 0; i < body.length; i++) {
   } else if (b.t === 'p') nodes.push({ t: 'p', x: b.x });
 }
 const clean = (x = '') => x.replace(/\s*\(öffnet in neuem Tab\)/, '');
+import { umbruch } from '../lib/text';
 ---
 <section class="border-t border-white/5 py-14 lg:py-20">
   <div class="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-[280px_minmax(0,760px)] lg:justify-between xl:grid-cols-[320px_minmax(0,780px)_1fr]">
@@ -47,7 +48,7 @@ const clean = (x = '') => x.replace(/\s*\(öffnet in neuem Tab\)/, '');
     </aside>
     <article class="prose-tw">
       {nodes.map((n) => {
-        if (n.t === 'h2') return <h2 id={slug(n.x)} class="scroll-mt-28" data-reveal>{n.x}</h2>;
+        if (n.t === 'h2') return <h2 id={slug(n.x)} class="scroll-mt-28" data-reveal set:html={umbruch(n.x!)} />;
         if (n.t === 'ul') return <ul data-reveal>{n.items!.map((x) => <li>{clean(x)}</li>)}</ul>;
         if (n.t === 'cta') return (
           <div class="not-prose card my-12 !border-electric/30 bg-[linear-gradient(160deg,rgb(79_141_255/.16),rgb(10_18_36/.85))] p-8" data-reveal>
