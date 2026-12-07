@@ -5,7 +5,7 @@ Diese Version ist eine eigene Webseite zum Ausprobieren und Weiterbauen.
 
 - **Online:** https://pyn7r68zsg-lgtm.github.io/TarifWerk/
 - **Offline:** Nach dem ersten Besuch funktionieren alle Seiten, Rechner und Bilder auch ohne Internet. Auf dem Handy über „Zum Home-Bildschirm“ wie eine App nutzbar.
-- **Suchmaschinen:** `noindex` + `robots.txt`, damit die Kopie www.tarifwerk.eu keine Konkurrenz macht. Beim Umzug auf die echte Domain entfernen (siehe unten).
+- **Suchmaschinen:** `noindex` + `robots.txt`, damit die Kopie www.tarifwerk.eu keine Konkurrenz macht. Für die echte Domain einfach mit `INDEX=1` bauen (siehe unten).
 
 ## Veröffentlichen (automatisch)
 
@@ -32,7 +32,8 @@ npm run preview   # fertige Seite ansehen
 | Leistungen, Berater, Städte, alle Texte | `src/data/*.json` (aus dem Crawl erzeugt) |
 | Inhalte neu von www.tarifwerk.eu holen | `_inhalt/` (Crawl) → `python3 scripts/inhalt.py` |
 | Farben, Schrift, Buttons, Karten | `src/styles/global.css` |
-| Animationen (Scroll, Text, Magnet-Buttons) | `src/scripts/motion.ts` |
+| Animationen (Scroll, Text, Magnet-Buttons) | `src/scripts/motion.ts` (lädt erst nach dem ersten Bild) |
+| Große Überschrift im ersten Bildschirm (Animation ohne Skript) | `scripts/build-hero.mjs` + `src/styles/global.css` |
 | Licht-Hintergrund (WebGL) | `src/components/ShaderBg.astro` |
 | Anfrage-Formular (WhatsApp/E-Mail) | `src/components/LeadWizard.astro` |
 | Rechner | `src/pages/rechner/` |
@@ -67,6 +68,10 @@ Antworten „Live-Chat mit dem Team starten“; geladen wird Chatwoot erst nach 
 
 ## Umzug auf die echte Domain (später)
 
-1. In `src/layouts/Base.astro` die Zeile `<meta name="robots" content="noindex, nofollow" />` entfernen
-2. In `scripts/build-sw.mjs` das Schreiben der `robots.txt` anpassen und eine Sitemap ergänzen
-3. Beim Build `SITE=https://www.tarifwerk.eu BASE=/` setzen
+Mit einem Schalter: beim Build `INDEX=1 SITE=https://www.tarifwerk.eu BASE=/ npm run build` setzen
+(im Workflow `.github/workflows/pages.yml` beim Schritt `npm run build` unter `env`). Dann
+
+- entfällt `noindex`, jede Seite bekommt einen Canonical-Link,
+- entstehen `sitemap.xml` und eine `robots.txt`, die Suchmaschinen zulässt und auf die Sitemap zeigt.
+
+Ohne `INDEX=1` bleibt alles wie jetzt (nicht indexiert).

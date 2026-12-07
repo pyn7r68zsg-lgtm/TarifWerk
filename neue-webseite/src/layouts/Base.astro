@@ -16,6 +16,9 @@ interface Props {
 }
 const { title, description = '', ld, bodyClass = '' } = Astro.props;
 const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
+// Vorschau-Version: nicht indexieren, damit www.tarifwerk.eu keine Duplikate bekommt.
+// Für die echte Domain mit INDEX=1 bauen: dann Canonical-Link, robots.txt mit Sitemap (scripts/build-sw.mjs).
+const indexieren = process.env.INDEX === '1';
 ---
 <!doctype html>
 <html lang="de">
@@ -24,8 +27,9 @@ const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <!-- Neue Version in Arbeit: nicht indexieren, damit www.tarifwerk.eu keine Duplikate bekommt. -->
-    <meta name="robots" content="noindex, nofollow" />
+    {indexieren
+      ? <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+      : <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#060b16" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
@@ -40,7 +44,7 @@ const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
     <script is:inline>
       document.documentElement.classList.add('js');
       // Fallback: Lädt das Bewegungs-Skript nicht (alter Browser, Fehler), Inhalte trotzdem zeigen.
-      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 3500);
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 5000);
     </script>
     {lds.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
   </head>
@@ -56,7 +60,18 @@ const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
     <Assistent />
     <Chatwoot />
     <script>
-      import '../scripts/motion.ts';
+      // Animations-Skript erst nach dem ersten Bild laden: Der erste Bildschirm animiert per CSS
+      // (scripts/build-hero.mjs), so konkurriert das große Skript nicht mit Text, Schrift und Styles.
+      // Start, sobald der Browser das erste Bild gezeigt hat und Luft hat; spätestens nach 2,5 s.
+      let started = false;
+      const motion = () => { if (!started) { started = true; import('../scripts/motion.ts'); } };
+      const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(motion, { timeout: 1000 }) : setTimeout(motion, 200));
+      try {
+        new PerformanceObserver((list, obs) => {
+          if (list.getEntriesByName('first-contentful-paint').length) { obs.disconnect(); idle(); }
+        }).observe({ type: 'paint', buffered: true });
+      } catch { idle(); }
+      setTimeout(motion, 2500);
     </script>
     <script is:inline define:vars={{ sw: url('/sw.js'), scope: url('/') }}>
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

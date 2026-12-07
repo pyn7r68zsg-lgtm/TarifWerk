@@ -37,7 +37,7 @@ function splitWords(el: HTMLElement) {
           outer.className = 'split-line inline-block align-top';
           outer.setAttribute('aria-hidden', 'true');
           const inner = document.createElement('span');
-          inner.className = 'inline-block will-change-transform' + extra;
+          inner.className = 'inline-block' + extra;
           inner.textContent = part;
           outer.append(inner);
           frag.append(outer);
@@ -62,38 +62,62 @@ function splitWords(el: HTMLElement) {
   return words;
 }
 
+// Startet Arbeit erst, wenn ein Element in die Nähe des Bildschirms kommt. IntersectionObserver misst nichts
+// im Hauptthread, deshalb bleibt die Seite beim Laden schnell (auch auf schwachen Handys).
+function onVisible(els: Element[], cb: (batch: HTMLElement[]) => void, rootMargin: string) {
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    const batch = entries.filter((e) => e.isIntersecting).map((e) => { io.unobserve(e.target); return e.target as HTMLElement; });
+    if (batch.length) cb(batch);
+  }, { rootMargin });
+  els.forEach((el) => io.observe(el));
+}
+
+const wordsOf = new WeakMap<HTMLElement, HTMLElement[]>();
+const prepareSplit = (el: HTMLElement) => {
+  if (wordsOf.has(el)) return wordsOf.get(el)!;
+  const words = splitWords(el);
+  if (words.length && !reduce) gsap.set(words, { yPercent: 110, rotate: 4 });
+  wordsOf.set(el, words);
+  return words;
+};
+const playSplit = (el: HTMLElement, hero = false) => {
+  const words = prepareSplit(el);
+  if (!words.length || reduce) return;
+  gsap.to(words, { yPercent: 0, rotate: 0, duration: hero ? 1.1 : 1, ease: 'expo.out', stagger: hero ? 0.05 : 0.025, delay: hero ? 0.05 : 0 });
+};
+
+function initHeroSplit() {
+  document.querySelectorAll<HTMLElement>('[data-split="hero"]').forEach((el) => playSplit(el, true));
+}
 function initSplit() {
-  document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-    const words = splitWords(el);
-    if (!words.length || reduce) return;
-    const isHero = el.dataset.split === 'hero';
-    gsap.set(words, { yPercent: 110, rotate: 4 });
-    const anim = () => gsap.to(words, { yPercent: 0, rotate: 0, duration: isHero ? 1.1 : 1, ease: 'expo.out', stagger: isHero ? 0.05 : 0.025, delay: isHero ? 0.05 : 0 });
-    if (isHero) anim();
-    else ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: anim });
-  });
+  const els = [...document.querySelectorAll<HTMLElement>('[data-split]:not([data-split="hero"])')];
+  // Vorbereiten, solange die Überschrift noch unterhalb des Bildschirms ist, abspielen beim Hereinscrollen.
+  onVisible(els, (b) => b.forEach(prepareSplit), '0px 0px 35% 0px');
+  onVisible(els, (b) => b.forEach((el) => playSplit(el)), '0px 0px -12% 0px');
 }
 
 function initReveal() {
-  const els = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+  // Im ersten Bildschirm (data-hero) blendet CSS ein, siehe scripts/build-hero.mjs.
+  const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter((el) => !el.closest('[data-hero]'));
   if (reduce) { gsap.set(els, { opacity: 1, y: 0, scale: 1 }); return; }
-  ScrollTrigger.batch(els, {
-    start: 'top 90%',
-    once: true,
-    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true }),
-  });
+  onVisible(els, (batch) => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true }), '0px 0px -10% 0px');
 }
 
 // ---------- Zähler ----------
 function initCounters() {
-  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+  const els = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+  // Endbreite vorab reservieren (erst alles messen, dann schreiben): Beim Hochzählen verschiebt sich nichts daneben.
+  const widths = reduce ? [] : els.map((el) => el.getBoundingClientRect().width);
+  els.forEach((el, i) => {
     const target = parseFloat(el.dataset.count!.replace(',', '.'));
     const dec = (el.dataset.count!.split(/[.,]/)[1] || '').length;
     const fmt = (v: number) => v.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     if (reduce) { el.textContent = fmt(target); return; }
     const o = { v: 0 };
+    Object.assign(el.style, { display: 'inline-block', minWidth: `${Math.ceil(widths[i])}px` });
     el.textContent = fmt(0);
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(o, { v: target, duration: 1.8, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)) }) });
+    onVisible([el], () => gsap.to(o, { v: target, duration: 1.8, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)) }), '0px 0px -8% 0px');
   });
 }
 
@@ -103,7 +127,7 @@ function initBars() {
     const w = el.dataset.bar + '%';
     if (reduce) { el.style.width = w; return; }
     gsap.set(el, { width: '0%' });
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(el, { width: w, duration: 1.6, ease: 'expo.out', delay: parseFloat(el.dataset.delay || '0') }) });
+    onVisible([el], () => gsap.to(el, { width: w, duration: 1.6, ease: 'expo.out', delay: parseFloat(el.dataset.delay || '0') }), '0px 0px -8% 0px');
   });
 }
 
@@ -184,14 +208,15 @@ function initCursor() {
   window.addEventListener('pointermove', (e) => { x(e.clientX); y(e.clientY); }, { passive: true });
 }
 
-initSplit();
-initReveal();
-initCounters();
-initBars();
-initParallax();
-initHorizontal();
+// Start in drei Stufen, damit der Hauptthread beim Laden frei bleibt:
+// 1. sofort: Hero-Überschrift, Fortschrittsbalken, Maus-Effekte (nur Desktop)
+initHeroSplit();
 initProgress();
 initPointer();
 initCursor();
-window.addEventListener('load', () => ScrollTrigger.refresh());
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
+// 2. nach dem ersten Bild: Beobachter für Einblendungen, Überschriften, Zähler, Balken
+requestAnimationFrame(() => setTimeout(() => { initReveal(); initSplit(); initCounters(); initBars(); }, 0));
+// 3. wenn der Browser Luft hat: scroll-gekoppelte Effekte (Parallax, gepinnte Sektion)
+const whenIdle = (fn: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
+const late = () => whenIdle(() => { initParallax(); initHorizontal(); ScrollTrigger.refresh(); document.fonts?.ready.then(() => ScrollTrigger.refresh()); });
+if (document.readyState === 'complete') late(); else window.addEventListener('load', late, { once: true });

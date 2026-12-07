@@ -175,7 +175,8 @@ const ld = {
           </div>
 
           <!-- Internet & Mobilfunk -->
-          <form id="vc-panel-internet" role="tabpanel" aria-labelledby="vc-tab-internet" class="mt-8 grid gap-4 sm:grid-cols-2" data-panel="internet" novalidate onsubmit="return false">
+          <div id="vc-panel-internet" role="tabpanel" aria-labelledby="vc-tab-internet" data-panel="internet">
+          <form class="mt-8 grid gap-4 sm:grid-cols-2" novalidate onsubmit="return false">
             <label class="calc-field"><span>Anbieter (optional)</span><input name="anbieter" autocomplete="organization" /></label>
             <label class="calc-field"><span>Art</span><select name="art"><option>Internet</option><option>Mobilfunk</option><option>Internet + TV</option><option>Kombi-Paket</option></select></label>
             <label class="calc-field"><span>Monatlicher Preis (regulär) in € <em>*</em></span><div class="unit"><input name="preis" inputmode="decimal" required /><span>€</span></div></label>
@@ -189,9 +190,11 @@ const ld = {
             <label class="calc-field"><span>Einmalige Kosten in € (optional)</span><div class="unit"><input name="einmal" inputmode="decimal" /><span>€</span></div></label>
             <label class="calc-field"><span>Bonus / Gutschrift in € (optional)</span><div class="unit"><input name="bonus" inputmode="decimal" /><span>€</span></div></label>
           </form>
+          </div>
 
           <!-- Strom & Gas -->
-          <form id="vc-panel-energie" role="tabpanel" aria-labelledby="vc-tab-energie" class="mt-8 grid gap-4 sm:grid-cols-2" data-panel="energie" hidden novalidate onsubmit="return false">
+          <div id="vc-panel-energie" role="tabpanel" aria-labelledby="vc-tab-energie" data-panel="energie" hidden>
+          <form class="mt-8 grid gap-4 sm:grid-cols-2" novalidate onsubmit="return false">
             <label class="calc-field"><span>Anbieter (optional)</span><input name="anbieter" autocomplete="organization" /></label>
             <label class="calc-field"><span>Energie</span><select name="art"><option>Strom</option><option>Gas</option></select></label>
             <label class="calc-field sm:col-span-2"><span>Jahresverbrauch in kWh <em>*</em></span><div class="unit"><input name="kwh" inputmode="decimal" required aria-describedby="vc-kwh-hint" /><span>kWh</span></div><small id="vc-kwh-hint">Steht auf der letzten Jahresabrechnung.</small></label>
@@ -203,9 +206,11 @@ const ld = {
             <label class="calc-field"><span>Vertragsbeginn</span><input name="beginn" type="month" /></label>
             <label class="calc-field sm:col-span-2"><span>Kündigungsfrist in Wochen (optional)</span><div class="unit"><input name="frist" inputmode="numeric" /><span>Wo.</span></div></label>
           </form>
+          </div>
 
           <!-- Versicherungen -->
-          <form id="vc-panel-versicherung" role="tabpanel" aria-labelledby="vc-tab-versicherung" class="mt-8 grid gap-4 sm:grid-cols-2" data-panel="versicherung" hidden novalidate onsubmit="return false">
+          <div id="vc-panel-versicherung" role="tabpanel" aria-labelledby="vc-tab-versicherung" data-panel="versicherung" hidden>
+          <form class="mt-8 grid gap-4 sm:grid-cols-2" novalidate onsubmit="return false">
             <label class="calc-field"><span>Art der Versicherung</span><select name="art"><option>Haftpflicht</option><option>Hausrat</option><option>Wohngebäude</option><option>Kfz</option><option>Rechtsschutz</option><option>Berufsunfähigkeit</option><option>Andere</option></select></label>
             <label class="calc-field"><span>Gesellschaft (optional)</span><input name="anbieter" autocomplete="organization" /></label>
             <label class="calc-field"><span>Beitrag pro Zahlung in € <em>*</em></span><div class="unit"><input name="beitrag" inputmode="decimal" required /><span>€</span></div></label>
@@ -214,6 +219,7 @@ const ld = {
             <label class="calc-field"><span>Kündigungsfrist in Monaten</span><div class="unit"><input name="frist" inputmode="numeric" value="3" /><span>Mon.</span></div></label>
             <label class="calc-field sm:col-span-2"><span>Versicherungsbeginn</span><input name="beginn" type="month" aria-describedby="vc-vb-hint" /><small id="vc-vb-hint">Der Jahrestag gilt hier als Hauptfälligkeit. Bitte im Vertrag prüfen.</small></label>
           </form>
+          </div>
         </div>
 
         <!-- Ergebnis -->
@@ -432,7 +438,7 @@ const ld = {
   const vc = document.querySelector<HTMLElement>('[data-vc]')!;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => vc.querySelector<T>(s)!;
   const tabsEl = [...vc.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-  const panels = [...vc.querySelectorAll<HTMLFormElement>('[data-panel]')];
+  const panels = [...vc.querySelectorAll<HTMLElement>('[data-panel]')];
   const sayVc = announcer(q('[data-vc-live]'));
   let active = 'internet';
   let summaryText = '';

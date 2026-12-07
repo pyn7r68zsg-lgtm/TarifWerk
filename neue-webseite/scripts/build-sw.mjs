@@ -114,6 +114,16 @@ self.addEventListener('fetch', (e) => {
 `;
 fs.writeFileSync(path.join(DIST, 'sw.js'), sw);
 
-// Kein Indexieren der Vorschau-Version
-fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+// Suchmaschinen: Vorschau-Version nicht indexieren. Mit INDEX=1 (echte Domain) robots.txt + sitemap.xml.
+if (process.env.INDEX === '1') {
+  const SITE = (process.env.SITE || 'https://www.tarifwerk.eu').replace(/\/$/, '');
+  const seiten = files.filter((f) => f.endsWith('index.html') && !f.startsWith('offline/'))
+    .map((f) => SITE + BASE + f.slice(0, -'index.html'.length)).sort();
+  const heute = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(DIST, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + seiten.map((u) => `  <url><loc>${u}</loc><lastmod>${heute}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}${BASE}sitemap.xml\n`);
+} else {
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+}
 console.log(`[sw] ${VERSION}: ${precache.length} Dateien vorgeladen, Manifest + robots.txt geschrieben (Base ${BASE})`);
