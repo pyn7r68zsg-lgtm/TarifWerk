@@ -85,7 +85,7 @@ h1, h2, .prose-tw { overflow-wrap: anywhere; }
 .t-eyebrow {
   display: inline-flex; align-items: center; gap: .6rem;
   font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--color-electric-soft);
+  color: var(--color-electric-soft); text-wrap: balance;
 }
 .t-eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; }
 
@@ -148,6 +148,8 @@ h1, h2, .prose-tw { overflow-wrap: anywhere; }
 .btn .arrow { transition: transform .5s var(--ease-out-expo); }
 /* Am Handy dürfen lange Knopftexte umbrechen, statt über den Rand zu ragen */
 @media (max-width: 640px) { .btn { white-space: normal; text-align: center; } }
+/* Volle Breite = kann nicht wachsen: lieber zweizeilig als über den Rand hinaus. */
+.btn.w-full { white-space: normal; text-align: center; text-wrap: balance; padding-block: .55rem; }
 .btn:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Reveal-Ausgangszustände (nur mit JS) ---------- */

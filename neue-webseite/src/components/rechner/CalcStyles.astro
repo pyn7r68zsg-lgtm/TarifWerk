@@ -17,13 +17,38 @@
   .calc-field .unit input { padding-right: 3.6rem; }
   .calc-field .unit span { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--color-steel); font-weight: 700; pointer-events: none; }
 
-  .calc-seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: rgb(255 255 255 / .04); box-shadow: 0 0 0 1px var(--line-strong) inset; max-width: 100%; overflow-x: auto; }
-  .calc-seg button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--color-silver); white-space: nowrap; transition: background-color .3s, color .3s, box-shadow .3s; }
+  /* Segmente brechen um, statt seitlich aus dem Bild zu scrollen (sonst sind Reiter unsichtbar). */
+  .calc-seg { display: inline-flex; flex-wrap: wrap; padding: 4px; gap: 4px; border-radius: 26px; background: rgb(255 255 255 / .04); box-shadow: 0 0 0 1px var(--line-strong) inset; max-width: 100%; }
+  .calc-seg button { flex: 1 1 auto; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--color-silver); white-space: nowrap; transition: background-color .3s, color .3s, box-shadow .3s; }
   .calc-seg button:hover { color: #fff; }
   .calc-seg button[aria-selected="true"], .calc-seg button[aria-pressed="true"] { background: var(--color-electric-deep); color: #fff; box-shadow: 0 8px 30px -8px rgb(79 141 255 / .9); }
 
-  .calc-big { font-weight: 800; letter-spacing: -0.045em; line-height: .95; font-variant-numeric: tabular-nums; color: #fff; }
+  /* Große Ergebniszahlen: Größe folgt der eigenen Spalte (calc-fit = Container), nie der Fensterbreite. */
+  .calc-fit { container-type: inline-size; }
+  .calc-big { font-weight: 800; letter-spacing: -0.045em; line-height: .95; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; }
   .calc-step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); color: #fff; font-size: 1.25rem; font-weight: 700; transition: background-color .3s, border-color .3s; }
   .calc-step:hover { background: rgb(255 255 255 / .08); border-color: rgb(139 184 255 / .45); }
   .calc-step:disabled { opacity: .35; cursor: not-allowed; }
 </style>
+<script>
+  // Sicherheitsnetz für extreme Eingaben: passt eine Zahl trotz Container-Größe nicht in ihre
+  // Spalte, wird nur diese Zahl so weit verkleinert, dass nichts übersteht oder umbricht.
+  const zahlen = [...document.querySelectorAll<HTMLElement>('.calc-big')];
+  const einpassen = (el: HTMLElement) => {
+    el.style.fontSize = '';
+    if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 0.5) return;
+    el.style.fontSize = `${(parseFloat(getComputedStyle(el).fontSize) * el.clientWidth) / el.scrollWidth}px`;
+  };
+  let geplant = false;
+  const alle = () => {
+    if (geplant) return;
+    geplant = true;
+    requestAnimationFrame(() => { geplant = false; zahlen.forEach(einpassen); });
+  };
+  if (zahlen.length) {
+    const mo = new MutationObserver(alle);
+    const ro = new ResizeObserver(alle);
+    zahlen.forEach((el) => { mo.observe(el, { childList: true, characterData: true, subtree: true }); if (el.parentElement) ro.observe(el.parentElement); });
+    document.fonts?.ready.then(alle);
+  }
+</script>

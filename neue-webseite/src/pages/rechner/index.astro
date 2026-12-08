@@ -91,15 +91,15 @@ const ld = {
 
       <div class="card relative !rounded-[32px] !border-electric/30 bg-[linear-gradient(160deg,rgb(79_141_255/.16),rgb(10_18_36/.75))] p-5 sm:p-8 lg:sticky lg:top-24 lg:self-start lg:p-10" data-reveal>
         <div class="glow-blob -right-20 -top-20 h-60 w-60 bg-electric/40" aria-hidden="true"></div>
-        <p class="relative text-xs font-bold uppercase tracking-[.16em] text-electric-soft" data-lock-state>Beispielrechnung · trag deine Werte ein</p>
+        <p class="relative text-balance text-xs font-bold uppercase tracking-[.16em] text-electric-soft" data-lock-state>Beispielrechnung · trag deine Werte ein</p>
         <div class="relative mt-6 grid gap-6 sm:grid-cols-2">
-          <div>
+          <div class="calc-fit">
             <p class="text-sm font-semibold text-silver">Gesamtkosten über <span data-lock-months>24</span> Monate</p>
-            <p class="calc-big mt-2 text-[clamp(2.6rem,5.5vw,4.4rem)]" data-lock-total>929,04 €</p>
+            <p class="calc-big mt-2 text-[length:min(4.4rem,21cqi)]" data-lock-total>929,04 €</p>
           </div>
-          <div>
+          <div class="calc-fit">
             <p class="text-sm font-semibold text-silver">Ø pro Monat</p>
-            <p class="calc-big mt-2 text-[clamp(2.6rem,5.5vw,4.4rem)] text-gradient" data-lock-avg>38,71 €</p>
+            <p class="calc-big mt-2 text-[length:min(4.4rem,21cqi)] text-gradient" data-lock-avg>38,71 €</p>
           </div>
         </div>
 
@@ -227,14 +227,14 @@ const ld = {
           <h3 class="text-xl font-extrabold tracking-[-0.02em] text-white">Ergebnis aus deinen Angaben</h3>
           <p class="mt-4 text-silver" data-vc-empty>Trag die Pflichtfelder ein. Das Ergebnis erscheint sofort hier.</p>
           <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2" data-vc-values hidden>
-            <div>
+            <div class="calc-fit">
               <p class="text-sm font-semibold text-silver" data-vc-l1></p>
-              <p class="calc-big mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)]" data-vc-v1></p>
+              <p class="calc-big mt-2 text-[length:min(3.4rem,19cqi)]" data-vc-v1></p>
               <p class="mt-1 text-sm text-steel" data-vc-s1></p>
             </div>
-            <div>
+            <div class="calc-fit">
               <p class="text-sm font-semibold text-silver" data-vc-l2></p>
-              <p class="calc-big mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)] text-gradient" data-vc-v2></p>
+              <p class="calc-big mt-2 text-[length:min(3.4rem,19cqi)] text-gradient" data-vc-v2></p>
               <p class="mt-1 text-sm text-steel" data-vc-s2></p>
             </div>
           </div>

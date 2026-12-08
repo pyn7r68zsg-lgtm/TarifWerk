@@ -49,12 +49,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
           <p class="text-xs font-bold uppercase tracking-[.16em] text-champagne">Noch offen</p>
           <p class="mt-1 text-silver" data-lk-open-text>Kilometer pro Jahr · Verbrauch · Ladeverluste · Strompreis zu Hause</p>
         </div>
-        <div class="relative mt-6" data-lk-result hidden>
+        <div class="calc-fit relative mt-6" data-lk-result hidden>
           <p class="text-sm font-semibold text-silver">Ladekosten pro Jahr</p>
-          <p class="calc-big mt-2 text-[clamp(3rem,6.5vw,5.2rem)] text-gradient" data-lk-year>0</p>
+          <p class="calc-big mt-2 text-[length:min(5.2rem,22cqi)] text-gradient" data-lk-year>0</p>
           <div class="mt-6 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl border border-white/5 bg-ink/40 p-4"><p class="text-sm text-silver">Pro Monat</p><p class="calc-big mt-1 text-[clamp(1.6rem,3vw,2.2rem)]" data-lk-month>0</p></div>
-            <div class="rounded-2xl border border-white/5 bg-ink/40 p-4"><p class="text-sm text-silver">Je 100 km</p><p class="calc-big mt-1 text-[clamp(1.6rem,3vw,2.2rem)]" data-lk-100>0</p></div>
+            <div class="calc-fit rounded-2xl border border-white/5 bg-ink/40 p-4"><p class="text-sm text-silver">Pro Monat</p><p class="calc-big mt-1 text-[length:min(2.2rem,24cqi)]" data-lk-month>0</p></div>
+            <div class="calc-fit rounded-2xl border border-white/5 bg-ink/40 p-4"><p class="text-sm text-silver">Je 100 km</p><p class="calc-big mt-1 text-[length:min(2.2rem,24cqi)]" data-lk-100>0</p></div>
           </div>
           <div class="mt-6">
             <div class="flex h-3 overflow-hidden rounded-full bg-white/5" aria-hidden="true">
